@@ -166,6 +166,11 @@ section.block{padding:96px 0;border-bottom:2px solid var(--line)}
 .end h2{font:800 clamp(38px,6vw,84px)/1.02 var(--display);letter-spacing:-.045em;margin:0}
 .gap-static{white-space:nowrap}
 .end p{font-size:21px;max-width:40ch;margin:28px 0 0}
+.wa{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:16px 26px 16px 20px;border:2px solid var(--ink);border-radius:16px;background:var(--mark);color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.wa b{display:block;font:800 22px/1.1 var(--display);letter-spacing:-.02em}
+.wa small{display:block;font-size:14px;color:#333}
+.wa:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
+.wa:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
 footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(--soft)}
 
 @media (max-width:900px){
@@ -193,6 +198,7 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .gap::after{animation:none}
+  .wa{transition:none}
 }
 </style>
 </head>
@@ -383,6 +389,10 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
     <div class="wrap">
       <h2 id="t-next">Próximo projeto: <span class="gap gap-static">em construção</span></h2>
       <p>Por enquanto é isso. Tem muito mais vindo por aí, e esta página vai crescendo junto.</p>
+      <a class="wa" href="https://wa.me/5566992079286?text=Oi%20Samuel%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 18.5V6.8C4 5.25 5.25 4 6.8 4h10.4C18.75 4 20 5.25 20 6.8v7.4c0 1.55-1.25 2.8-2.8 2.8H8.6L4 20.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 13h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span><b>Chamar no WhatsApp</b><small>Conversar sobre um projeto</small></span>
+      </a>
     </div>
   </section>
 </main>
