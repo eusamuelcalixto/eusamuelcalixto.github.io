@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel — projetos</title>
+<meta name="description" content="Plataformas de WhatsApp, extensões para o Chrome, players de vídeo e documentos de apologética cristã feitos por Samuel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;
+  --ink:#121212;
+  --soft:#5b5b5b;
+  --line:#121212;
+  --mark:#dcf36b;      /* marca-texto: a lacuna do LingoGap */
+  --wash:#f3f3ef;
+  --blue:#2346ff;
+  --ok:#1f9d55;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --wrap:min(1180px,100% - 40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:800 22px/1 var(--display);text-decoration:none;letter-spacing:-.02em}
+.brand span{background:var(--mark);padding:0 .15em}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;font-weight:500;font-size:15px}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* hero */
+.hero{padding:96px 0 72px;border-bottom:2px solid var(--line)}
+.hero h1{font:800 clamp(40px,7.4vw,104px)/1.02 var(--display);letter-spacing:-.045em;margin:0;min-height:2.1em}
+.gap{display:inline;border-bottom:.08em dashed var(--ink);background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gap::after{content:"";display:inline-block;width:.06em;height:.82em;margin-left:.04em;background:var(--ink);vertical-align:-.06em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-sub{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;margin-top:56px;align-items:end}
+.hero-sub p{font-size:21px;line-height:1.5;margin:0;max-width:34ch}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);border:2px solid var(--line)}
+.facts li{padding:16px 18px;border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+.facts li:nth-child(2n){border-right:0}
+.facts li:nth-last-child(-n+2){border-bottom:0}
+.facts b{display:block;font:800 30px/1.1 var(--display);letter-spacing:-.02em}
+.facts span{font-size:14px;color:var(--soft)}
+
+/* seções */
+section.block{padding:96px 0;border-bottom:2px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px}
+.sec-head h2{font:800 clamp(38px,5.6vw,72px)/1 var(--display);letter-spacing:-.04em;margin:0}
+.sec-head p{max-width:42ch;margin:0;color:var(--soft)}
+
+/* projetos */
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;padding:56px 0;border-top:2px dashed #cfcfc6}
+.project:first-of-type{border-top:0;padding-top:0}
+.project.flip .copy{order:2}
+.project h3{font:800 clamp(34px,4vw,52px)/1 var(--display);letter-spacing:-.035em;margin:0 0 14px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border:2px solid var(--line);border-radius:99px;padding:3px 12px 3px 10px;margin-bottom:18px}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.status.dev::before{background:#e0a100}
+.lead{font-size:19px;margin:0 0 18px}
+.does{margin:0 0 20px;padding:0;list-style:none}
+.does li{position:relative;padding-left:22px;margin:7px 0}
+.does li::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;background:var(--mark);border:2px solid var(--ink)}
+.stack{font-size:15px;color:var(--soft);margin:0}
+.stack b{color:var(--ink);font-weight:600}
+.visit{display:inline-block;margin-top:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* moldura dos visuais */
+.frame{border:2px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.frame .bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-bottom:2px solid var(--line);background:var(--wash);font-size:13px;color:var(--soft)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+.frame .bar em{font-style:normal;margin-left:8px}
+
+/* WhatsFlow: editor de fluxo */
+.flow{position:relative;height:380px;background-color:#fbfbf8;background-image:radial-gradient(#d6d6cc 1.2px,transparent 1.2px);background-size:18px 18px}
+.flow svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;width:31%;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:9px 11px;font-size:13px;line-height:1.35;box-shadow:3px 3px 0 var(--ink)}
+.node small{display:block;color:var(--soft);font-size:11.5px}
+.node b{font-weight:600}
+.node .cnt{position:absolute;top:-11px;right:-8px;background:var(--mark);border:2px solid var(--ink);border-radius:99px;font-size:11px;font-weight:700;padding:0 7px}
+.node.trig{background:var(--ink);color:#fff}
+.node.trig small{color:#c9c9c9}
+
+/* Minerador */
+.miner{display:grid;grid-template-columns:1fr 1.15fr;height:380px}
+.miner .page{background:var(--wash);padding:14px;display:grid;gap:10px;align-content:start;border-right:2px solid var(--line)}
+.ad{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:8px;font-size:12px}
+.ad .tag{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.ad .tag span{background:var(--ink);color:#fff;border-radius:4px;padding:0 5px;font-size:10.5px}
+.ad .ph{height:46px;border-radius:5px;background:repeating-linear-gradient(135deg,#e8e8e1 0 8px,#f4f4ef 8px 16px)}
+.miner .panel{padding:14px;font-size:13px}
+.miner .search{display:flex;gap:6px;margin-bottom:10px}
+.miner .search div{flex:1;border:2px solid var(--ink);border-radius:8px;padding:5px 9px}
+.miner .search button{border:2px solid var(--ink);border-radius:8px;background:var(--mark);font:600 12px var(--body);padding:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.chips span{border:1.5px solid var(--ink);border-radius:99px;padding:1px 8px;font-size:11.5px}
+.chips span.on{background:var(--ink);color:#fff}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1.5px dashed #cfcfc6}
+.rank li b{font-family:var(--display)}
+.rank em{font-style:normal;font-size:11px;color:var(--soft);display:block}
+.heat{font-size:11px;font-weight:700;border:1.5px solid var(--ink);border-radius:5px;padding:0 6px;background:#ffd8c2}
+
+/* VSL */
+.vsl{padding:16px;background:var(--wash)}
+.player{position:relative;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:10px;background:radial-gradient(120% 90% at 30% 20%,#2b2f3a,#0f1115);overflow:hidden}
+.player .unmute{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--mark);border:2px solid var(--ink);border-radius:12px;padding:12px 18px;text-align:center;font-weight:600;font-size:15px}
+.player .unmute small{display:block;font-weight:500;font-size:12.5px}
+.player .prog{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.18)}
+.player .prog i{display:block;height:100%;width:64%;background:var(--mark)}
+.chart{margin-top:14px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px}
+.chart header{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);margin-bottom:6px}
+.chart header b{color:var(--ink)}
+.chart svg{width:100%;height:92px;display:block}
+
+/* celular */
+.phone-wrap{display:flex;justify-content:center;padding:10px 26px 18px}
+.phone{width:280px;border:2px solid var(--ink);border-radius:34px;background:#fff;box-shadow:8px 8px 0 var(--ink);overflow:hidden;padding:10px}
+.phone .scr{border:2px solid var(--ink);border-radius:24px;overflow:hidden}
+.phone .hdr{padding:12px 14px 6px;font:800 19px/1.15 var(--display)}
+.phone .hdr small{display:block;font:500 12px var(--body);color:var(--soft)}
+.tb-list{list-style:none;margin:0;padding:6px 14px 14px;font-size:13px}
+.tb-list li{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1.5px dashed #d8d8d0}
+.tb-list .box{width:16px;height:16px;border:2px solid var(--ink);border-radius:4px;margin-right:8px;display:inline-block;vertical-align:-3px}
+.tb-list .done .box{background:var(--mark)}
+.prog-ring{display:flex;align-items:center;gap:10px;padding:2px 14px 8px;font-size:12.5px}
+.prog-ring div{flex:1;height:8px;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.prog-ring i{display:block;height:100%;width:42%;background:var(--ink)}
+.julia{margin:0 14px 14px;border:2px solid var(--ink);border-radius:12px 12px 12px 3px;padding:8px 10px;font-size:12.5px;background:var(--wash)}
+.magi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:6px 14px}
+.magi-grid div{aspect-ratio:3/4;border:2px solid var(--ink);border-radius:10px;display:flex;align-items:flex-end;padding:6px;font-size:11.5px;font-weight:600}
+.magi-grid div:nth-child(1){background:linear-gradient(160deg,#ffe3ef,#ffb8d2)}
+.magi-grid div:nth-child(2){background:linear-gradient(160deg,#e4ecff,#b9c9ff)}
+.magi-grid div:nth-child(3){background:linear-gradient(160deg,#fff4d6,#ffd98a)}
+.magi-grid div:nth-child(4){background:linear-gradient(160deg,#e2f7ea,#a9e7c0)}
+.magi-cta{margin:10px 14px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--mark);text-align:center;font-weight:600;padding:9px;font-size:14px}
+
+/* ferramentas menores */
+.small-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--line);margin-top:28px}
+.small-grid article{padding:24px;border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+.small-grid article:nth-child(3n){border-right:0}
+.small-grid article:nth-last-child(-n+3){border-bottom:0}
+.small-grid h4{font:800 22px/1.15 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+.small-grid p{margin:0;font-size:15.5px;color:#333}
+.small-title{font:800 30px/1.1 var(--display);letter-spacing:-.03em;margin:88px 0 0}
+
+/* teologia */
+.theo-feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.theo-feature h3{font:800 clamp(34px,4.4vw,58px)/1 var(--display);letter-spacing:-.035em;margin:0 0 16px}
+.theo-feature .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.theo-feature .pair img{border:2px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);background:#fff}
+.theo-feature .pair img:first-child{grid-column:1/3}
+.stats{display:flex;gap:34px;margin:22px 0 6px}
+.stats b{display:block;font:800 40px/1 var(--display);letter-spacing:-.03em}
+.stats span{font-size:14px;color:var(--soft)}
+.docs{margin-top:80px;border-top:2px solid var(--line)}
+.doc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 130px;gap:28px;align-items:baseline;padding:20px 0;border-bottom:2px solid var(--line)}
+.doc h4{font:600 22px/1.2 var(--display);letter-spacing:-.015em;margin:0}
+.doc p{margin:0;color:#333;font-size:15.5px}
+.langs{display:flex;gap:5px;justify-content:flex-end}
+.langs span{border:2px solid var(--ink);border-radius:6px;font-size:12px;font-weight:700;padding:0 6px;letter-spacing:.02em}
+.comics-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:88px 0 26px}
+.comics-head h3{font:800 34px/1.05 var(--display);letter-spacing:-.03em;margin:0}
+.comics-head p{margin:0;max-width:44ch;color:var(--soft)}
+.shelf{display:flex;gap:18px;overflow-x:auto;padding:6px 6px 22px;scroll-snap-type:x mandatory}
+.shelf figure{flex:0 0 300px;margin:0;scroll-snap-align:start}
+.shelf img{border:2px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);aspect-ratio:16/9;object-fit:cover;background:#fff}
+.shelf figcaption{font-size:14px;font-weight:600;margin-top:12px}
+
+/* stack */
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.stack-grid h4{font:800 20px/1.2 var(--display);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.stack-grid ul{list-style:none;margin:0;padding:0;font-size:15.5px}
+.stack-grid li{padding:4px 0}
+
+/* fim */
+.end{padding:110px 0 70px}
+.end h2{font:800 clamp(40px,6.4vw,88px)/.98 var(--display);letter-spacing:-.045em;margin:0;max-width:16ch}
+.end p{font-size:19px;max-width:46ch;margin:28px 0 0}
+.end .btn{display:inline-block;margin-top:30px;border:2px solid var(--ink);border-radius:12px;padding:14px 22px;font-weight:600;text-decoration:none;background:var(--mark);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.end .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.end .btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(--soft)}
+
+@media (max-width:900px){
+  .hero{padding:64px 0 52px}
+  .hero-sub,.project,.theo-feature{grid-template-columns:1fr;gap:32px}
+  .project.flip .copy{order:0}
+  .sec-head,.comics-head{flex-direction:column;align-items:flex-start}
+  .small-grid{grid-template-columns:1fr}
+  .small-grid article{border-right:0 !important;border-bottom:2px solid var(--line) !important}
+  .small-grid article:last-child{border-bottom:0 !important}
+  .doc{grid-template-columns:1fr;gap:8px}
+  .langs{justify-content:flex-start}
+  .stack-grid{grid-template-columns:repeat(2,1fr)}
+  .top nav{gap:16px}
+  section.block{padding:72px 0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .top nav a:nth-child(3){display:none}
+  .miner{grid-template-columns:1fr;height:auto}
+  .miner .page{display:none}
+  .flow{height:420px}
+  .node{width:44%}
+  .stack-grid{grid-template-columns:1fr}
+  .stats{gap:22px}
+  .shelf figure{flex-basis:250px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .gap::after{animation:none}
+  .end .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Samuel, início"><span>Samuel</span></a>
+    <nav aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#teologia">Teologia</a>
+      <a href="#ferramentas">Ferramentas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Eu construo <span class="gap" id="gap" aria-live="polite">plataformas de WhatsApp</span></h1>
+      <div class="hero-sub">
+        <p>Sou o Samuel, empreendedor brasileiro. Tiro ideias do papel e coloco no ar: do código ao checkout, do servidor à página de vendas. Esses são alguns dos projetos que eu já fiz.</p>
+        <ul class="facts" aria-label="Números">
+          <li><b>5</b><span>produtos construídos do zero</span></li>
+          <li><b>13</b><span>idiomas no LingoGap</span></li>
+          <li><b>4</b><span>streamings integrados</span></li>
+          <li><b>500+</b><span>ilustrações em documentos de fé</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projetos" aria-labelledby="t-projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="t-projetos">Projetos</h2>
+        <p>Produtos de verdade, usados no dia a dia de vendas, ensino de idiomas e automação. O código fica em repositórios privados.</p>
+      </div>
+
+      <!-- WhatsFlow -->
+      <article class="project">
+        <div class="copy">
+          <span class="status">Em produção</span>
+          <h3>WhatsFlow</h3>
+          <p class="lead">Plataforma própria de automação de WhatsApp com editor visual de fluxos, feita para rodar funis de venda com milhares de leads por dia.</p>
+          <ul class="does">
+            <li>Editor arrastar e soltar com 15 tipos de bloco: áudio, vídeo, imagem, PDF, espera, condição, etiquetas e webhook</li>
+            <li>Conexões ilimitadas por QR Code, isoladas: um número bloqueado não derruba os outros</li>
+            <li>Chat ao vivo para assumir a conversa e devolver ao robô</li>
+            <li>Contadores em cada bloco para ver onde o lead para</li>
+          </ul>
+          <p class="stack"><b>Feito com</b> Node, TypeScript, Express, PostgreSQL, Prisma, React Flow e Tailwind, numa VPS própria</p>
+        </div>
+        <div class="frame" aria-label="Ilustração do editor de fluxos">
+          <div class="bar"><i></i><i></i><i></i><em>Funil de vendas, ativo</em></div>
+          <div class="flow">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M34 17 C 42 17, 30 45, 37 45" fill="none" stroke="#121212" stroke-width=".6"/>
+              <path d="M68 45 C 76 45, 66 73, 71 75" fill="none" stroke="#121212" stroke-width=".6"/>
+              <path d="M68 45 C 74 45, 30 72, 33 76" fill="none" stroke="#121212" stroke-width=".6" stroke-dasharray="1.6 1.2"/>
+            </svg>
+            <div class="node trig" style="left:4%;top:8%"><small>Gatilho</small><b>Primeira mensagem</b><span class="cnt">3.214</span></div>
+            <div class="node" style="left:37%;top:36%"><small>Mensagem</small><b>Áudio de boas-vindas e pergunta</b><span class="cnt">3.198</span></div>
+            <div class="node" style="left:2%;top:70%"><small>Sem resposta em 10 min</small><b>Lembrete com vídeo</b><span class="cnt">1.044</span></div>
+            <div class="node" style="left:66%;top:70%"><small>Respondeu</small><b>Oferta e chave Pix</b><span class="cnt">2.090</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LingoGap -->
+      <article class="project flip">
+        <div class="copy">
+          <span class="status">Produto comercial</span>
+          <h3>LingoGap</h3>
+          <p class="lead">Extensão do Chrome para aprender idiomas assistindo o que você já gosta. O vídeo pausa em cada fala e você completa a palavra que falta.</p>
+          <ul class="does">
+            <li>Funciona no YouTube, Netflix, Prime Video e Disney+</li>
+            <li>A pausa acaba exatamente quando a pessoa termina de falar</li>
+            <li>Tradução da palavra pelo contexto da frase e flashcards automáticos</li>
+            <li>Transcrição no próprio navegador quando o vídeo não tem legenda</li>
+            <li>13 idiomas, conta com login por código e assinatura mensal e anual</li>
+          </ul>
+          <p class="stack"><b>Feito com</b> Chrome Manifest V3, reconhecimento de fala em WebAssembly, API própria em Docker, Supabase, Resend, Cloudflare e checkout com webhook</p>
+          <a class="visit" href="https://lingogap.site" target="_blank" rel="noopener">Ver o site lingogap.site</a>
+        </div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><em>Captura real da extensão</em></div>
+          <img src="img/lingogap.webp" width="1100" height="688" alt="Exercício do LingoGap: a frase 'I can't marry him' com a palavra que falta preenchida em verde." loading="lazy">
+        </div>
+      </article>
+
+      <!-- Minerador -->
+      <article class="project">
+        <div class="copy">
+          <span class="status">Em uso</span>
+          <h3>Minerador de Anúncios</h3>
+          <p class="lead">Extensão que lê a Biblioteca de Anúncios da Meta inteira e mostra quais ofertas estão escalando agora.</p>
+          <ul class="does">
+            <li>Painel lateral com a página rolando sozinha durante a mineração</li>
+            <li>Rankings ao vivo: mais quentes, mais vistos, mais duplicados, mais tempo no ar</li>
+            <li>Filtros por WhatsApp, anúncios ativos, país, nicho e formato</li>
+            <li>Planilha de gestão de ofertas gerada na hora, com métricas reais de cada post</li>
+            <li>Proteção que pausa e libera memória antes de o navegador travar</li>
+          </ul>
+          <p class="stack"><b>Feito com</b> Chrome Manifest V3, leitura das respostas da própria página e geração de Excel no navegador</p>
+        </div>
+        <div class="frame" aria-label="Ilustração do painel do Minerador">
+          <div class="bar"><i></i><i></i><i></i><em>Biblioteca de Anúncios</em></div>
+          <div class="miner">
+            <div class="page" aria-hidden="true">
+              <div class="ad"><div class="tag"><span>#1</span><span>87 duplicados</span><span>WhatsApp</span></div><div class="ph"></div></div>
+              <div class="ad"><div class="tag"><span>#2</span><span>41 dias no ar</span></div><div class="ph"></div></div>
+              <div class="ad"><div class="tag"><span>#3</span><span>WhatsApp</span></div><div class="ph"></div></div>
+            </div>
+            <div class="panel">
+              <div class="search"><div>receitas fit</div><button type="button" tabindex="-1">Minerar</button></div>
+              <div class="chips"><span class="on">Mais quentes</span><span class="on">Só WhatsApp</span><span>Ativos</span><span>30+ dias</span></div>
+              <ol class="rank">
+                <li><b>1</b><div>Receitas sem açúcar<em>87 duplicados, 41 dias</em></div><span class="heat">96</span></li>
+                <li><b>2</b><div>Pão sem glúten<em>52 duplicados, 33 dias</em></div><span class="heat">91</span></li>
+                <li><b>3</b><div>Marmitas da semana<em>38 duplicados, 19 dias</em></div><span class="heat">84</span></li>
+                <li><b>4</b><div>Chás para desinchar<em>21 duplicados, 12 dias</em></div><span class="heat">77</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- VSL Player -->
+      <article class="project flip">
+        <div class="copy">
+          <span class="status">Pronto para o ar</span>
+          <h3>VSL Player</h3>
+          <p class="lead">Player de vídeo próprio para páginas de venda, no estilo dos players profissionais, com painel de métricas e sem mensalidade de plataforma.</p>
+          <ul class="does">
+            <li>Autoplay mudo com aviso para ouvir e volta ao início com som</li>
+            <li>Barra de progresso acelerada e "continuar assistindo"</li>
+            <li>Marca o segundo do pitch, mostra quem chegou nele e libera o botão de compra</li>
+            <li>Retenção, plays por dia, país e dispositivo</li>
+          </ul>
+          <p class="stack"><b>Feito com</b> Node, Express, SQLite, Docker e vídeo entregue pela Cloudflare R2, pensado para 30 mil plays por mês</p>
+        </div>
+        <div class="frame" aria-label="Ilustração do player e do gráfico de retenção">
+          <div class="bar"><i></i><i></i><i></i><em>Painel do VSL Player</em></div>
+          <div class="vsl">
+            <div class="player">
+              <div class="unmute">Seu vídeo já começou<small>Clique para ouvir</small></div>
+              <div class="prog"><i></i></div>
+            </div>
+            <div class="chart">
+              <header><span>Retenção</span><b>Pitch em 12:40: 38% chegaram</b></header>
+              <svg viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 6 C 30 10, 50 28, 80 34 S 140 46, 170 52 S 230 64, 300 74 L300 92 L0 92Z" fill="#dcf36b"/>
+                <path d="M0 6 C 30 10, 50 28, 80 34 S 140 46, 170 52 S 230 64, 300 74" fill="none" stroke="#121212" stroke-width="2"/>
+                <line x1="196" y1="0" x2="196" y2="92" stroke="#121212" stroke-width="1.5" stroke-dasharray="4 3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      
+
+      
+
+      <h3 class="small-title" id="ferramentas">Ferramentas menores</h3>
+      <div class="small-grid">
+        <article><h4>Aquece Ads</h4><p>Extensão comercial para investigar anúncios de concorrentes: filtros, download de criativos em lote e licença por assinatura.</p></article>
+        <article><h4>Funis com agentes de IA</h4><p>Funis de WhatsApp com agentes de IA vendendo no Brasil, México, Argentina e Europa, com regras de atendimento próprias.</p></article>
+        <article><h4>Simulador de conversa</h4><p>Simulação de um funil de WhatsApp completo, para treinar e apresentar o atendimento antes de ir ao ar.</p></article>
+        <article><h4>Painel de métricas</h4><p>Dashboard de vendas ligado ao banco, com gráficos por dia e por etapa do funil.</p></article>
+        <article><h4>Aquecimento de chip</h4><p>Guia visual, dia a dia, para preparar um número novo de WhatsApp antes de rodar campanha.</p></article>
+        <article><h4>Fila automática</h4><p>Extensão que coloca prompts de geração de imagem em fila e baixa os resultados sozinha, em lote.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="teologia" aria-labelledby="t-teologia">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="t-teologia">Teologia</h2>
+        <p>Documentos, sites e quadrinhos para quem tem dúvidas sobre o cristianismo. Cada afirmação vem com a fonte, para qualquer pessoa conferir.</p>
+      </div>
+
+      <div class="theo-feature">
+        <div>
+          <h3>Why Should I Believe in Anything?</h3>
+          <p class="lead">Perguntas honestas sobre liberdade, Deus, sofrimento, Islã, ateísmo, a Bíblia e Jesus, respondidas em inglês simples. O documento admite quando um argumento é fraco e é direto quando a evidência é forte.</p>
+          <div class="stats">
+            <div><b>36</b><span>perguntas</span></div>
+            <div><b>526</b><span>ilustrações próprias</span></div>
+            <div><b>20+</b><span>dias de pesquisa</span></div>
+          </div>
+        </div>
+        <div class="pair">
+          <img src="img/wsib-crazy.webp" alt="Ilustração: um boneco aponta para outro e pergunta se ele é louco por acreditar em Jesus." loading="lazy">
+          <img src="img/wsib-questions.webp" alt="Ilustração: o cristianismo permite perguntas." loading="lazy">
+          <img src="img/wsib-honest.webp" alt="Ilustração: mantenha suas perguntas, seja honesto." loading="lazy">
+        </div>
+      </div>
+
+      <div class="docs" role="list">
+        <div class="doc" role="listitem"><h4>O Jesus Esquecido: resposta completa</h4><p>Site com busca, índice, modo escuro, perguntas para pesquisar em cada ponto e caixa de perguntas com IA.</p><div class="langs"><span>PT</span><span>TR</span></div></div>
+        <div class="doc" role="listitem"><h4>Resposta a objeções sobre Jesus</h4><p>24 pontos sobre manuscritos, Trindade, Paulo, o Alcorão e a história da Igreja, em capítulos.</p><div class="langs"><span>PT</span><span>TR</span></div></div>
+        <div class="doc" role="listitem"><h4>301 profecias cumpridas em Jesus</h4><p>Catálogo das profecias com as referências.</p><div class="langs"><span>EN</span><span>PT</span><span>TR</span></div></div>
+        <div class="doc" role="listitem"><h4>The Examination</h4><p>Resposta às cerca de 44 acusações do vídeo "Why Christianity Is Impossible, Part 2".</p><div class="langs"><span>EN</span></div></div>
+        <div class="doc" role="listitem"><h4>Ten Questions I Could Not Get Past</h4><p>Dez problemas que as respostas islâmicas tradicionais não resolvem.</p><div class="langs"><span>EN</span><span>TR</span></div></div>
+        <div class="doc" role="listitem"><h4>The Qur'an Under Cross-Examination</h4><p>O Alcorão testado pelos próprios critérios que ele propõe.</p><div class="langs"><span>EN</span></div></div>
+        <div class="doc" role="listitem"><h4>Did Paul Invent Christianity?</h4><p>Paulo, os apóstolos e o que as fontes mais antigas mostram.</p><div class="langs"><span>EN</span></div></div>
+      </div>
+
+      <div class="comics-head">
+        <h3>Série ilustrada</h3>
+        <p>22 livretos desenhados, de 12 a 15 páginas cada, que explicam um argumento por vez. Arraste para o lado.</p>
+      </div>
+      <div class="shelf" tabindex="0" aria-label="Capas da série ilustrada">
+        <figure><img src="img/c-rational-faith.webp" alt="" loading="lazy"><figcaption>Rational Faith</figcaption></figure>
+        <figure><img src="img/c-the-resurrection-case.webp" alt="" loading="lazy"><figcaption>The Resurrection Case</figcaption></figure>
+        <figure><img src="img/c-testing-the-bible.webp" alt="" loading="lazy"><figcaption>Testing the Bible</figcaption></figure>
+        <figure><img src="img/c-christianity-versus-islam.webp" alt="" loading="lazy"><figcaption>Christianity versus Islam</figcaption></figure>
+        <figure><img src="img/c-beyond-the-cage.webp" alt="" loading="lazy"><figcaption>Beyond the Cage</figcaption></figure>
+        <figure><img src="img/c-beyond-the-crutch.webp" alt="" loading="lazy"><figcaption>Beyond the Crutch</figcaption></figure>
+        <figure><img src="img/c-beyond-the-placebo.webp" alt="" loading="lazy"><figcaption>Beyond the Placebo</figcaption></figure>
+        <figure><img src="img/c-defending-jonah-and-noah.webp" alt="" loading="lazy"><figcaption>Defending Jonah and Noah</figcaption></figure>
+        <figure><img src="img/c-god-and-animal-suffering.webp" alt="" loading="lazy"><figcaption>God and Animal Suffering</figcaption></figure>
+        <figure><img src="img/c-too-smart-for-god.webp" alt="" loading="lazy"><figcaption>Too Smart for God</figcaption></figure>
+        <figure><img src="img/c-trinity-sketched.webp" alt="" loading="lazy"><figcaption>Trinity Sketched</figcaption></figure>
+        <figure><img src="img/c-finding-the-hidden-god.webp" alt="" loading="lazy"><figcaption>Finding the Hidden God</figcaption></figure>
+        <figure><img src="img/c-following-jesus-with-doubt.webp" alt="" loading="lazy"><figcaption>Following Jesus With Doubt</figcaption></figure>
+        <figure><img src="img/c-bible-and-slavery.webp" alt="" loading="lazy"><figcaption>Bible and Slavery</figcaption></figure>
+        <figure><img src="img/c-miracles-and-the-resurrection.webp" alt="" loading="lazy"><figcaption>Miracles and the Resurrection</figcaption></figure>
+        <figure><img src="img/c-when-answers-count.webp" alt="" loading="lazy"><figcaption>When Answers Count</figcaption></figure>
+        <figure><img src="img/c-why-goodness-fails.webp" alt="" loading="lazy"><figcaption>Why Goodness Fails</figcaption></figure>
+        <figure><img src="img/c-beyond-forced-belief.webp" alt="" loading="lazy"><figcaption>Beyond Forced Belief</figcaption></figure>
+        <figure><img src="img/c-beyond-the-religious-cage.webp" alt="" loading="lazy"><figcaption>Beyond the Religious Cage</figcaption></figure>
+        <figure><img src="img/c-following-jesus-beyond-religion.webp" alt="" loading="lazy"><figcaption>Following Jesus Beyond Religion</figcaption></figure>
+        <figure><img src="img/c-god-and-the-problem-of-abuse.webp" alt="" loading="lazy"><figcaption>God and the Problem of Abuse</figcaption></figure>
+        <figure><img src="img/c-understanding-ancient-severity.webp" alt="" loading="lazy"><figcaption>Understanding Ancient Severity</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="t-stack">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="t-stack">Com o que eu trabalho</h2></div>
+      <div class="stack-grid">
+        <div><h4>Produto</h4><ul><li>Node e TypeScript</li><li>React e Tailwind</li><li>Extensões do Chrome</li></ul></div>
+        <div><h4>Dados e infraestrutura</h4><ul><li>PostgreSQL e Supabase</li><li>Docker e VPS</li><li>Render, Railway e Cloudflare</li></ul></div>
+        <div><h4>Pagamentos</h4><ul><li>Pix e boleto</li><li>OXXO e SPEI no México</li><li>Checkouts com webhook</li></ul></div>
+        <div><h4>IA e vendas</h4><ul><li>Agentes de atendimento</li><li>Geração de imagem e fala</li><li>Funis de WhatsApp</li><li>Anúncios na Meta</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2>Quer ver algum projeto de perto?</h2>
+      <p>Os repositórios são privados. Se você quer ver o código ou os documentos completos de algum projeto, me peça acesso pelo GitHub.</p>
+      <a class="btn" href="https://github.com/samueltavarescalixto-bot" target="_blank" rel="noopener">Abrir meu GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Samuel, Brasil. Todos os projetos e textos são proprietários.</div>
+</footer>
+
+<script>
+(function(){
+  var words=["plataformas de WhatsApp","extensões para o Chrome","agentes de IA","players de vídeo","defesas da fé"];
+  var el=document.getElementById('gap');
+  if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i=0,txt=words[0],pos=txt.length,del=true,wait=1600;
+  function tick(){
+    if(wait>0){wait-=60;return setTimeout(tick,60)}
+    if(del){pos--; el.textContent=txt.slice(0,pos)||'\u00a0';
+      if(pos<=0){del=false;i=(i+1)%words.length;txt=words[i]}
+      return setTimeout(tick,32)}
+    pos++; el.textContent=txt.slice(0,pos);
+    if(pos>=txt.length){del=true;wait=1700}
+    setTimeout(tick,58);
+  }
+  setTimeout(tick,1200);
+})();
+</script>
+</body>
+</html>
