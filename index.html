@@ -165,11 +165,11 @@ section.block{padding:96px 0;border-bottom:2px solid var(--line)}
 .stats b{display:block;font:800 40px/1 var(--display);letter-spacing:-.03em}
 .stats span{font-size:14px;color:var(--soft)}
 .docs{margin-top:80px;border-top:2px solid var(--line)}
-.doc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 130px;gap:28px;align-items:baseline;padding:20px 0;border-bottom:2px solid var(--line)}
+.doc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.8fr) 250px;gap:28px;align-items:baseline;padding:20px 0;border-bottom:2px solid var(--line)}
 .doc h4{font:600 22px/1.2 var(--display);letter-spacing:-.015em;margin:0}
 .doc p{margin:0;color:#333;font-size:15.5px}
-.langs{display:flex;gap:5px;justify-content:flex-end}
-.langs span{border:2px solid var(--ink);border-radius:6px;font-size:12px;font-weight:700;padding:0 6px;letter-spacing:.02em}
+.langs{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.langs span{border:2px solid var(--ink);border-radius:6px;font-size:12.5px;font-weight:600;padding:1px 8px;white-space:nowrap}
 .comics-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:88px 0 26px}
 .comics-head h3{font:800 34px/1.05 var(--display);letter-spacing:-.03em;margin:0}
 .comics-head p{margin:0;max-width:44ch;color:var(--soft)}
@@ -178,6 +178,12 @@ section.block{padding:96px 0;border-bottom:2px solid var(--line)}
 .shelf img{border:2px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);aspect-ratio:16/9;object-fit:cover;background:#fff}
 .shelf figcaption{font-size:14px;font-weight:600;margin-top:12px}
 
+.theo-stats{list-style:none;margin:0 0 72px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--line);background:var(--mark)}
+.theo-stats li{padding:22px 22px 20px;border-right:2px solid var(--line)}
+.theo-stats li:last-child{border-right:0}
+.theo-stats b{display:block;font:800 clamp(40px,4.6vw,60px)/1 var(--display);letter-spacing:-.04em}
+.theo-stats span{font-size:15px}
+.feat-note{font-weight:600;margin:0;padding-left:14px;border-left:4px solid var(--mark)}
 /* stack */
 .stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .stack-grid h4{font:800 20px/1.2 var(--display);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
@@ -186,11 +192,9 @@ section.block{padding:96px 0;border-bottom:2px solid var(--line)}
 
 /* fim */
 .end{padding:110px 0 70px}
-.end h2{font:800 clamp(40px,6.4vw,88px)/.98 var(--display);letter-spacing:-.045em;margin:0;max-width:16ch}
-.end p{font-size:19px;max-width:46ch;margin:28px 0 0}
-.end .btn{display:inline-block;margin-top:30px;border:2px solid var(--ink);border-radius:12px;padding:14px 22px;font-weight:600;text-decoration:none;background:var(--mark);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.end .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
-.end .btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.end h2{font:800 clamp(38px,6vw,84px)/1.02 var(--display);letter-spacing:-.045em;margin:0}
+.gap-static{white-space:nowrap}
+.end p{font-size:21px;max-width:40ch;margin:28px 0 0}
 footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(--soft)}
 
 @media (max-width:900px){
@@ -204,6 +208,9 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
   .doc{grid-template-columns:1fr;gap:8px}
   .langs{justify-content:flex-start}
   .stack-grid{grid-template-columns:repeat(2,1fr)}
+  .theo-stats{grid-template-columns:repeat(2,1fr)}
+  .theo-stats li:nth-child(2){border-right:0}
+  .theo-stats li:nth-child(-n+2){border-bottom:2px solid var(--line)}
   .top nav{gap:16px}
   section.block{padding:72px 0}
 }
@@ -221,7 +228,6 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .gap::after{animation:none}
-  .end .btn{transition:none}
 }
 </style>
 </head>
@@ -258,7 +264,7 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
     <div class="wrap">
       <div class="sec-head">
         <h2 id="t-projetos">Projetos</h2>
-        <p>Produtos de verdade, usados no dia a dia de vendas, ensino de idiomas e automação. O código fica em repositórios privados.</p>
+        <p>Produtos de verdade, usados no dia a dia de vendas, ensino de idiomas e automação.</p>
       </div>
 
       <!-- WhatsFlow -->
@@ -405,16 +411,18 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
         <h2 id="t-teologia">Teologia</h2>
         <p>Documentos, sites e quadrinhos para quem tem dúvidas sobre o cristianismo. Cada afirmação vem com a fonte, para qualquer pessoa conferir.</p>
       </div>
+      <ul class="theo-stats" aria-label="Números da teologia">
+        <li><b>100+</b><span>perguntas respondidas</span></li>
+        <li><b>60+</b><span>dias de pesquisa</span></li>
+        <li><b>500+</b><span>ilustrações próprias</span></li>
+        <li><b>3</b><span>idiomas: português, inglês e turco</span></li>
+      </ul>
 
       <div class="theo-feature">
         <div>
           <h3>Why Should I Believe in Anything?</h3>
           <p class="lead">Perguntas honestas sobre liberdade, Deus, sofrimento, Islã, ateísmo, a Bíblia e Jesus, respondidas em inglês simples. O documento admite quando um argumento é fraco e é direto quando a evidência é forte.</p>
-          <div class="stats">
-            <div><b>36</b><span>perguntas</span></div>
-            <div><b>526</b><span>ilustrações próprias</span></div>
-            <div><b>20+</b><span>dias de pesquisa</span></div>
-          </div>
+          <p class="feat-note">O maior documento da coleção: 36 perguntas e mais de 500 ilustrações feitas para ele.</p>
         </div>
         <div class="pair">
           <img src="img/wsib-crazy.webp" alt="Ilustração: um boneco aponta para outro e pergunta se ele é louco por acreditar em Jesus." loading="lazy">
@@ -424,18 +432,18 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
       </div>
 
       <div class="docs" role="list">
-        <div class="doc" role="listitem"><h4>O Jesus Esquecido: resposta completa</h4><p>Site com busca, índice, modo escuro, perguntas para pesquisar em cada ponto e caixa de perguntas com IA.</p><div class="langs"><span>PT</span><span>TR</span></div></div>
-        <div class="doc" role="listitem"><h4>Resposta a objeções sobre Jesus</h4><p>24 pontos sobre manuscritos, Trindade, Paulo, o Alcorão e a história da Igreja, em capítulos.</p><div class="langs"><span>PT</span><span>TR</span></div></div>
-        <div class="doc" role="listitem"><h4>301 profecias cumpridas em Jesus</h4><p>Catálogo das profecias com as referências.</p><div class="langs"><span>EN</span><span>PT</span><span>TR</span></div></div>
-        <div class="doc" role="listitem"><h4>The Examination</h4><p>Resposta às cerca de 44 acusações do vídeo "Why Christianity Is Impossible, Part 2".</p><div class="langs"><span>EN</span></div></div>
-        <div class="doc" role="listitem"><h4>Ten Questions I Could Not Get Past</h4><p>Dez problemas que as respostas islâmicas tradicionais não resolvem.</p><div class="langs"><span>EN</span><span>TR</span></div></div>
-        <div class="doc" role="listitem"><h4>The Qur'an Under Cross-Examination</h4><p>O Alcorão testado pelos próprios critérios que ele propõe.</p><div class="langs"><span>EN</span></div></div>
-        <div class="doc" role="listitem"><h4>Did Paul Invent Christianity?</h4><p>Paulo, os apóstolos e o que as fontes mais antigas mostram.</p><div class="langs"><span>EN</span></div></div>
+        <div class="doc" role="listitem"><h4>O Jesus Esquecido: resposta completa</h4><p>Site com busca, índice, modo escuro, perguntas para pesquisar em cada ponto e caixa de perguntas com IA.</p><div class="langs"><span>Português</span><span>Turco</span></div></div>
+        <div class="doc" role="listitem"><h4>Resposta a objeções sobre Jesus</h4><p>24 pontos sobre manuscritos, Trindade, Paulo, o Alcorão e a história da Igreja, em capítulos.</p><div class="langs"><span>Português</span><span>Turco</span></div></div>
+        <div class="doc" role="listitem"><h4>301 profecias cumpridas em Jesus</h4><p>Catálogo das profecias com as referências.</p><div class="langs"><span>Português</span><span>Inglês</span><span>Turco</span></div></div>
+        <div class="doc" role="listitem"><h4>The Examination</h4><p>Resposta às cerca de 44 acusações do vídeo "Why Christianity Is Impossible, Part 2".</p><div class="langs"><span>Inglês</span></div></div>
+        <div class="doc" role="listitem"><h4>Ten Questions I Could Not Get Past</h4><p>Dez problemas que as respostas islâmicas tradicionais não resolvem.</p><div class="langs"><span>Inglês</span><span>Turco</span></div></div>
+        <div class="doc" role="listitem"><h4>The Qur'an Under Cross-Examination</h4><p>O Alcorão testado pelos próprios critérios que ele propõe.</p><div class="langs"><span>Inglês</span></div></div>
+        <div class="doc" role="listitem"><h4>Did Paul Invent Christianity?</h4><p>Paulo, os apóstolos e o que as fontes mais antigas mostram.</p><div class="langs"><span>Inglês</span></div></div>
       </div>
 
       <div class="comics-head">
         <h3>Série ilustrada</h3>
-        <p>22 livretos desenhados, de 12 a 15 páginas cada, que explicam um argumento por vez. Arraste para o lado.</p>
+        <p>22 livretos desenhados, de 12 a 15 páginas cada, sobre teologia, islamismo e perguntas morais: sofrimento, liberdade, escravidão na Bíblia, a ressurreição, a Trindade e mais. Arraste para o lado.</p>
       </div>
       <div class="shelf" tabindex="0" aria-label="Capas da série ilustrada">
         <figure><img src="img/c-rational-faith.webp" alt="" loading="lazy"><figcaption>Rational Faith</figcaption></figure>
@@ -470,17 +478,16 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
       <div class="stack-grid">
         <div><h4>Produto</h4><ul><li>Node e TypeScript</li><li>React e Tailwind</li><li>Extensões do Chrome</li></ul></div>
         <div><h4>Dados e infraestrutura</h4><ul><li>PostgreSQL e Supabase</li><li>Docker e VPS</li><li>Render, Railway e Cloudflare</li></ul></div>
-        <div><h4>Pagamentos</h4><ul><li>Pix e boleto</li><li>OXXO e SPEI no México</li><li>Checkouts com webhook</li></ul></div>
+        <div><h4>Pagamentos</h4><ul><li>Pix e boleto no Brasil</li><li>OXXO e SPEI no México</li><li>Transferência na Argentina e na Europa</li><li>Checkouts com webhook</li></ul></div>
         <div><h4>IA e vendas</h4><ul><li>Agentes de atendimento</li><li>Geração de imagem e fala</li><li>Funis de WhatsApp</li><li>Anúncios na Meta</li></ul></div>
       </div>
     </div>
   </section>
 
-  <section class="end">
+  <section class="end" aria-labelledby="t-next">
     <div class="wrap">
-      <h2>Quer ver algum projeto de perto?</h2>
-      <p>Os repositórios são privados. Se você quer ver o código ou os documentos completos de algum projeto, me peça acesso pelo GitHub.</p>
-      <a class="btn" href="https://github.com/eusamuelcalixto" target="_blank" rel="noopener">Abrir meu GitHub</a>
+      <h2 id="t-next">Próximo projeto: <span class="gap gap-static">em construção</span></h2>
+      <p>Por enquanto é isso. Tem muito mais vindo por aí, e esta página vai crescendo junto.</p>
     </div>
   </section>
 </main>
