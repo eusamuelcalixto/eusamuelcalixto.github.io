@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Samuel — projetos</title>
-<meta name="description" content="Plataformas de WhatsApp, extensões para o Chrome, players de vídeo e documentos de apologética cristã feitos por Samuel.">
+<meta name="description" content="Plataformas de WhatsApp, extensões para o Chrome e players de vídeo feitos por Samuel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -155,35 +155,6 @@ section.block{padding:96px 0;border-bottom:2px solid var(--line)}
 .small-grid p{margin:0;font-size:15.5px;color:#333}
 .small-title{font:800 30px/1.1 var(--display);letter-spacing:-.03em;margin:88px 0 0}
 
-/* teologia */
-.theo-feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
-.theo-feature h3{font:800 clamp(34px,4.4vw,58px)/1 var(--display);letter-spacing:-.035em;margin:0 0 16px}
-.theo-feature .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.theo-feature .pair img{border:2px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);background:#fff}
-.theo-feature .pair img:first-child{grid-column:1/3}
-.stats{display:flex;gap:34px;margin:22px 0 6px}
-.stats b{display:block;font:800 40px/1 var(--display);letter-spacing:-.03em}
-.stats span{font-size:14px;color:var(--soft)}
-.docs{margin-top:80px;border-top:2px solid var(--line)}
-.doc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.8fr) 250px;gap:28px;align-items:baseline;padding:20px 0;border-bottom:2px solid var(--line)}
-.doc h4{font:600 22px/1.2 var(--display);letter-spacing:-.015em;margin:0}
-.doc p{margin:0;color:#333;font-size:15.5px}
-.langs{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.langs span{border:2px solid var(--ink);border-radius:6px;font-size:12.5px;font-weight:600;padding:1px 8px;white-space:nowrap}
-.comics-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:88px 0 26px}
-.comics-head h3{font:800 34px/1.05 var(--display);letter-spacing:-.03em;margin:0}
-.comics-head p{margin:0;max-width:44ch;color:var(--soft)}
-.shelf{display:flex;gap:18px;overflow-x:auto;padding:6px 6px 22px;scroll-snap-type:x mandatory}
-.shelf figure{flex:0 0 300px;margin:0;scroll-snap-align:start}
-.shelf img{border:2px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);aspect-ratio:16/9;object-fit:cover;background:#fff}
-.shelf figcaption{font-size:14px;font-weight:600;margin-top:12px}
-
-.theo-stats{list-style:none;margin:0 0 72px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--line);background:var(--mark)}
-.theo-stats li{padding:22px 22px 20px;border-right:2px solid var(--line)}
-.theo-stats li:last-child{border-right:0}
-.theo-stats b{display:block;font:800 clamp(40px,4.6vw,60px)/1 var(--display);letter-spacing:-.04em}
-.theo-stats span{font-size:15px}
-.feat-note{font-weight:600;margin:0;padding-left:14px;border-left:4px solid var(--mark)}
 /* stack */
 .stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .stack-grid h4{font:800 20px/1.2 var(--display);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
@@ -199,18 +170,13 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
 
 @media (max-width:900px){
   .hero{padding:64px 0 52px}
-  .hero-sub,.project,.theo-feature{grid-template-columns:1fr;gap:32px}
+  .hero-sub,.project{grid-template-columns:1fr;gap:32px}
   .project.flip .copy{order:0}
-  .sec-head,.comics-head{flex-direction:column;align-items:flex-start}
+  .sec-head{flex-direction:column;align-items:flex-start}
   .small-grid{grid-template-columns:1fr}
   .small-grid article{border-right:0 !important;border-bottom:2px solid var(--line) !important}
   .small-grid article:last-child{border-bottom:0 !important}
-  .doc{grid-template-columns:1fr;gap:8px}
-  .langs{justify-content:flex-start}
   .stack-grid{grid-template-columns:repeat(2,1fr)}
-  .theo-stats{grid-template-columns:repeat(2,1fr)}
-  .theo-stats li:nth-child(2){border-right:0}
-  .theo-stats li:nth-child(-n+2){border-bottom:2px solid var(--line)}
   .top nav{gap:16px}
   section.block{padding:72px 0}
 }
@@ -223,7 +189,6 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
   .node{width:44%}
   .stack-grid{grid-template-columns:1fr}
   .stats{gap:22px}
-  .shelf figure{flex-basis:250px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -238,7 +203,6 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
     <a class="brand" href="#inicio" aria-label="Samuel, início"><span>Samuel</span></a>
     <nav aria-label="Seções">
       <a href="#projetos">Projetos</a>
-      <a href="#teologia">Teologia</a>
       <a href="#ferramentas">Ferramentas</a>
     </nav>
   </div>
@@ -254,7 +218,7 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
           <li><b>5</b><span>produtos construídos do zero</span></li>
           <li><b>13</b><span>idiomas no LingoGap</span></li>
           <li><b>4</b><span>streamings integrados</span></li>
-          <li><b>500+</b><span>ilustrações em documentos de fé</span></li>
+          <li><b>15</b><span>tipos de bloco no WhatsFlow</span></li>
         </ul>
       </div>
     </div>
@@ -405,74 +369,7 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
     </div>
   </section>
 
-  <section class="block" id="teologia" aria-labelledby="t-teologia">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="t-teologia">Teologia</h2>
-        <p>Documentos, sites e quadrinhos para quem tem dúvidas sobre o cristianismo. Cada afirmação vem com a fonte, para qualquer pessoa conferir.</p>
-      </div>
-      <ul class="theo-stats" aria-label="Números da teologia">
-        <li><b>100+</b><span>perguntas respondidas</span></li>
-        <li><b>60+</b><span>dias de pesquisa</span></li>
-        <li><b>500+</b><span>ilustrações próprias</span></li>
-        <li><b>3</b><span>idiomas: português, inglês e turco</span></li>
-      </ul>
-
-      <div class="theo-feature">
-        <div>
-          <h3>Why Should I Believe in Anything?</h3>
-          <p class="lead">Perguntas honestas sobre liberdade, Deus, sofrimento, Islã, ateísmo, a Bíblia e Jesus, respondidas em inglês simples. O documento admite quando um argumento é fraco e é direto quando a evidência é forte.</p>
-          <p class="feat-note">O maior documento da coleção: 36 perguntas e mais de 500 ilustrações feitas para ele.</p>
-        </div>
-        <div class="pair">
-          <img src="img/wsib-crazy.webp" alt="Ilustração: um boneco aponta para outro e pergunta se ele é louco por acreditar em Jesus." loading="lazy">
-          <img src="img/wsib-questions.webp" alt="Ilustração: o cristianismo permite perguntas." loading="lazy">
-          <img src="img/wsib-honest.webp" alt="Ilustração: mantenha suas perguntas, seja honesto." loading="lazy">
-        </div>
-      </div>
-
-      <div class="docs" role="list">
-        <div class="doc" role="listitem"><h4>O Jesus Esquecido: resposta completa</h4><p>Site com busca, índice, modo escuro, perguntas para pesquisar em cada ponto e caixa de perguntas com IA.</p><div class="langs"><span>Português</span><span>Turco</span></div></div>
-        <div class="doc" role="listitem"><h4>Resposta a objeções sobre Jesus</h4><p>24 pontos sobre manuscritos, Trindade, Paulo, o Alcorão e a história da Igreja, em capítulos.</p><div class="langs"><span>Português</span><span>Turco</span></div></div>
-        <div class="doc" role="listitem"><h4>301 profecias cumpridas em Jesus</h4><p>Catálogo das profecias com as referências.</p><div class="langs"><span>Português</span><span>Inglês</span><span>Turco</span></div></div>
-        <div class="doc" role="listitem"><h4>The Examination</h4><p>Resposta às cerca de 44 acusações do vídeo "Why Christianity Is Impossible, Part 2".</p><div class="langs"><span>Inglês</span></div></div>
-        <div class="doc" role="listitem"><h4>Ten Questions I Could Not Get Past</h4><p>Dez problemas que as respostas islâmicas tradicionais não resolvem.</p><div class="langs"><span>Inglês</span><span>Turco</span></div></div>
-        <div class="doc" role="listitem"><h4>The Qur'an Under Cross-Examination</h4><p>O Alcorão testado pelos próprios critérios que ele propõe.</p><div class="langs"><span>Inglês</span></div></div>
-        <div class="doc" role="listitem"><h4>Did Paul Invent Christianity?</h4><p>Paulo, os apóstolos e o que as fontes mais antigas mostram.</p><div class="langs"><span>Inglês</span></div></div>
-      </div>
-
-      <div class="comics-head">
-        <h3>Série ilustrada</h3>
-        <p>22 livretos desenhados, de 12 a 15 páginas cada, sobre teologia, islamismo e perguntas morais: sofrimento, liberdade, escravidão na Bíblia, a ressurreição, a Trindade e mais. Arraste para o lado.</p>
-      </div>
-      <div class="shelf" tabindex="0" aria-label="Capas da série ilustrada">
-        <figure><img src="img/c-rational-faith.webp" alt="" loading="lazy"><figcaption>Rational Faith</figcaption></figure>
-        <figure><img src="img/c-the-resurrection-case.webp" alt="" loading="lazy"><figcaption>The Resurrection Case</figcaption></figure>
-        <figure><img src="img/c-testing-the-bible.webp" alt="" loading="lazy"><figcaption>Testing the Bible</figcaption></figure>
-        <figure><img src="img/c-christianity-versus-islam.webp" alt="" loading="lazy"><figcaption>Christianity versus Islam</figcaption></figure>
-        <figure><img src="img/c-beyond-the-cage.webp" alt="" loading="lazy"><figcaption>Beyond the Cage</figcaption></figure>
-        <figure><img src="img/c-beyond-the-crutch.webp" alt="" loading="lazy"><figcaption>Beyond the Crutch</figcaption></figure>
-        <figure><img src="img/c-beyond-the-placebo.webp" alt="" loading="lazy"><figcaption>Beyond the Placebo</figcaption></figure>
-        <figure><img src="img/c-defending-jonah-and-noah.webp" alt="" loading="lazy"><figcaption>Defending Jonah and Noah</figcaption></figure>
-        <figure><img src="img/c-god-and-animal-suffering.webp" alt="" loading="lazy"><figcaption>God and Animal Suffering</figcaption></figure>
-        <figure><img src="img/c-too-smart-for-god.webp" alt="" loading="lazy"><figcaption>Too Smart for God</figcaption></figure>
-        <figure><img src="img/c-trinity-sketched.webp" alt="" loading="lazy"><figcaption>Trinity Sketched</figcaption></figure>
-        <figure><img src="img/c-finding-the-hidden-god.webp" alt="" loading="lazy"><figcaption>Finding the Hidden God</figcaption></figure>
-        <figure><img src="img/c-following-jesus-with-doubt.webp" alt="" loading="lazy"><figcaption>Following Jesus With Doubt</figcaption></figure>
-        <figure><img src="img/c-bible-and-slavery.webp" alt="" loading="lazy"><figcaption>Bible and Slavery</figcaption></figure>
-        <figure><img src="img/c-miracles-and-the-resurrection.webp" alt="" loading="lazy"><figcaption>Miracles and the Resurrection</figcaption></figure>
-        <figure><img src="img/c-when-answers-count.webp" alt="" loading="lazy"><figcaption>When Answers Count</figcaption></figure>
-        <figure><img src="img/c-why-goodness-fails.webp" alt="" loading="lazy"><figcaption>Why Goodness Fails</figcaption></figure>
-        <figure><img src="img/c-beyond-forced-belief.webp" alt="" loading="lazy"><figcaption>Beyond Forced Belief</figcaption></figure>
-        <figure><img src="img/c-beyond-the-religious-cage.webp" alt="" loading="lazy"><figcaption>Beyond the Religious Cage</figcaption></figure>
-        <figure><img src="img/c-following-jesus-beyond-religion.webp" alt="" loading="lazy"><figcaption>Following Jesus Beyond Religion</figcaption></figure>
-        <figure><img src="img/c-god-and-the-problem-of-abuse.webp" alt="" loading="lazy"><figcaption>God and the Problem of Abuse</figcaption></figure>
-        <figure><img src="img/c-understanding-ancient-severity.webp" alt="" loading="lazy"><figcaption>Understanding Ancient Severity</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" aria-labelledby="t-stack">
+    <section class="block" aria-labelledby="t-stack">
     <div class="wrap">
       <div class="sec-head"><h2 id="t-stack">Com o que eu trabalho</h2></div>
       <div class="stack-grid">
@@ -493,12 +390,12 @@ footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(
 </main>
 
 <footer>
-  <div class="wrap">Samuel, Brasil. Todos os projetos e textos são proprietários.</div>
+  <div class="wrap">Samuel, Brasil. Todos os projetos são proprietários.</div>
 </footer>
 
 <script>
 (function(){
-  var words=["plataformas de WhatsApp","extensões para o Chrome","agentes de IA","players de vídeo","defesas da fé"];
+  var words=["plataformas de WhatsApp","extensões para o Chrome","agentes de IA","players de vídeo"];
   var el=document.getElementById('gap');
   if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var i=0,txt=words[0],pos=txt.length,del=true,wait=1600;
