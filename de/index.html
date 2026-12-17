@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Samuel — Projekte</title>
+<meta content="WhatsApp-Plattformen, Chrome-Erweiterungen und Videoplayer von Samuel." name="description"/>
+<link href="https://eusamuelcalixto.github.io/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://eusamuelcalixto.github.io/en/" hreflang="en" rel="alternate"/>
+<link href="https://eusamuelcalixto.github.io/de/" hreflang="de" rel="alternate"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --paper:#ffffff;
+  --ink:#121212;
+  --soft:#5b5b5b;
+  --line:#121212;
+  --mark:#dcf36b;      /* marca-texto: a lacuna do LingoGap */
+  --wash:#f3f3ef;
+  --blue:#2346ff;
+  --ok:#1f9d55;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --wrap:min(1180px,100% - 40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:800 22px/1 var(--display);text-decoration:none;letter-spacing:-.02em}
+.brand span{background:var(--mark);padding:0 .15em}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;font-weight:500;font-size:15px}
+.right{display:flex;align-items:center;gap:26px}
+.lang-switch{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.lang-switch a{font:600 13px/1 var(--body);text-decoration:none;padding:7px 10px;border-right:2px solid var(--ink)}
+.lang-switch a:last-child{border-right:0}
+.lang-switch a[aria-current]{background:var(--mark)}
+.lang-switch a:hover{background:var(--wash)}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* hero */
+.hero{padding:96px 0 72px;border-bottom:2px solid var(--line)}
+.hero h1{font:800 clamp(40px,7.4vw,104px)/1.02 var(--display);letter-spacing:-.045em;margin:0;min-height:2.1em}
+.gap{display:inline;border-bottom:.08em dashed var(--ink);background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gap::after{content:"";display:inline-block;width:.06em;height:.82em;margin-left:.04em;background:var(--ink);vertical-align:-.06em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-sub{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;margin-top:56px;align-items:end}
+.hero-sub p{font-size:21px;line-height:1.5;margin:0;max-width:34ch}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);border:2px solid var(--line)}
+.facts li{padding:16px 18px;border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+.facts li:nth-child(2n){border-right:0}
+.facts li:nth-last-child(-n+2){border-bottom:0}
+.facts b{display:block;font:800 30px/1.1 var(--display);letter-spacing:-.02em}
+.facts span{font-size:14px;color:var(--soft)}
+
+/* seções */
+section.block{padding:96px 0;border-bottom:2px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px}
+.sec-head h2{font:800 clamp(38px,5.6vw,72px)/1 var(--display);letter-spacing:-.04em;margin:0}
+.sec-head p{max-width:42ch;margin:0;color:var(--soft)}
+
+/* projetos */
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;padding:56px 0;border-top:2px dashed #cfcfc6}
+.project:first-of-type{border-top:0;padding-top:0}
+.project.flip .copy{order:2}
+.project h3{font:800 clamp(34px,4vw,52px)/1 var(--display);letter-spacing:-.035em;margin:0 0 14px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border:2px solid var(--line);border-radius:99px;padding:3px 12px 3px 10px;margin-bottom:18px}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.status.dev::before{background:#e0a100}
+.lead{font-size:19px;margin:0 0 18px}
+.does{margin:0 0 20px;padding:0;list-style:none}
+.does li{position:relative;padding-left:22px;margin:7px 0}
+.does li::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;background:var(--mark);border:2px solid var(--ink)}
+.stack{font-size:15px;color:var(--soft);margin:0}
+.stack b{color:var(--ink);font-weight:600}
+.visit{display:inline-block;margin-top:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* moldura dos visuais */
+.frame{border:2px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.frame .bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-bottom:2px solid var(--line);background:var(--wash);font-size:13px;color:var(--soft)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+.frame .bar em{font-style:normal;margin-left:8px}
+
+/* WhatsFlow: editor de fluxo */
+.flow{position:relative;height:380px;background-color:#fbfbf8;background-image:radial-gradient(#d6d6cc 1.2px,transparent 1.2px);background-size:18px 18px}
+.flow svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;width:31%;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:9px 11px;font-size:13px;line-height:1.35;box-shadow:3px 3px 0 var(--ink)}
+.node small{display:block;color:var(--soft);font-size:11.5px}
+.node b{font-weight:600}
+.node .cnt{position:absolute;top:-11px;right:-8px;background:var(--mark);border:2px solid var(--ink);border-radius:99px;font-size:11px;font-weight:700;padding:0 7px}
+.node.trig{background:var(--ink);color:#fff}
+.node.trig small{color:#c9c9c9}
+
+/* Minerador */
+.miner{display:grid;grid-template-columns:1fr 1.15fr;height:380px}
+.miner .page{background:var(--wash);padding:14px;display:grid;gap:10px;align-content:start;border-right:2px solid var(--line)}
+.ad{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:8px;font-size:12px}
+.ad .tag{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.ad .tag span{background:var(--ink);color:#fff;border-radius:4px;padding:0 5px;font-size:10.5px}
+.ad .ph{height:46px;border-radius:5px;background:repeating-linear-gradient(135deg,#e8e8e1 0 8px,#f4f4ef 8px 16px)}
+.miner .panel{padding:14px;font-size:13px}
+.miner .search{display:flex;gap:6px;margin-bottom:10px}
+.miner .search div{flex:1;border:2px solid var(--ink);border-radius:8px;padding:5px 9px}
+.miner .search button{border:2px solid var(--ink);border-radius:8px;background:var(--mark);font:600 12px var(--body);padding:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.chips span{border:1.5px solid var(--ink);border-radius:99px;padding:1px 8px;font-size:11.5px}
+.chips span.on{background:var(--ink);color:#fff}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1.5px dashed #cfcfc6}
+.rank li b{font-family:var(--display)}
+.rank em{font-style:normal;font-size:11px;color:var(--soft);display:block}
+.heat{font-size:11px;font-weight:700;border:1.5px solid var(--ink);border-radius:5px;padding:0 6px;background:#ffd8c2}
+
+/* VSL */
+.vsl{padding:16px;background:var(--wash)}
+.player{position:relative;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:10px;background:radial-gradient(120% 90% at 30% 20%,#2b2f3a,#0f1115);overflow:hidden}
+.player .unmute{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--mark);border:2px solid var(--ink);border-radius:12px;padding:12px 18px;text-align:center;font-weight:600;font-size:15px}
+.player .unmute small{display:block;font-weight:500;font-size:12.5px}
+.player .prog{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.18)}
+.player .prog i{display:block;height:100%;width:64%;background:var(--mark)}
+.chart{margin-top:14px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px}
+.chart header{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);margin-bottom:6px}
+.chart header b{color:var(--ink)}
+.chart svg{width:100%;height:92px;display:block}
+
+/* celular */
+.phone-wrap{display:flex;justify-content:center;padding:10px 26px 18px}
+.phone{width:280px;border:2px solid var(--ink);border-radius:34px;background:#fff;box-shadow:8px 8px 0 var(--ink);overflow:hidden;padding:10px}
+.phone .scr{border:2px solid var(--ink);border-radius:24px;overflow:hidden}
+.phone .hdr{padding:12px 14px 6px;font:800 19px/1.15 var(--display)}
+.phone .hdr small{display:block;font:500 12px var(--body);color:var(--soft)}
+.tb-list{list-style:none;margin:0;padding:6px 14px 14px;font-size:13px}
+.tb-list li{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1.5px dashed #d8d8d0}
+.tb-list .box{width:16px;height:16px;border:2px solid var(--ink);border-radius:4px;margin-right:8px;display:inline-block;vertical-align:-3px}
+.tb-list .done .box{background:var(--mark)}
+.prog-ring{display:flex;align-items:center;gap:10px;padding:2px 14px 8px;font-size:12.5px}
+.prog-ring div{flex:1;height:8px;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.prog-ring i{display:block;height:100%;width:42%;background:var(--ink)}
+.julia{margin:0 14px 14px;border:2px solid var(--ink);border-radius:12px 12px 12px 3px;padding:8px 10px;font-size:12.5px;background:var(--wash)}
+.magi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:6px 14px}
+.magi-grid div{aspect-ratio:3/4;border:2px solid var(--ink);border-radius:10px;display:flex;align-items:flex-end;padding:6px;font-size:11.5px;font-weight:600}
+.magi-grid div:nth-child(1){background:linear-gradient(160deg,#ffe3ef,#ffb8d2)}
+.magi-grid div:nth-child(2){background:linear-gradient(160deg,#e4ecff,#b9c9ff)}
+.magi-grid div:nth-child(3){background:linear-gradient(160deg,#fff4d6,#ffd98a)}
+.magi-grid div:nth-child(4){background:linear-gradient(160deg,#e2f7ea,#a9e7c0)}
+.magi-cta{margin:10px 14px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--mark);text-align:center;font-weight:600;padding:9px;font-size:14px}
+
+/* ferramentas menores */
+.small-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--line);margin-top:28px}
+.small-grid article{padding:24px;border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+.small-grid article:nth-child(3n){border-right:0}
+.small-grid article:nth-last-child(-n+3){border-bottom:0}
+.small-grid h4{font:800 22px/1.15 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+.small-grid p{margin:0;font-size:15.5px;color:#333}
+.small-title{font:800 30px/1.1 var(--display);letter-spacing:-.03em;margin:88px 0 0}
+
+/* stack */
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.stack-grid h4{font:800 20px/1.2 var(--display);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.stack-grid ul{list-style:none;margin:0;padding:0;font-size:15.5px}
+.stack-grid li{padding:4px 0}
+
+/* fim */
+.end{padding:110px 0 70px}
+.end h2{font:800 clamp(38px,6vw,84px)/1.02 var(--display);letter-spacing:-.045em;margin:0}
+.gap-static{white-space:nowrap}
+.end p{font-size:21px;max-width:40ch;margin:28px 0 0}
+.wa{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:16px 26px 16px 20px;border:2px solid var(--ink);border-radius:16px;background:var(--mark);color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.wa b{display:block;font:800 22px/1.1 var(--display);letter-spacing:-.02em}
+.wa small{display:block;font-size:14px;color:#333}
+.wa:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
+.wa:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+footer{border-top:2px solid var(--line);padding:22px 0;font-size:14px;color:var(--soft)}
+
+@media (max-width:900px){
+  .hero{padding:64px 0 52px}
+  .hero-sub,.project{grid-template-columns:1fr;gap:32px}
+  .project.flip .copy{order:0}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .small-grid{grid-template-columns:1fr}
+  .small-grid article{border-right:0 !important;border-bottom:2px solid var(--line) !important}
+  .small-grid article:last-child{border-bottom:0 !important}
+  .stack-grid{grid-template-columns:repeat(2,1fr)}
+  .top nav{gap:16px}
+  section.block{padding:72px 0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .top nav{display:none}
+  .miner{grid-template-columns:1fr;height:auto}
+  .miner .page{display:none}
+  .flow{height:420px}
+  .node{width:44%}
+  .stack-grid{grid-template-columns:1fr}
+  .stats{gap:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .gap::after{animation:none}
+  .wa{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a aria-label="Samuel, Startseite" class="brand" href="#inicio"><span>Samuel</span></a>
+<div class="right"><nav aria-label="Bereiche">
+<a href="#projetos">Projekte</a>
+<a href="#ferramentas">Tools</a>
+</nav>
+<div aria-label="Sprache" class="lang-switch">
+<a href="../" hreflang="pt-BR">PT</a><a href="../en/" hreflang="en">EN</a><a aria-current="true" href="./" hreflang="de">DE</a>
+</div></div>
+</div>
+</header>
+<main id="inicio">
+<section class="hero">
+<div class="wrap">
+<h1>Ich baue <span aria-live="polite" class="gap" id="gap">WhatsApp-Plattformen</span></h1>
+<div class="hero-sub">
+<p>Ich bin Samuel, Unternehmer aus Brasilien. Ich bringe Ideen vom Papier in die Praxis: vom Code bis zum Checkout, vom Server bis zur Verkaufsseite. Das sind einige meiner Projekte.</p>
+<ul aria-label="Zahlen" class="facts">
+<li><b>5</b><span>Produkte von Grund auf gebaut</span></li>
+<li><b>13</b><span>Sprachen in LingoGap</span></li>
+<li><b>4</b><span>Streamingdienste integriert</span></li>
+<li><b>15</b><span>Blocktypen in WhatsFlow</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="t-projetos" class="block" id="projetos">
+<div class="wrap">
+<div class="sec-head">
+<h2 id="t-projetos">Projekte</h2>
+<p>Echte Produkte, täglich im Einsatz für Vertrieb, Sprachenlernen und Automatisierung.</p>
+</div>
+<!-- WhatsFlow -->
+<article class="project">
+<div class="copy">
+<span class="status">Im Einsatz</span>
+<h3>WhatsFlow</h3>
+<p class="lead">Eigene WhatsApp-Automatisierungsplattform mit visuellem Flow-Editor, gebaut für Verkaufsfunnels mit Tausenden von Leads pro Tag.</p>
+<ul class="does">
+<li>Drag-and-drop-Editor mit 15 Blocktypen: Audio, Video, Bild, PDF, Warten, Bedingung, Labels und Webhook</li>
+<li>Unbegrenzte Verbindungen per QR-Code, voneinander getrennt: eine gesperrte Nummer legt die anderen nicht lahm</li>
+<li>Live-Chat, um ein Gespräch zu übernehmen und an den Bot zurückzugeben</li>
+<li>Zähler an jedem Block zeigen, wo Leads aussteigen</li>
+</ul>
+<p class="stack"><b>Gebaut mit</b> Node, TypeScript, Express, PostgreSQL, Prisma, React Flow und Tailwind auf einem eigenen VPS</p>
+</div>
+<div aria-label="Illustration des Flow-Editors" class="frame">
+<div class="bar"><i></i><i></i><i></i><em>Verkaufsfunnel, aktiv</em></div>
+<div class="flow">
+<svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M34 17 C 42 17, 30 45, 37 45" fill="none" stroke="#121212" stroke-width=".6"></path>
+<path d="M68 45 C 76 45, 66 73, 71 75" fill="none" stroke="#121212" stroke-width=".6"></path>
+<path d="M68 45 C 74 45, 30 72, 33 76" fill="none" stroke="#121212" stroke-dasharray="1.6 1.2" stroke-width=".6"></path>
+</svg>
+<div class="node trig" style="left:4%;top:8%"><small>Auslöser</small><b>Erste Nachricht</b><span class="cnt">3.214</span></div>
+<div class="node" style="left:37%;top:36%"><small>Nachricht</small><b>Begrüßungsaudio und Frage</b><span class="cnt">3.198</span></div>
+<div class="node" style="left:2%;top:70%"><small>Keine Antwort in 10 Min.</small><b>Erinnerung mit Video</b><span class="cnt">1.044</span></div>
+<div class="node" style="left:66%;top:70%"><small>Geantwortet</small><b>Angebot und Zahlungsdaten</b><span class="cnt">2.090</span></div>
+</div>
+</div>
+</article>
+<!-- LingoGap -->
+<article class="project flip">
+<div class="copy">
+<span class="status">Kommerzielles Produkt</span>
+<h3>LingoGap</h3>
+<p class="lead">Chrome-Erweiterung, um Sprachen mit den Videos zu lernen, die man ohnehin gern schaut. Das Video pausiert bei jedem Satz und man ergänzt das fehlende Wort.</p>
+<ul class="does">
+<li>Funktioniert auf YouTube, Netflix, Prime Video und Disney+</li>
+<li>Die Pause endet genau dann, wenn die Person zu Ende gesprochen hat</li>
+<li>Übersetzung des Wortes im Kontext des Satzes und automatische Karteikarten</li>
+<li>13 Sprachen, Konto mit Code-Login und Monats- oder Jahresabo</li>
+</ul>
+<a class="visit" href="https://lingogap.site" rel="noopener" target="_blank">Zur Website lingogap.site</a>
+</div>
+<div class="frame">
+<div class="bar"><i></i><i></i><i></i><em>Echter Screenshot der Erweiterung</em></div>
+<img alt="LingoGap-Übung: der Satz 'I can't marry him' mit dem fehlenden Wort in Grün." height="688" loading="lazy" src="../img/lingogap.webp" width="1100"/>
+</div>
+</article>
+<!-- Minerador -->
+<article class="project">
+<div class="copy">
+<span class="status">Im Einsatz</span>
+<h3>Anzeigen-Miner</h3>
+<p class="lead">Der beste Anzeigen-Miner auf dem Markt: leicht, automatisch und dafür gebaut, in der Meta-Werbebibliothek die Angebote zu finden, die gerade skalieren.</p>
+<ul class="does">
+<li>Leicht: durchsucht mehr als 1.000 Anzeigen, ohne den Computer auszubremsen</li>
+<li>Automatisches Mining: die Seite scrollt von selbst und lädt alle Anzeigen zum Suchbegriff</li>
+<li>Automatisches Speichern der besten Anzeigen jeder Suche</li>
+<li>Export in eine Tabelle in Echtzeit</li>
+<li>Kennzahlen-Management: Aufrufe, Reaktionen, Kommentare, Laufzeit und Duplikate</li>
+<li>WhatsApp-Finder: zeigt die Nummer hinter jeder Anzeige und führt direkt in den Funnel des Werbetreibenden</li>
+<li>Live-Rankings und Filter nach WhatsApp, aktiven Anzeigen, Land, Nische und Format</li>
+</ul>
+<p class="stack"><b>Gebaut mit</b> Chrome Manifest V3, Auslesen der Antworten der Seite selbst und Excel-Erstellung im Browser</p>
+</div>
+<div aria-label="Illustration des Anzeigen-Miners" class="frame">
+<div class="bar"><i></i><i></i><i></i><em>Werbebibliothek</em></div>
+<div class="miner">
+<div aria-hidden="true" class="page">
+<div class="ad"><div class="tag"><span>#1</span><span>87 Duplikate</span><span>WhatsApp</span></div><div class="ph"></div></div>
+<div class="ad"><div class="tag"><span>#2</span><span>41 Tage online</span></div><div class="ph"></div></div>
+<div class="ad"><div class="tag"><span>#3</span><span>WhatsApp</span></div><div class="ph"></div></div>
+</div>
+<div class="panel">
+<div class="search"><div>gesunde Rezepte</div><button tabindex="-1" type="button">Suchen</button></div>
+<div class="chips"><span class="on">Am heißesten</span><span class="on">Nur WhatsApp</span><span>Aktiv</span><span>30+ Tage</span></div>
+<ol class="rank">
+<li><b>1</b><div>Zuckerfreie Rezepte<em>87 Duplikate, 41 Tage</em></div><span class="heat">96</span></li>
+<li><b>2</b><div>Glutenfreies Brot<em>52 Duplikate, 33 Tage</em></div><span class="heat">91</span></li>
+<li><b>3</b><div>Meal Prep der Woche<em>38 Duplikate, 19 Tage</em></div><span class="heat">84</span></li>
+<li><b>4</b><div>Detox-Tees<em>21 Duplikate, 12 Tage</em></div><span class="heat">77</span></li>
+</ol>
+</div>
+</div>
+</div>
+</article>
+<!-- VSL Player -->
+<article class="project flip">
+<div class="copy">
+<span class="status">Startklar</span>
+<h3>VSL Player</h3>
+<p class="lead">Eigener Videoplayer für Verkaufsseiten im Stil professioneller Player, mit Kennzahlen-Dashboard und ohne Plattformgebühren.</p>
+<ul class="does">
+<li>Stummer Autoplay mit Hinweis zum Anhören, danach Neustart mit Ton</li>
+<li>Beschleunigter Fortschrittsbalken und "Weiterschauen"</li>
+<li>Markiert die Sekunde des Pitches, zeigt, wer ihn erreicht hat, und blendet den Kaufbutton ein</li>
+<li>Retention, Plays pro Tag, Land und Gerät</li>
+</ul>
+<p class="stack"><b>Gebaut mit</b> Node, Express, SQLite, Docker und Videoauslieferung über Cloudflare R2, ausgelegt auf 30.000 Plays pro Monat</p>
+</div>
+<div aria-label="Illustration des Players und des Retention-Diagramms" class="frame">
+<div class="bar"><i></i><i></i><i></i><em>VSL-Player-Dashboard</em></div>
+<div class="vsl">
+<div class="player">
+<div class="unmute">Dein Video läuft bereits<small>Zum Anhören klicken</small></div>
+<div class="prog"><i></i></div>
+</div>
+<div class="chart">
+<header><span>Retention</span><b>Pitch bei 12:40: 38 % erreicht</b></header>
+<svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 300 92">
+<path d="M0 6 C 30 10, 50 28, 80 34 S 140 46, 170 52 S 230 64, 300 74 L300 92 L0 92Z" fill="#dcf36b"></path>
+<path d="M0 6 C 30 10, 50 28, 80 34 S 140 46, 170 52 S 230 64, 300 74" fill="none" stroke="#121212" stroke-width="2"></path>
+<line stroke="#121212" stroke-dasharray="4 3" stroke-width="1.5" x1="196" x2="196" y1="0" y2="92"></line>
+</svg>
+</div>
+</div>
+</div>
+</article>
+<h3 class="small-title" id="ferramentas">Kleinere Tools</h3>
+<div class="small-grid">
+<article><h4>Aquece Ads</h4><p>Kommerzielle Erweiterung zur Analyse von Konkurrenzanzeigen: Filter, Massen-Download von Creatives und Lizenz per Abo.</p></article>
+<article><h4>Funnels mit KI-Agenten</h4><p>WhatsApp-Funnels mit KI-Agenten, die in Brasilien, Mexiko, Argentinien und Europa verkaufen, mit eigenen Service-Regeln.</p></article>
+<article><h4>Chat-Simulator</h4><p>Simulation eines kompletten WhatsApp-Funnels, um den Ablauf vor dem Start zu üben und zu präsentieren.</p></article>
+<article><h4>Kennzahlen-Dashboard</h4><p>Verkaufs-Dashboard mit Datenbankanbindung, mit Diagrammen pro Tag und pro Funnel-Stufe.</p></article>
+<article><h4>Nummer aufwärmen</h4><p>Visueller Leitfaden, Tag für Tag, um eine neue WhatsApp-Nummer vor Kampagnenstart vorzubereiten.</p></article>
+<article><h4>Automatische Warteschlange</h4><p>Erweiterung, die Prompts zur Bildgenerierung in eine Warteschlange stellt und die Ergebnisse selbstständig gesammelt herunterlädt.</p></article>
+</div>
+</div>
+</section>
+<section aria-labelledby="t-stack" class="block">
+<div class="wrap">
+<div class="sec-head"><h2 id="t-stack">Womit ich arbeite</h2></div>
+<div class="stack-grid">
+<div><h4>Produkt</h4><ul><li>Node und TypeScript</li><li>React und Tailwind</li><li>Chrome-Erweiterungen</li></ul></div>
+<div><h4>Daten und Infrastruktur</h4><ul><li>PostgreSQL und Supabase</li><li>Docker und VPS</li><li>Render, Railway und Cloudflare</li></ul></div>
+<div><h4>Zahlungen</h4><ul><li>Pix und Boleto in Brasilien</li><li>OXXO und SPEI in Mexiko</li><li>Überweisung in Argentinien und Europa</li><li>Checkouts mit Webhooks</li></ul></div>
+<div><h4>KI und Vertrieb</h4><ul><li>Service-Agenten</li><li>Bild- und Sprachgenerierung</li><li>WhatsApp-Funnels</li><li>Meta-Anzeigen</li></ul></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="t-next" class="end">
+<div class="wrap">
+<h2 id="t-next">Nächstes Projekt: <span class="gap gap-static">in Arbeit</span></h2>
+<p>Das ist erst der Anfang. Es kommt noch viel mehr, und diese Seite wächst mit.</p>
+<a class="wa" href="https://wa.me/5566992079286?text=Hallo%20Samuel%2C%20ich%20habe%20dein%20Portfolio%20gesehen%20und%20w%C3%BCrde%20gern%20%C3%BCber%20ein%20Projekt%20sprechen." rel="noopener" target="_blank">
+<svg aria-hidden="true" height="26" viewbox="0 0 24 24" width="26"><path d="M4 18.5V6.8C4 5.25 5.25 4 6.8 4h10.4C18.75 4 20 5.25 20 6.8v7.4c0 1.55-1.25 2.8-2.8 2.8H8.6L4 20.5z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path><path d="M8.5 9.5h7M8.5 13h4.5" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg>
+<span><b>Auf WhatsApp schreiben</b><small>Über ein Projekt sprechen</small></span>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">Samuel, Brasilien. Alle Projekte sind proprietär.</div>
+</footer>
+<script>
+(function(){
+  var words=["WhatsApp-Plattformen","Chrome-Erweiterungen","KI-Agenten","Videoplayer"];
+  var el=document.getElementById('gap');
+  if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i=0,txt=words[0],pos=txt.length,del=true,wait=1600;
+  function tick(){
+    if(wait>0){wait-=60;return setTimeout(tick,60)}
+    if(del){pos--; el.textContent=txt.slice(0,pos)||'\u00a0';
+      if(pos<=0){del=false;i=(i+1)%words.length;txt=words[i]}
+      return setTimeout(tick,32)}
+    pos++; el.textContent=txt.slice(0,pos);
+    if(pos>=txt.length){del=true;wait=1700}
+    setTimeout(tick,58);
+  }
+  setTimeout(tick,1200);
+})();
+</script>
+</body>
+</html>
