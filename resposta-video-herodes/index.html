@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Resposta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fs:19px;
+  --bg:#f7f3ec;--paper:#fffdf9;--ink:#1f2430;--muted:#5e6575;--line:#e6dfd2;--edge:#d9cfbd;
+  --accent:#1e3a5f;--accent-2:#b0802f;--accent-soft:#eef2f8;--gold-soft:#f6eedc;--heading:#1e3a5f;
+  --ok:#2f7d4f;--ok-soft:#e8f4ec;--bad:#b23b3b;--bad-soft:#fbecec;--ask:#2a5ea8;--ask-soft:#e9f0fb;
+  --btn-ink:#fffdf9;--glow:rgba(176,128,47,.10);--body:#2d3342;--strong:#0f1420;--title:#14243d;
+  --shadow:0 1px 2px rgba(20,25,35,.06),0 8px 24px rgba(20,25,35,.06);--radius:14px;--head-h:64px;color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0a0d13;--paper:#111620;--ink:#eef1f6;--muted:#9aa5b8;--line:#2a3446;--edge:#3a4760;
+  --accent:#6eaaff;--accent-2:#ffbf47;--accent-soft:#16233a;--gold-soft:#2e2510;--heading:#ffc65c;
+  --ok:#3fdc8a;--ok-soft:#0f2a1d;--bad:#ff6b6b;--bad-soft:#2c1216;--ask:#7fb0ff;--ask-soft:#0f1b30;
+  --btn-ink:#0a0d13;--glow:rgba(255,191,71,.07);--body:#c5cddb;--strong:#fff;--title:#fff;
+  --shadow:0 0 0 1px rgba(110,170,255,.06),0 18px 40px rgba(0,0,0,.55);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:radial-gradient(1100px 560px at 12% -10%,var(--glow),transparent 62%),radial-gradient(900px 500px at 100% 0%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:var(--fs);line-height:1.8;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+header.top{position:sticky;top:0;z-index:50;height:var(--head-h);display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
+.brand{font-weight:700;font-size:15px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;text-decoration:none}
+.brand span{color:var(--accent-2)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--edge);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;padding:7px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--btn-ink)}
+.iconbtn{border:1px solid var(--edge);background:var(--paper);color:var(--ink);height:36px;min-width:36px;padding:0 10px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.iconbtn:hover{border-color:var(--accent)}
+.th-sun{display:none}:root[data-theme="dark"] .th-sun{display:block}:root[data-theme="dark"] .th-moon{display:none}
+.hero{max-width:1240px;margin:0 auto;padding:48px 16px 8px}
+.kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:10px}
+.hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.15;margin:0 0 14px;letter-spacing:-.8px;font-weight:800;color:var(--title)}
+.hero h1 em{font-style:normal;color:var(--heading)}
+.hero p.lead{font-size:1.02em;color:var(--muted);margin:0 0 26px;max-width:860px}
+.hero p.lead+p.lead{margin-top:-14px}
+.quick{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px}
+.qcard{background:var(--paper);border:1px solid var(--edge);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);text-align:left;color:var(--ink)}
+.qcard .lab{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);margin-bottom:6px}
+.qcard p{margin:0;font-size:.86em;line-height:1.65;color:var(--body)}
+.qcard.go{cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:10px;font:inherit;background:linear-gradient(135deg,color-mix(in srgb,var(--accent-2) 16%,var(--paper)),var(--paper))}
+.qcard.go:hover{border-color:var(--accent-2);transform:translateY(-1px)}
+.qcard.go b{font-size:1.35em;font-weight:800;color:var(--title);line-height:1.25;letter-spacing:-.3px}
+.qcard.go .arr{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#1a1206;background:linear-gradient(135deg,#ffd27a,#ff9f43);box-shadow:0 8px 22px rgba(255,170,70,.3);margin-bottom:4px}
+:root:not([data-theme="dark"]) .qcard.go .arr{color:#fff;background:linear-gradient(135deg,#1e3a5f,#2a5ea8)}
+.qcard.go span{font-size:.8em;color:var(--muted);line-height:1.5}
+.stat{display:flex;gap:18px;margin-top:14px}
+.stat div{font-size:.75em;color:var(--muted);line-height:1.3}
+.stat b{display:block;font-size:1.8em;color:var(--heading);font-weight:800}
+.chips{display:none;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chip{border:1px solid var(--edge);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.layout{max-width:1240px;margin:28px auto 80px;padding:0 16px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+nav.toc{position:sticky;top:calc(var(--head-h) + 14px);max-height:calc(100vh - var(--head-h) - 28px);overflow:auto;font-size:14px;padding-right:4px}
+nav.toc .ttl{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.toc a{display:block;text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:8px;line-height:1.35}
+nav.toc a .n{color:var(--accent-2);font-weight:800;margin-right:6px}
+nav.toc a:hover,nav.toc a.active{background:var(--accent-soft);color:var(--accent)}
+nav.toc a.active{box-shadow:inset 3px 0 0 var(--accent)}
+main.doc{background:var(--paper);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow);padding:10px 0 30px;min-width:0;position:relative;overflow:hidden}
+main.doc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.r{display:grid;grid-template-columns:1fr;gap:0;padding:6px 34px;scroll-margin-top:calc(var(--head-h) + 16px)}
+body.mode-both .r{grid-template-columns:1fr 1fr;gap:34px}
+body.mode-both .r>.c+.c{border-left:1px solid var(--line);padding-left:34px}
+body.mode-pt .c.en,body.mode-en .c.pt{display:none}
+.c{min-width:0}
+.c p{margin:.55em 0;color:var(--body)}
+.lang-tag{display:none;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-top:8px}
+body.mode-both .lang-tag{display:block}
+.r.part{margin-top:30px}
+.r.part:first-child{margin-top:10px}
+.r.part .c{padding:22px 0 8px;border-top:1px solid var(--edge)}
+.r.part:first-child .c{border-top:0}
+.eyebrow{display:inline-block;font-size:.66em;font-weight:800;letter-spacing:.14em;color:var(--btn-ink);background:var(--accent-2);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.r.part h2{margin:0 0 6px;font-size:1.6em;font-weight:800;line-height:1.22;color:var(--title);letter-spacing:-.6px}
+.claim{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);border-left:5px solid var(--bad);border-radius:12px;padding:14px 18px;margin:1.1em 0 .8em;color:var(--strong)}
+.claim .cl{display:flex;align-items:center;gap:8px;color:var(--bad);text-transform:uppercase;font-size:.7em;letter-spacing:.1em;font-weight:800;margin-bottom:6px}
+.claim .ts{margin-left:auto;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--bad) 18%,transparent);border-radius:999px;padding:2px 9px;letter-spacing:.04em}
+.claim q{display:block;font-style:italic;quotes:none;font-weight:500;line-height:1.6}
+.claim .sum{margin:.6em 0 0;font-size:.86em;color:color-mix(in srgb,var(--strong) 75%,var(--bad))}
+:root[data-theme="dark"] .claim{color:#f3dede}
+:root[data-theme="dark"] .claim .sum{color:#e3b9b9}
+.okh{display:flex;gap:10px;align-items:center;font-size:1.08em;font-weight:800;color:var(--title);margin:1.4em 0 .3em;line-height:1.4}
+.ico{flex:none;width:1.35em;height:1.35em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.72em;font-weight:800;background:var(--ok);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
+:root[data-theme="dark"] .ico{color:#06140c}
+.claim .ico{background:var(--bad);box-shadow:none;color:#fff}
+.okline{display:flex;gap:12px;align-items:flex-start;margin:.75em 0}
+.okline::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent-2);margin-top:.75em}
+.okline p{margin:0}
+.srcs{display:flex;flex-wrap:wrap;gap:7px;margin:1em 0 .4em;align-items:center}
+.srcs .lb{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.srcs span.s{background:var(--bg);border:1px solid var(--edge);border-radius:999px;padding:3px 11px;font-size:13px;line-height:1.5;color:var(--muted)}
+.reply{max-width:1240px;margin:0 auto}
+.rcard{margin:34px 34px 6px;border-radius:20px;padding:2px;background:linear-gradient(135deg,var(--accent-2),var(--accent) 60%,var(--ask));box-shadow:0 18px 50px color-mix(in srgb,var(--accent) 18%,transparent)}
+.rin{border-radius:18px;background:radial-gradient(600px 200px at 0% 0%,color-mix(in srgb,var(--accent-2) 12%,transparent),transparent 70%),var(--paper);padding:24px 26px}
+.rin .kk{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2)}
+.rin h3{margin:4px 0 12px;font-size:1.35em;font-weight:800;color:var(--title);letter-spacing:-.3px}
+.rgrid{display:grid;grid-template-columns:1fr;gap:22px}
+body.mode-both .rgrid{grid-template-columns:1fr 1fr}
+body.mode-pt .rcol.en,body.mode-en .rcol.pt{display:none}
+.rcol p{margin:0 0 14px;color:var(--body);font-size:.92em}
+.copy{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font-size:14.5px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1e3a5f,#2a5ea8)}
+:root[data-theme="dark"] .copy{color:#1a1206;background:linear-gradient(135deg,#ffd27a,#ff9f43);box-shadow:0 6px 20px rgba(255,170,70,.3)}
+.copy.done{background:var(--ok)!important;color:#06140c}
+footer{max-width:1240px;margin:0 auto 60px;padding:0 16px;color:var(--muted);font-size:13px}
+.totop{position:fixed;right:18px;bottom:18px;z-index:60;border:0;border-radius:999px;background:var(--accent);color:var(--btn-ink);font-weight:700;font-size:14px;padding:12px 16px;box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+#tocBtn{display:none}
+@media (max-width:1000px){
+  #tocBtn{display:inline-flex}
+  .chips{display:flex}
+  .layout{grid-template-columns:1fr}
+  nav.toc{display:none}
+  body.toc-open nav.toc{display:block;position:fixed;inset:var(--head-h) 0 0 0;max-height:none;background:var(--paper);z-index:70;padding:16px;font-size:16px}
+  body.mode-both .r{grid-template-columns:1fr;gap:0}
+  body.mode-both .r>.c+.c{border-left:0;padding-left:0;border-top:1px dashed var(--line);margin-top:6px}
+  body.mode-both .rgrid{grid-template-columns:1fr}
+  .r{padding:6px 18px}.rcard{margin:28px 14px 6px}
+  .quick{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  :root{--fs:17px}
+  .hide-sm{display:none}
+  .seg button{padding:6px 9px}
+  header.top{gap:6px;padding:0 10px}
+  .brand{display:none}
+  .hero{padding-top:28px}
+  .r.part h2{font-size:1.38em}
+  .rin{padding:20px 18px}
+}
+@media print{header.top,nav.toc,.totop,.chips{display:none}.layout{display:block}main.doc{box-shadow:none;border:0}}
+</style>
+<style id="editorial-illustrations-style">
+.argument-illustration{display:block;margin:0.95em 0 1.2em;width:100%;max-width:100%;}
+.argument-illustration img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border:1px solid var(--edge);border-radius:14px;background:#111620;}
+</style>
+</head>
+<body class="mode-pt">
+<header class="top">
+  <button class="iconbtn" id="tocBtn" aria-label="Índice">☰</button>
+  <a class="brand" href="#" id="brand"></a>
+  <div class="seg" role="group">
+    <button data-m="pt" aria-pressed="true">PT</button>
+    <button data-m="en" aria-pressed="false">EN</button>
+    <button data-m="both" aria-pressed="false" id="bothBtn">PT + EN</button>
+  </div>
+  <button class="iconbtn" id="theme" aria-label="Tema"><span class="th-moon">☾</span><span class="th-sun">☀</span></button>
+</header>
+<section class="hero" id="hero"></section>
+<div class="layout">
+  <nav class="toc" id="toc"></nav>
+  <div style="min-width:0">
+    <main class="doc" id="doc"></main>
+  </div>
+</div>
+<footer id="foot"></footer>
+<button class="totop" id="totop">↑</button>
+<script>
+const D={"P": [{"t": "0:00", "quote": "Herod killing little boys. Never happened in history. History would record something like this happening. It doesn't.", "pt": {"title": "1. \"Isso nunca aconteceu, a história teria registrado\"", "claim": "O vídeo diz que a matança dos meninos de Belém nunca aconteceu, porque um fato assim estaria registrado na história.", "body": ["Belém era uma vila pequena. As estimativas de historiadores para a população da época ficam entre 300 e 1.000 pessoas. Com esse tamanho, o número de meninos com menos de dois anos ficaria entre uns 6 e 20. Foi uma tragédia terrível para aquela vila, mas não um massacre de milhares que obrigatoriamente apareceria nos livros de Roma.", "E isso combina perfeitamente com o Herodes que a história conhece. Ele mandou matar a própria esposa Mariamne, o irmão dela, o avô dela e três dos próprios filhos. Perto de morrer, mandou prender os homens mais importantes da Judeia no hipódromo e deu ordem para que fossem mortos no dia da sua morte, para que houvesse choro no país. Quem faz isso não teria problema nenhum em matar alguns bebês numa vila para eliminar um possível rival ao trono.", "O próprio Augusto, imperador de Roma, teria dito que era melhor ser porco de Herodes do que filho dele. O escritor romano Macróbio, por volta do ano 400, liga essa frase justamente à ordem de matar meninos com menos de dois anos. É uma fonte tardia, mas mostra que a fama de Herodes era exatamente essa.", "Argumento do silêncio é o mais fraco que existe em história antiga. A falta de registro de um fato pequeno, numa vila pequena, não prova que ele não aconteceu."], "src": ["Josefo, Antiguidades Judaicas, livros 15 a 17 (mortes de Mariamne, Aristóbulo, Hircano e dos filhos; ordem do hipódromo)", "Macróbio, Saturnália 2.4.11", "Mateus 2.16"]}, "en": {"title": "1. \"This never happened, history would have recorded it\"", "claim": "The video says the killing of the boys of Bethlehem never happened, because an event like that would be recorded in history.", "body": ["Bethlehem was a small village. Historians estimate its population at the time somewhere between 300 and 1,000 people. At that size, the number of boys under two years old would be roughly 6 to 20. It was a terrible tragedy for that village, but not a massacre of thousands that would have to show up in the books of Rome.", "And it fits perfectly with the Herod history knows. He had his own wife Mariamne killed, her brother, her grandfather and three of his own sons. Near death, he had the leading men of Judea locked in the hippodrome and ordered them killed on the day he died, so that the country would mourn. A man who does that would have no problem killing a few babies in a village to remove a possible rival to the throne.", "Augustus himself, the emperor of Rome, is reported to have said it was better to be Herod's pig than his son. The Roman writer Macrobius, around the year 400, connects that line precisely to the order to kill boys under two. It is a late source, but it shows that this was exactly Herod's reputation.", "The argument from silence is the weakest argument there is in ancient history. The lack of a record of a small event, in a small village, does not prove it did not happen."], "src": ["Josephus, Antiquities of the Jews, books 15 to 17 (deaths of Mariamne, Aristobulus, Hyrcanus and his sons; the hippodrome order)", "Macrobius, Saturnalia 2.4.11", "Matthew 2:16"]}}, {"t": "0:15", "quote": "Josephus was a Jewish historian, hated Herod with a passion, wrote every bad thing Herod ever did down, but he never wrote anything about Herod killing little boys.", "pt": {"title": "2. \"Josefo registrou tudo de ruim que Herodes fez\"", "claim": "O vídeo diz que Josefo odiava Herodes e escreveu tudo de mal que ele fez, e que por isso teria registrado a matança.", "body": ["Josefo não viu nada disso. Ele nasceu no ano 37, mais de 40 anos depois da morte de Herodes, e escreveu as Antiguidades Judaicas por volta do ano 93, quase um século depois dos fatos.", "Para a história de Herodes, a principal fonte de Josefo foi Nicolau de Damasco, que era amigo e historiador da corte do próprio Herodes. O historiador pago pelo rei não iria registrar um crime do patrão numa vila sem importância.", "E Josefo não escreveu \"tudo\". Ele deixa de fora muita coisa que sabemos por outras fontes. Ele não menciona, por exemplo, a expulsão dos judeus de Roma pelo imperador Cláudio, que o historiador romano Suetônio registra e que o livro de Atos também cita. Se um fato envolvendo os judeus da capital do império ficou fora de Josefo, um fato numa vila de mil habitantes também pode ter ficado.", "Então a frase \"Josefo escreveu tudo de ruim que Herodes fez\" simplesmente não é verdade."], "src": ["Josefo, Antiguidades Judaicas (escrita por volta do ano 93)", "Nicolau de Damasco como fonte de Josefo para Herodes", "Suetônio, Vida de Cláudio 25.4", "Atos 18.2"]}, "en": {"title": "2. \"Josephus recorded every bad thing Herod did\"", "claim": "The video says Josephus hated Herod and wrote down every evil thing he did, so he would have recorded the killing.", "body": ["Josephus saw none of it. He was born in the year 37, more than 40 years after Herod died, and he wrote the Antiquities of the Jews around the year 93, almost a century after the events.", "For Herod's story, Josephus's main source was Nicolaus of Damascus, who was a friend and the court historian of Herod himself. The historian paid by the king was not going to record his patron's crime in an unimportant village.", "And Josephus did not write \"everything\". He leaves out a lot that we know from other sources. For example, he does not mention the expulsion of the Jews from Rome by the emperor Claudius, which the Roman historian Suetonius records and the book of Acts also mentions. If an event involving the Jews of the empire's capital was left out of Josephus, an event in a village of a thousand people could be left out too.", "So the line \"Josephus wrote down every bad thing Herod did\" is simply not true."], "src": ["Josephus, Antiquities of the Jews (written around the year 93)", "Nicolaus of Damascus as Josephus's source for Herod", "Suetonius, Life of Claudius 25.4", "Acts 18:2"]}}, {"t": "0:25", "quote": "Matthew wants to present Jesus as the new Moses... And so he's crafting this birthing story to help his readers understand that Jesus is like the new Moses.", "pt": {"title": "3. \"Mateus inventou a história para mostrar Jesus como o novo Moisés\"", "claim": "O vídeo diz que, como a história lembra a de Moisés, Mateus a inventou para apresentar Jesus como o novo Moisés.", "body": ["Mostrar um paralelo não é o mesmo que inventar. Os judeus esperavam um profeta como Moisés, porque o próprio Moisés anunciou isso (Deuteronômio 18.15). Quando Mateus vê fatos reais da vida de Jesus parecidos com a vida de Moisés, ele aponta o paralelo. Isso é interpretação de fatos, não fabricação de fatos.", "Escritores antigos faziam isso com pessoas reais o tempo todo. O próprio Josefo descreve a sua vida espelhando o profeta Jeremias, e ninguém conclui por isso que Josefo inventou a própria biografia.", "E se Mateus estivesse fabricando uma cópia de Moisés, a cópia estaria errada. Moisés fugiu do Egito. Jesus fugiu para o Egito. Quem inventa para imitar faz a história bater, não ao contrário.", "Tem mais um detalhe que o vídeo ignora. Mateus diz que, quando a família voltou, José teve medo de ir para a Judeia porque quem reinava lá era Arquelau, filho de Herodes (Mateus 2.22). Josefo confirma que Arquelau era violento, que matou cerca de 3.000 pessoas numa Páscoa e que foi deposto por Roma por crueldade. Mateus acerta um detalhe político local que só faz sentido se ele está contando algo real daquela época."], "src": ["Deuteronômio 18.15", "Oseias 11.1, citado em Mateus 2.15", "Mateus 2.22", "Josefo, Antiguidades Judaicas, livro 17 (Arquelau)"]}, "en": {"title": "3. \"Matthew invented the story to present Jesus as the new Moses\"", "claim": "The video says that, because the story resembles Moses, Matthew made it up to present Jesus as the new Moses.", "body": ["Pointing out a parallel is not the same as inventing. The Jews were expecting a prophet like Moses, because Moses himself announced it (Deuteronomy 18:15). When Matthew sees real events in Jesus's life that resemble Moses's life, he points out the parallel. That is interpreting facts, not fabricating facts.", "Ancient writers did this with real people all the time. Josephus himself describes his own life as mirroring the prophet Jeremiah, and nobody concludes from that that Josephus invented his own biography.", "And if Matthew were fabricating a copy of Moses, the copy would be wrong. Moses fled from Egypt. Jesus fled to Egypt. Someone inventing a story to imitate another makes the details match, not the reverse.", "There is one more detail the video ignores. Matthew says that when the family came back, Joseph was afraid to go to Judea because Archelaus, Herod's son, was ruling there (Matthew 2:22). Josephus confirms that Archelaus was violent, that he killed about 3,000 people at one Passover and that Rome removed him for cruelty. Matthew gets right a local political detail that only makes sense if he is telling something real from that time."], "src": ["Deuteronomy 18:15", "Hosea 11:1, quoted in Matthew 2:15", "Matthew 2:22", "Josephus, Antiquities of the Jews, book 17 (Archelaus)"]}}, {"t": "1:36", "quote": "So they have intentions. They're not writing history, unfortunately.", "pt": {"title": "4. \"Eles não estavam escrevendo história\"", "claim": "O vídeo diz que os autores dos Evangelhos tinham intenções e por isso não estavam escrevendo história.", "body": ["Todo historiador tem intenção. Josefo escreveu para defender os judeus diante dos romanos. Tácito escreveu com opinião forte sobre os imperadores. Ter um propósito não transforma um texto em ficção. Se esse critério valesse, não sobraria nenhum livro de história antiga.", "Lucas diz com todas as letras que está escrevendo história. Ele afirma que investigou tudo com cuidado desde o começo, a partir de quem foi testemunha ocular, para que o leitor tenha certeza dos fatos (Lucas 1.1 a 4).", "Estudos acadêmicos sobre o gênero dos Evangelhos, como o de Richard Burridge, mostram que eles seguem o formato das biografias greco-romanas da época, o mesmo gênero usado para escrever sobre pessoas reais. Não são mitos nem lendas de fogueira."], "src": ["Lucas 1.1 a 4", "Richard Burridge, What Are the Gospels? (1992)", "Richard Bauckham, Jesus and the Eyewitnesses (2006)"]}, "en": {"title": "4. \"They were not writing history\"", "claim": "The video says the Gospel writers had intentions and therefore were not writing history.", "body": ["Every historian has an intention. Josephus wrote to defend the Jews before the Romans. Tacitus wrote with strong opinions about the emperors. Having a purpose does not turn a text into fiction. If that standard were applied, not a single book of ancient history would survive.", "Luke states plainly that he is writing history. He says he carefully investigated everything from the beginning, based on those who were eyewitnesses, so that the reader may be certain of the facts (Luke 1:1 to 4).", "Academic studies on the genre of the Gospels, such as Richard Burridge's, show that they follow the format of Greco-Roman biographies of that time, the same genre used to write about real people. They are not myths or campfire legends."], "src": ["Luke 1:1 to 4", "Richard Burridge, What Are the Gospels? (1992)", "Richard Bauckham, Jesus and the Eyewitnesses (2006)"]}}, {"t": "2:07", "quote": "All stories come from older stories... verbal, around the campfire stories that people every night would get together and share.", "pt": {"title": "5. \"Tudo veio de histórias mais antigas, contadas em volta da fogueira\"", "claim": "O vídeo diz que os Evangelhos são histórias de tradição oral, como contos de fogueira que foram mudando com o tempo.", "body": ["Lenda precisa de tempo para crescer, várias gerações, quando ninguém que viu os fatos está mais vivo. Os Evangelhos foram escritos entre 30 e 60 anos depois de Jesus, quando muitas testemunhas ainda estavam vivas, inclusive inimigos que poderiam desmentir.", "Antes deles, Paulo cita um credo sobre a morte, o sepultamento e a ressurreição de Jesus e diz que a maioria das mais de 500 testemunhas ainda estava viva (1 Coríntios 15.3 a 8). Até estudiosos céticos datam esse credo a poucos anos depois da cruz.", "E a tradição oral judaica não era conversa solta de fogueira. Era uma cultura de memorização cuidadosa, em que alunos guardavam palavra por palavra o ensino dos mestres.", "Para comparar, as biografias mais antigas que temos de Alexandre, o Grande, foram escritas uns 400 anos depois dele, e ninguém chama a vida de Alexandre de conto de fogueira."], "src": ["1 Coríntios 15.3 a 8", "Birger Gerhardsson, Memory and Manuscript (1961)", "Arriano e Plutarco, biógrafos de Alexandre"]}, "en": {"title": "5. \"It all came from older stories told around the campfire\"", "claim": "The video says the Gospels are oral tradition stories, like campfire tales that kept changing over time.", "body": ["Legend needs time to grow, several generations, when nobody who saw the events is alive anymore. The Gospels were written between 30 and 60 years after Jesus, while many eyewitnesses were still alive, including enemies who could have refuted them.", "Before them, Paul quotes a creed about Jesus's death, burial and resurrection and says that most of the more than 500 witnesses were still alive (1 Corinthians 15:3 to 8). Even skeptical scholars date that creed to a few years after the cross.", "And Jewish oral tradition was not loose campfire talk. It was a culture of careful memorization, where students kept their teachers' words word for word.", "For comparison, the oldest biographies we have of Alexander the Great were written about 400 years after him, and nobody calls Alexander's life a campfire tale."], "src": ["1 Corinthians 15:3 to 8", "Birger Gerhardsson, Memory and Manuscript (1961)", "Arrian and Plutarch, biographers of Alexander"]}}, {"t": "2:30", "quote": "To me, truth is different from historical truth... there are seeds of truth that we can latch to.", "pt": {"title": "6. \"Verdade é diferente de verdade histórica, só existem sementes de verdade\"", "claim": "O vídeo diz que os Evangelhos não são verdade histórica, mas têm sementes de verdade que dá para aproveitar.", "body": ["O cristianismo não oferece isso como opção. Ele se apoia em fatos que aconteceram num lugar e num tempo, com nomes de governantes reais como Herodes, Pilatos e César Augusto.", "Paulo diz que, se Cristo não ressuscitou de verdade, a fé cristã é inútil e os cristãos são os mais dignos de pena de todos (1 Coríntios 15.14 a 19). Pedro diz que eles não seguiram fábulas inventadas, mas foram testemunhas oculares (2 Pedro 1.16).", "Então não existe meio termo. Ou os fatos aconteceram e Jesus é quem disse ser, ou não aconteceram e não sobra nenhuma \"semente de verdade\" que salve alguém. Transformar o cristianismo em uma coleção de histórias bonitas não é uma versão mais madura da fé, é outra religião."], "src": ["1 Coríntios 15.14 a 19", "2 Pedro 1.16", "Lucas 2.1 e 3.1 (governantes nomeados)"]}, "en": {"title": "6. \"Truth is different from historical truth, there are only seeds of truth\"", "claim": "The video says the Gospels are not historical truth, but contain seeds of truth we can hold on to.", "body": ["Christianity does not offer that as an option. It rests on events that happened in a real place and time, naming real rulers such as Herod, Pilate and Caesar Augustus.", "Paul says that if Christ did not really rise, the Christian faith is useless and Christians are the most pitiable people of all (1 Corinthians 15:14 to 19). Peter says they did not follow cleverly invented stories, but were eyewitnesses (2 Peter 1:16).", "So there is no middle ground. Either the events happened and Jesus is who He said He is, or they did not happen and there is no \"seed of truth\" left that can save anyone. Turning Christianity into a collection of nice stories is not a more mature version of the faith, it is a different religion."], "src": ["1 Corinthians 15:14 to 19", "2 Peter 1:16", "Luke 2:1 and 3:1 (named rulers)"]}}, {"t": "2:41", "quote": "What did we just talk about the genealogies having 91 differences? It's not going to be historically true.", "pt": {"title": "7. \"As genealogias têm 91 diferenças\"", "claim": "O vídeo diz que as genealogias de Mateus e Lucas são tão diferentes que não podem ser históricas.", "body": ["Elas são diferentes porque contam linhas diferentes. Mateus segue a linha real e legal, de Davi por Salomão até José, porque escreve para judeus e quer mostrar Jesus como herdeiro legal do trono. Lucas segue outra linha, de Davi por Natã, e vai até Adão, porque escreve para não judeus e quer mostrar Jesus como salvador de toda a humanidade.", "Isso já era explicado na igreja antiga. Júlio Africano, por volta do ano 220, explicou as duas listas pelo costume judaico do levirato, em que um homem casava com a viúva do irmão e o filho contava legalmente para um e biologicamente para o outro. Outra explicação antiga é que Lucas traz a linha de Maria, com José entrando como genro de Eli.", "Mateus também avisa que organizou a lista em três grupos de catorze (Mateus 1.17). Pular gerações para montar uma estrutura era normal nas genealogias judaicas. O próprio Antigo Testamento faz isso, por exemplo na lista de Esdras.", "Diferença não é contradição. Duas árvores genealógicas de lados diferentes da mesma família sempre vão ter nomes diferentes."], "src": ["Mateus 1.1 a 17", "Lucas 3.23 a 38", "Júlio Africano, Carta a Aristides, citada por Eusébio, História Eclesiástica 1.7", "Esdras 7.1 a 5 comparado com 1 Crônicas 6"]}, "en": {"title": "7. \"The genealogies have 91 differences\"", "claim": "The video says the genealogies in Matthew and Luke are so different that they cannot be historical.", "body": ["They are different because they trace different lines. Matthew follows the royal and legal line, from David through Solomon to Joseph, because he writes for Jews and wants to show Jesus as the legal heir to the throne. Luke follows another line, from David through Nathan, and goes back to Adam, because he writes for non Jews and wants to show Jesus as the savior of all humanity.", "This was already explained in the early church. Julius Africanus, around the year 220, explained the two lists through the Jewish custom of levirate marriage, where a man married his brother's widow and the son counted legally for one and biologically for the other. Another ancient explanation is that Luke gives Mary's line, with Joseph listed as the son in law of Heli.", "Matthew also tells us he arranged the list in three groups of fourteen (Matthew 1:17). Skipping generations to build a structure was normal in Jewish genealogies. The Old Testament itself does this, for example in Ezra's list.", "Difference is not contradiction. Two family trees from different sides of the same family will always have different names."], "src": ["Matthew 1:1 to 17", "Luke 3:23 to 38", "Julius Africanus, Letter to Aristides, quoted by Eusebius, Church History 1.7", "Ezra 7:1 to 5 compared with 1 Chronicles 6"]}}], "UI": {"pt": {"h1": "Resposta ao vídeo sobre Herodes e o nascimento de Jesus", "sub": "O vídeo do podcast The Way Back diz que a matança dos meninos de Belém nunca aconteceu e que os Evangelhos não são história. Abaixo, cada afirmação do vídeo e por que ela está errada.", "verdict_h": "Resumo", "verdict": "O vídeo junta três erros. Usa o silêncio de uma fonte como se fosse prova, apresenta Josefo como alguém que viu e registrou tudo, quando ele escreveu quase cem anos depois e usando o historiador da corte de Herodes, e trata qualquer paralelo literário como invenção. Nada disso se sustenta. O relato de Mateus combina com o caráter de Herodes, com o tamanho de Belém e até com detalhes políticos que só alguém daquela época acertaria.", "said": "O que dizem no vídeo", "why": "Por que está errado", "src": "Fontes", "foot": "Transcrição feita a partir do áudio do vídeo. Os horários indicam onde cada fala aparece.", "point": "PONTO", "brand": "Resposta ao vídeo", "stat1": "afirmações respondidas", "stat2": "fontes citadas", "toc": "Neste documento", "brand2": "Herodes e Belém", "kicker": "Herodes, Josefo e os Evangelhos", "h1html": "A matança de Belém <em>aconteceu</em>, e o vídeo erra a história"}, "en": {"h1": "Response to the video about Herod and the birth of Jesus", "sub": "The video from The Way Back podcast says the killing of the boys of Bethlehem never happened and that the Gospels are not history. Below is each claim from the video and why it is wrong.", "verdict_h": "Summary", "verdict": "The video combines three mistakes. It uses the silence of one source as if it were proof, it presents Josephus as someone who saw and recorded everything, when he wrote almost a hundred years later using Herod's own court historian, and it treats every literary parallel as an invention. None of this holds up. Matthew's account fits Herod's character, the size of Bethlehem and even political details only someone from that time would get right.", "said": "What they say in the video", "why": "Why it is wrong", "src": "Sources", "foot": "Transcript made from the video's audio. Timestamps show where each line appears.", "point": "POINT", "brand": "Response to the video", "stat1": "claims answered", "stat2": "sources cited", "toc": "In this document", "brand2": "Herod and Bethlehem", "kicker": "Herod, Josephus and the Gospels", "h1html": "The killing in Bethlehem <em>happened</em>, and the video gets history wrong"}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let M=new URLSearchParams(location.search).get('lang')||'pt';
+if(!['pt','en','both'].includes(M))M='pt';
+const UIL=()=>M==='en'?'en':'pt';
+function col(L,p,i){const x=p[L],U=D.UI[L];
+  return `<div class="c ${L}"><span class="lang-tag">${L==='pt'?'PORTUGUÊS':'ENGLISH'}</span>
+  <span class="eyebrow">${esc(U.point)} ${i+1}</span>
+  <h2>${esc(x.title.replace(/^\d+\.\s*/,''))}</h2>
+  <div class="claim"><div class="cl"><span class="ico">✕</span>${esc(U.said)}<span class="ts">${p.t}</span></div>
+  <q>“${esc(p.quote)}”</q><p class="sum">${esc(x.claim)}</p></div>
+  <div class="okh"><span class="ico">✓</span>${esc(U.why)}</div>
+  ${x.body.map(b=>`<div class="okline"><p>${esc(b)}</p></div>`).join('')}
+  <div class="srcs"><span class="lb">${esc(U.src)}</span>${x.src.map(s=>`<span class="s">${esc(s)}</span>`).join('')}</div></div>`;}
+function render(){
+  const U=D.UI[UIL()];
+  document.documentElement.lang=UIL()==='pt'?'pt-BR':'en';document.title=U.h1;
+  document.body.className='mode-'+M;
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===M));
+  document.getElementById('brand').innerHTML=`${esc(U.brand)} <span>· ${esc(U.brand2)}</span>`;
+  document.getElementById('hero').innerHTML=`<span class="kicker">${esc(U.kicker)}</span>
+   <h1>${U.h1html}</h1><p class="lead">${esc(U.sub)}</p>
+   <div class="quick"><div class="qcard"><div class="lab">${esc(U.verdict_h)}</div><p>${esc(U.verdict)}</p>
+     <div class="stat"><div><b>${D.P.length}</b>${esc(U.stat1)}</div><div><b>${D.P.reduce((a,p)=>a+p.pt.src.length,0)}</b>${esc(U.stat2)}</div></div></div></div>
+   <div class="chips">${D.P.map((p,i)=>`<button class="chip" data-t="p${i}">${i+1}. ${esc(p[UIL()].short||p[UIL()].title.replace(/^\d+\.\s*/,'').replace(/"/g,''))}</button>`).join('')}</div>`;
+  document.getElementById('toc').innerHTML=`<div class="ttl">${esc(U.toc)}</div>`+D.P.map((p,i)=>`<a href="#p${i}" data-t="p${i}"><span class="n">${i+1}</span>${esc(p[UIL()].title.replace(/^\d+\.\s*/,'').replace(/"/g,''))}</a>`).join('');
+  document.getElementById('doc').innerHTML=D.P.map((p,i)=>`<section class="r part" id="p${i}">${col('pt',p,i)}${col('en',p,i)}</section>`).join('');
+  document.getElementById('foot').textContent=U.foot;
+  document.querySelectorAll('[data-t]').forEach(a=>a.onclick=e=>{e.preventDefault();document.body.classList.remove('toc-open');document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth'})});
+  spy();
+}
+function fb(t,done){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+function spy(){const ids=D.P.map((p,i)=>'p'+i);let cur=ids[0];
+  for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<140)cur=id}
+  document.querySelectorAll('nav.toc a').forEach(a=>a.classList.toggle('active',a.dataset.t===cur));
+  document.getElementById('totop').classList.toggle('on',scrollY>600)}
+addEventListener('scroll',spy,{passive:true});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{M=b.dataset.m;render()});
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+document.getElementById('tocBtn').onclick=()=>document.body.classList.toggle('toc-open');
+document.getElementById('totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+render();
+</script>
+<script id="editorial-illustrations-script">
+(() => {
+  const illustrations = [{"point":0,"bullet":0,"file":"img-001.webp","alt":{"pt":"BELÉM ERA UMA VILA PEQUENA — 300–1.000 HABITANTES (EST.) — 6–20 MENINOS (EST.)","en":"BETHLEHEM WAS A SMALL VILLAGE — 300–1,000 RESIDENTS (EST.) — 6–20 BOYS (EST.)"}},{"point":0,"bullet":2,"file":"img-002.webp","alt":{"pt":"HERODES E O PODER — A FAMA DE CRUELDADE","en":"HEROD AND POWER — A REPUTATION FOR CRUELTY"}},{"point":1,"bullet":1,"file":"img-003.webp","alt":{"pt":"JOSEFO E SUAS FONTES — NICOLAU DE DAMASCO · ANTIGUIDADES JUDAICAS","en":"JOSEPHUS AND HIS SOURCES — NICOLAUS OF DAMASCUS · JEWISH ANTIQUITIES"}},{"point":1,"bullet":2,"file":"img-004.webp","alt":{"pt":"O QUE UMA FONTE OMITIU — CLÁUDIO · ROMA · SUETÔNIO","en":"WHAT A SOURCE OMITTED — CLAUDIUS · ROME · SUETONIUS"}},{"point":2,"bullet":2,"file":"img-005.webp","alt":{"pt":"DUAS ROTAS OPOSTAS — MOISÉS SAI DO EGITO — JESUS VAI AO EGITO","en":"TWO OPPOSITE ROUTES — MOSES LEAVES EGYPT — JESUS GOES TO EGYPT"}},{"point":2,"bullet":3,"file":"img-006.webp","alt":{"pt":"ARQUELAU NA JUDEIA — MATEUS 2:22 · JOSEFO","en":"ARCHELAUS IN JUDEA — MATTHEW 2:22 · JOSEPHUS"}},{"point":3,"bullet":2,"file":"img-007.webp","alt":{"pt":"HISTÓRIA E INTENÇÃO — LUCAS 1:1–4 · BIOGRAFIAS ANTIGAS","en":"HISTORY AND PURPOSE — LUKE 1:1–4 · ANCIENT BIOGRAPHIES"}},{"point":4,"bullet":1,"file":"img-008.webp","alt":{"pt":"TESTEMUNHAS E REGISTROS — 1 CORÍNTIOS 15:3–8","en":"WITNESSES AND RECORDS — 1 CORINTHIANS 15:3–8"}},{"point":4,"bullet":3,"file":"img-009.webp","alt":{"pt":"DISTÂNCIA NO TEMPO — EVANGELHOS: 30–60 ANOS — ALEXANDRE: CERCA DE 400 ANOS","en":"DISTANCE IN TIME — GOSPELS: 30–60 YEARS — ALEXANDER: ABOUT 400 YEARS"}},{"point":5,"bullet":1,"file":"img-010.webp","alt":{"pt":"A RESSURREIÇÃO E A FÉ — 1 CORÍNTIOS 15:14–19","en":"RESURRECTION AND FAITH — 1 CORINTHIANS 15:14–19"}},{"point":6,"bullet":0,"file":"img-011.webp","alt":{"pt":"DUAS LINHAS GENEALÓGICAS — DAVI → SALOMÃO — DAVI → NATÃ","en":"TWO GENEALOGICAL LINES — DAVID → SOLOMON — DAVID → NATHAN"}},{"point":6,"bullet":2,"file":"img-012.webp","alt":{"pt":"A ESTRUTURA DE MATEUS — TRÊS GRUPOS DE CATORZE · MATEUS 1:17","en":"MATTHEW’S STRUCTURE — THREE GROUPS OF FOURTEEN · MATTHEW 1:17"}}];
+  const documentBody = document.getElementById('doc');
+  function insertIllustrations() {
+    const mode = document.body.classList.contains('mode-both') ? 'both' : document.body.classList.contains('mode-en') ? 'en' : 'pt';
+    const languages = mode === 'both' ? ['pt', 'en'] : [mode];
+    for (const illustration of illustrations) {
+      const section = document.getElementById('p' + illustration.point);
+      for (const language of languages) {
+        const column = section.querySelector('.c.' + language);
+        const paragraph = column.querySelectorAll(':scope > .okline')[illustration.bullet];
+        if (paragraph.nextElementSibling?.classList.contains('argument-illustration')) continue;
+        const figure = document.createElement('figure');
+        figure.className = 'argument-illustration';
+        figure.dataset.image = illustration.file;
+        const image = document.createElement('img');
+        image.src = './images/' + language + '/' + illustration.file;
+        image.alt = illustration.alt[language];
+        image.lang = language === 'pt' ? 'pt-BR' : 'en';
+        image.width = 1280;
+        image.height = 720;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        figure.append(image);
+        paragraph.after(figure);
+      }
+    }
+  }
+  insertIllustrations();
+  const observer = new MutationObserver(insertIllustrations);
+  observer.observe(documentBody, {childList: true});
+})();
+</script>
+</body>
+</html>
