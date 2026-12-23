@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<title>Meu Chat</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 6h24v17H14l-7 5v-5H4z' fill='%230f6b6b'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<aside id="lateral" aria-label="Conversas">
+  <div class="marca">Meu Chat</div>
+  <button id="nova" class="nova">Nova conversa</button>
+  <nav id="lista"></nav>
+  <button id="sair" class="discreto">Trocar chave da API</button>
+</aside>
+<div id="fundo"></div>
+<main>
+  <header>
+    <button id="menu" class="icone" aria-label="Abrir ou fechar conversas"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button id="modelo" class="modelo" aria-haspopup="dialog"><span id="nomeModelo">Carregando modelos…</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button>
+  </header>
+  <section id="rolagem"><div id="mensagens"></div></section>
+  <form id="form">
+    <div class="caixa">
+      <textarea id="texto" rows="1" placeholder="Escreva sua mensagem" aria-label="Mensagem"></textarea>
+      <button id="enviar" class="enviar" aria-label="Enviar"></button>
+    </div>
+    <p class="nota" id="nota">A IA pode errar. Confira o que for importante.</p>
+  </form>
+</main>
+<dialog id="entrada">
+  <form id="formChave">
+    <h2>Conectar ao NanoGPT</h2>
+    <label for="chave">Chave da API</label>
+    <input id="chave" type="password" autocomplete="off" spellcheck="false" required>
+    <p id="erroChave" role="alert"></p>
+    <p class="dica">Fica salva só neste navegador.</p>
+    <button class="nova">Salvar e usar</button>
+  </form>
+</dialog>
+<dialog id="modelos" aria-label="Escolher modelo">
+  <div class="busca">
+    <input id="busca" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo" autocomplete="off">
+    <button id="fecharModelos" class="icone" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="listaModelos"></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
