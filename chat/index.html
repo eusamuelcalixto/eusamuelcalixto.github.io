@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Meu Chat</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 6h24v17H14l-7 5v-5H4z' fill='%230f6b6b'/></svg>">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 <aside id="lateral" aria-label="Conversas">
@@ -24,12 +24,38 @@
   <section id="rolagem"><div id="mensagens"></div></section>
   <form id="form">
     <div class="caixa">
+      <div id="pendentes" class="anexos"></div>
       <textarea id="texto" rows="1" placeholder="Escreva sua mensagem" aria-label="Mensagem"></textarea>
-      <button id="enviar" class="enviar" aria-label="Enviar"></button>
+      <div class="barra">
+        <button type="button" id="anexar" class="icone" aria-label="Anexar arquivos" title="Anexar arquivos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <input id="arquivos" type="file" multiple hidden>
+        <button type="button" id="emHtml" class="pilula" aria-pressed="false" title="A resposta vem como página e abre sozinha no leitor">Responder em HTML</button>
+        <span id="tempo" role="status"></span>
+        <button type="button" id="cancelarMic" class="pilula" hidden>Cancelar</button>
+        <button type="button" id="mic" class="icone" aria-label="Falar" title="Falar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+        <button id="enviar" class="enviar" aria-label="Enviar"></button>
+      </div>
     </div>
     <p class="nota" id="nota">A IA pode errar. Confira o que for importante.</p>
   </form>
 </main>
+<section id="leitor" aria-label="Leitor de páginas">
+  <div class="topo">
+    <strong id="nomeLeitor"></strong>
+    <button id="telaCheia" class="icone" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button id="fecharLeitor" class="icone" aria-label="Fechar leitor"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="topo opcoes">
+    <button id="verPagina" class="pilula" aria-pressed="true">Página</button>
+    <button id="verCodigo" class="pilula" aria-pressed="false">Código</button>
+    <span class="baixe">Baixar</span>
+    <button id="baixarHtml" class="pilula">HTML</button>
+    <button id="baixarPdf" class="pilula">PDF</button>
+    <button id="baixarWord" class="pilula">Word</button>
+  </div>
+  <iframe id="pagina" title="Página"></iframe>
+  <pre id="caixaCodigo" hidden><code id="codigoLeitor"></code></pre>
+</section>
 <dialog id="entrada">
   <form id="formChave">
     <h2>Conectar ao NanoGPT</h2>
@@ -45,8 +71,14 @@
     <input id="busca" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo" autocomplete="off">
     <button id="fecharModelos" class="icone" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
+  <div id="filtros">
+    <button class="pilula" data-sabe="" aria-pressed="true">Todos</button>
+    <button class="pilula" data-sabe="vision" aria-pressed="false">Leem imagem</button>
+    <button class="pilula" data-sabe="video_input" aria-pressed="false">Leem vídeo</button>
+  </div>
   <div id="listaModelos"></div>
 </dialog>
-<script src="app.js"></script>
+<script src="lib/fflate.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
