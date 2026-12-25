@@ -954,7 +954,7 @@ async function responder(antiga) {
 const ESTRELA = '<svg viewBox="0 0 24 24"><path d="M12 4l2.5 5.1 5.5.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.8z"/></svg>';
 const nomeDe = (id) => modelos.find((m) => m.id === id)?.name || id;
 function escolher(id) {
-  modelo = id; guardar("modelo", id);
+  modelo = id; if (id) guardar("modelo", id);
   $("nomeModelo").textContent = id ? nomeDe(id) : "Escolher modelo";
 }
 function precoDe(m) {

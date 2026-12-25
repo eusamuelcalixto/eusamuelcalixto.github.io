@@ -118,3 +118,4 @@ body:not(.fechada) #fundo{display:block;position:fixed;inset:0;background:#0007;
 .caixa{container-type:inline-size}
 @container(max-width:330px){#emHtml{font-size:0}#emHtml::after{content:"HTML";font-size:14px}[data-mic=gravando] #anexar{display:none}#cancelarMic{padding:5px 8px}.barra{gap:2px}}
 @media(max-height:600px){#texto{max-height:24dvh}#pendentes{max-height:20dvh}}
+@media(max-width:480px){.baixe{width:1px;overflow:hidden;color:transparent;padding:0}.opcoes{padding:4px 8px 10px;gap:5px}.opcoes .pilula{padding:5px 10px}}
