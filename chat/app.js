@@ -7,9 +7,39 @@ const guardar = (k, v) => {
 const ler = (k) => { try { return localStorage.getItem("chat-" + k); } catch { return null; } };
 const lerLista = (k) => { try { const v = JSON.parse(ler(k)); return Array.isArray(v) ? v : []; } catch { return []; } };
 
-const SETA = '<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
-const PARAR = '<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor"/></svg>';
-const celular = matchMedia("(max-width:760px)");
+// Ícones do design, todos com o mesmo traço
+const DESENHOS = {
+  stop: "M6 6h12v12H6z",
+  close: "M6 6l12 12M18 6 6 18",
+  copy: "M9 9h12v12H9zM15 5V3H3v12h2",
+  again: "M20 8a9 9 0 1 0 .3 7M20 3v6h-6",
+  download: "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",
+  out: "M6 18 18 6M7 6h11v11",
+  file: "M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4",
+  star: "m12 2 3 6.4 7 1-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-1z",
+  check: "m4 13 5 5L20 6",
+  image: "M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M15 9h.2",
+  video: "M2 6h13v12H2zM15 10l7-4v12l-7-4",
+  chat: "M4 4h16v13H9l-5 4z",
+  trash: "M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",
+  error: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v6m0 3v.2",
+  table: "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11",
+  zip: "M5 3h14v18H5zM11 3v2h2v2h-2v2h2v2h-2m0 3h2v3h-2z",
+  lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3",
+  arrow: "M4 12h16m-7-7 7 7-7 7",
+  expand: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+  shrink: "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5",
+  code: "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
+  page: "M3 5h18v14H3zM3 9h18",
+  search: "M17 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5",
+  mic: "M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3",
+  sol: "M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4",
+  lua: "M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z",
+  layers: "m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",
+};
+const icone = (n) => `<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="${DESENHOS[n]}"/></svg>`;
+const MARCA = document.querySelector(".sign").outerHTML, ARTE = $("desenho").innerHTML;
+const celular = matchMedia("(max-width:850px)");
 
 let conversas = [];
 let pendentes = []; // anexos da mensagem que está sendo escrita
@@ -50,11 +80,11 @@ function bloco(info, codigo, escrevendo) {
   if (!nome) nome = (pagina ? "pagina." : "arquivo.") + (EXTENSOES[tipo] || "txt");
   const guardado = `data-nome="${escapar(nome)}"`;
   if (pagina) {
-    if (escrevendo) return `<div class="cartao"><div><strong>${escapar(nome)}</strong><small class="pensando">Escrevendo… ${codigo.split("\n").length} linhas</small></div></div>`;
+    if (escrevendo) return `<div class="cartao escrevendo"><div><strong>${escapar(nome)}</strong><small class="pensando">Escrevendo… ${codigo.split("\n").length} linhas</small></div></div>`;
     const titulo = codigo.match(/<title[^>]*>([^<]+)</i)?.[1].trim() || nome;
-    return `<div class="cartao" data-arquivo ${guardado}><button type="button" class="abrirPagina" data-abrir><strong>${linha(titulo)}</strong><small>${escapar(nome)} · clique para abrir</small></button><button type="button" class="baixar" data-baixar>Baixar</button><code hidden>${escapar(codigo)}</code></div>`;
+    return `<div class="cartao" data-arquivo ${guardado}><button type="button" class="abrirPagina" data-abrir><span class="capa">${ARTE}</span><span class="rotulo"><strong>${linha(titulo)}</strong><small>${escapar(nome)}</small><span class="clique">Abrir página ${icone("out")}</span></span></button><button type="button" class="baixar" data-baixar>${icone("download")}Baixar</button><code hidden>${escapar(codigo)}</code></div>`;
   }
-  return `<div class="codigo" data-arquivo ${guardado}><div><span>${escapar(nome.startsWith("arquivo.") ? tipo || "texto" : nome)}</span><span class="botoes"><button type="button" data-copiar>Copiar</button><button type="button" data-baixar>Baixar</button></span></div><pre><code>${escapar(codigo)}</code></pre></div>`;
+  return `<div class="codigo" data-arquivo ${guardado}><div><span>${escapar(nome.startsWith("arquivo.") ? tipo || "texto" : nome)}</span><span class="botoes"><button type="button" data-copiar>${icone("copy")}<span>Copiar</span></button><button type="button" data-baixar>${icone("download")}Baixar</button></span></div><pre><code>${escapar(codigo)}</code></pre></div>`;
 }
 function formatar(texto, aoVivo = false) {
   const PAGINA = /^\s*<(!doctype html|html(\s[^>]*)?>\s*(<|$))/i, FIM = /<\/html>/i;
@@ -88,8 +118,15 @@ function formatar(texto, aoVivo = false) {
     } else if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)) { html += "<hr>"; i++;
     } else if (/^\s*\|/.test(l) && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(L[i + 1] || "")) {
       const celulas = (s) => s.trim().replace(/^\||(?<!\\)\|$/g, "").split(/(?<!\\)\|/).map((c) => linha(c.trim().replace(/\\\|/g, "|")));
-      html += `<div class="tabela"><table><thead><tr>${celulas(l).map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
-      for (i += 2; i < L.length && /^\s*\|/.test(L[i]); i++) html += `<tr>${celulas(L[i]).map((c) => `<td>${c}</td>`).join("")}</tr>`;
+      const topo = celulas(l), linhas = [];
+      for (i += 2; i < L.length && /^\s*\|/.test(L[i]); i++) linhas.push(celulas(L[i]));
+      // Coluna só de números fica alinhada à direita
+      const numero = topo.map((_, k) => {
+        const v = linhas.map((r) => (r[k] || "").replace(/<[^>]*>/g, "").trim()).filter((x) => x && !/^[-–—]$/.test(x));
+        return v.length > 0 && v.every((x) => /^(R\$|US\$|\$|€|£)?\s*[-+−]?\s*(R\$|US\$|\$|€|£)?\s*\d[\d.,\s]*(%|x|mil|mi|bi|k|h|min|s|kg|g|km|m|cm|mm|MB|GB)?$/i.test(x));
+      });
+      const cel = (t, c, k) => `<${t}${numero[k] ? ' class="num"' : ""}>${c}</${t}>`;
+      html += `<div class="tabela"><table><thead><tr>${topo.map((c, k) => cel("th", c, k)).join("")}</tr></thead><tbody>${linhas.map((r) => `<tr>${r.map((c, k) => cel("td", c, k)).join("")}</tr>`).join("")}`;
       html += "</tbody></table></div>";
     } else if (/^\s*([-*+]|\d+[.)]) /.test(l)) {
       const pilha = [];
@@ -652,7 +689,7 @@ async function transcrever(blob, progresso = () => {}, sinal) {
 
 /* ---------- Leitor de HTML ----------
    A página roda isolada (sandbox sem allow-same-origin): não enxerga a chave nem as conversas. */
-let aberto = null, origem = null;
+let aberto = null, origem = null, lateralAntes = false;
 // Vai no começo da página: o PDF funciona mesmo com tag aberta no fim, e #âncoras e links não trocam a página pelo próprio chat
 const PREPARO = `<script>(function (imprimir) {
   addEventListener("message", function (e) { if (e.source === parent && e.data === "imprimir") imprimir(); });
@@ -675,8 +712,12 @@ const PREPARO = `<script>(function (imprimir) {
   });
 })(print.bind(window))<\/script>`;
 function abrirLeitor(nome, codigo) {
+  if (!aberto && !celular.matches) { // o leitor precisa do espaço: a lista volta quando ele fecha
+    lateralAntes = !document.body.classList.contains("fechada");
+    document.body.classList.add("fechada");
+  }
   aberto = { nome, codigo }; origem = document.activeElement;
-  $("nomeLeitor").textContent = nome;
+  $("nomeLeitor").innerHTML = `${icone("page")}<span>${escapar(nome)}</span>`; $("nomeLeitor").title = nome;
   $("baixarWord").hidden = /\.svg$/i.test(nome); // o Word não abre SVG
   $("codigoLeitor").textContent = codigo;
   const novo = document.createElement("iframe");
@@ -693,9 +734,11 @@ function verCodigo(sim) {
   $("verPagina").setAttribute("aria-pressed", !sim); $("verCodigo").setAttribute("aria-pressed", sim);
 }
 function fecharLeitor() {
-  document.body.classList.remove("lendo", "cheia");
+  document.body.classList.remove("lendo", "cheia"); verFormatos(false);
+  if (lateralAntes && !celular.matches) document.body.classList.remove("fechada");
+  lateralAntes = false;
   $("pagina").removeAttribute("srcdoc"); aberto = null;
-  $("telaCheia").setAttribute("aria-label", "Tela cheia");
+  rotuloCheia(false);
   if (origem?.isConnected && origem !== document.body) origem.focus({ preventScroll: true });
   else if (!celular.matches) $("texto").focus();
 }
@@ -709,10 +752,15 @@ const baixarArquivo = (nome, codigo) => baixar(nome, (/\.csv$/i.test(nome) ? "\u
 $("verPagina").onclick = () => verCodigo(false);
 $("verCodigo").onclick = () => verCodigo(true);
 $("fecharLeitor").onclick = fecharLeitor;
-$("telaCheia").onclick = () => {
-  const cheia = document.body.classList.toggle("cheia");
-  $("telaCheia").setAttribute("aria-label", cheia ? "Sair da tela cheia" : "Tela cheia");
+const rotuloCheia = (sim) => {
+  const b = $("telaCheia");
+  b.title = sim ? "Sair da tela cheia" : "Tela cheia"; b.setAttribute("aria-label", b.title); b.innerHTML = icone(sim ? "shrink" : "expand");
 };
+$("telaCheia").onclick = () => rotuloCheia(document.body.classList.toggle("cheia"));
+function verFormatos(sim) { $("formatos").hidden = !sim; $("exportar").setAttribute("aria-expanded", sim); }
+$("exportar").onclick = () => verFormatos($("formatos").hidden);
+addEventListener("click", (e) => { if (!e.target.closest(".formatos") || e.target.closest("#formatos")) verFormatos(false); });
+addEventListener("blur", () => verFormatos(false)); // clique dentro da página aberta
 $("baixarHtml").onclick = () => baixarArquivo(aberto.nome, aberto.codigo);
 $("baixarPdf").onclick = () => { verCodigo(false); $("pagina").contentWindow.postMessage("imprimir", "*"); };
 $("baixarWord").onclick = () => {
@@ -721,7 +769,13 @@ $("baixarWord").onclick = () => {
   if (!d.querySelector("meta[charset]")) d.head.prepend(Object.assign(d.createElement("meta"), { httpEquiv: "Content-Type", content: "text/html; charset=utf-8" }));
   baixar(aberto.nome.replace(/\.\w+$/, "") + ".doc", "\ufeff" + d.documentElement.outerHTML, "application/msword");
 };
-addEventListener("keydown", (e) => { if (e.key === "Escape" && aberto && !document.querySelector("dialog[open]")) fecharLeitor(); });
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+  if (!$("formatos").hidden) { verFormatos(false); $("exportar").focus(); }
+  else if (document.body.classList.contains("cheia")) $("telaCheia").click();
+  else if (aberto) fecharLeitor();
+  else if (celular.matches) document.body.classList.add("fechada");
+});
 
 /* ---------- Tela ---------- */
 const avisar = (t) => { $("nota").textContent = t; $("nota").classList.add("alerta"); };
@@ -758,31 +812,49 @@ function el(tag, classe, texto) {
   if (texto !== undefined) e.textContent = texto;
   return e;
 }
+function comIcone(classe, desenho, texto) {
+  const b = el("button", classe);
+  b.innerHTML = icone(desenho); b.append(el("span", "", texto));
+  return b;
+}
 function desenharLista() {
-  $("lista").replaceChildren(...conversas.map((c) => {
+  const hoje = new Date().setHours(0, 0, 0, 0), dia = 864e5;
+  const periodo = (q) => (q >= hoje ? "Hoje" : q >= hoje - dia ? "Ontem" : q >= hoje - 7 * dia ? "Últimos 7 dias" : "Mais antigas");
+  const itens = [];
+  let ultimo = "";
+  for (const c of conversas) {
+    if (periodo(c.quando) !== ultimo) itens.push(el("p", "periodo", (ultimo = periodo(c.quando))));
     const d = el("div", "item" + (c === atual ? " ativa" : ""));
-    const abrir = el("button", "abrir", c.titulo);
+    const abrir = comIcone("abrir", "chat", c.titulo);
     abrir.onclick = () => abrirConversa(c);
-    const apagar = el("button", "apagar", "×");
-    apagar.setAttribute("aria-label", `Apagar conversa ${c.titulo}`);
+    const apagar = el("button", "apagar");
+    apagar.innerHTML = icone("trash");
+    apagar.setAttribute("aria-label", `Apagar conversa ${c.titulo}`); apagar.title = "Apagar";
     apagar.onclick = () => {
       if (apagar.dataset.certeza) {
-        if (c === atual) { controle?.abort(); controle = atual = null; }
+        if (c === atual) { controle?.abort(); controle = atual = null; if (aberto) fecharLeitor(); }
         conversas = conversas.filter((x) => x !== c);
         apagarConversa(c); desenhar();
       } else {
-        apagar.dataset.certeza = 1; apagar.textContent = "Apagar?"; apagar.style.fontSize = "14px";
-        setTimeout(() => { delete apagar.dataset.certeza; apagar.textContent = "×"; apagar.style.fontSize = ""; }, 3000);
+        apagar.dataset.certeza = 1; apagar.textContent = "Apagar?";
+        setTimeout(() => { delete apagar.dataset.certeza; apagar.innerHTML = icone("trash"); }, 3000);
       }
     };
     d.append(abrir, apagar);
-    return d;
-  }));
+    itens.push(d);
+  }
+  $("lista").replaceChildren(...itens);
 }
 function desenharMensagens() {
   const caixa = $("mensagens");
   caixa.replaceChildren();
-  if (!atual) return caixa.append(el("p", "vazio", "O que você quer saber?"));
+  document.body.classList.toggle("inicial", !atual);
+  $("assunto").textContent = atual?.titulo || ""; $("assunto").title = atual?.titulo || "";
+  if (!atual) {
+    const v = el("div", "vazio");
+    v.innerHTML = `${ARTE}<h1>O que você quer <em>saber?</em></h1>`;
+    return caixa.append(v);
+  }
   atual.mensagens.forEach((m, i) => {
     if (m.role === "user") {
       if (m.anexos?.length) {
@@ -797,18 +869,18 @@ function desenharMensagens() {
     const ultima = i === atual.mensagens.length - 1;
     if (m.content) corpo.innerHTML = formatar(m.content);
     else if (controle && ultima) corpo.append(el("p", "pensando", m.passo || "Pensando…"));
-    if (m.modelo) d.append(el("p", "qual", nomeDe(m.modelo)));
+    if (m.modelo) { const q = el("p", "qual"); q.innerHTML = MARCA; q.append(el("span", "", nomeDe(m.modelo))); d.append(q); }
     d.append(corpo);
-    if (m.erro) d.append(el("p", "falha", m.erro));
+    if (m.erro) { const f = el("p", "falha"); f.innerHTML = icone("error"); f.append(el("span", "", m.erro)); d.append(f); }
     if (!(controle && ultima)) {
       const acoes = el("div", "acoes");
       if (m.content) {
-        const copiar = el("button", "", "Copiar");
+        const copiar = comIcone("", "copy", "Copiar");
         copiar.onclick = () => copiarTexto(m.content, copiar);
         acoes.append(copiar);
       }
       if (ultima) {
-        const refazer = el("button", "", m.erro ? "Tentar de novo" : "Responder de novo");
+        const refazer = comIcone("", "again", m.erro ? "Tentar de novo" : "Responder de novo");
         refazer.onclick = () => { if (!controle && podeEnviar(atual.mensagens.at(-2)?.anexos || [])) { limparAviso(); responder(atual.mensagens.pop()); } };
         acoes.append(refazer);
       }
@@ -818,7 +890,8 @@ function desenharMensagens() {
   });
 }
 function desenharBotao() {
-  $("enviar").innerHTML = controle ? PARAR : SETA;
+  document.body.classList.toggle("ocupado", !!controle);
+  $("enviar").innerHTML = controle ? icone("stop") + "Parar" : icone("arrow");
   $("enviar").setAttribute("aria-label", controle ? "Parar resposta" : "Enviar");
   $("enviar").disabled = !controle && (pendentes.some((p) => p.lendo) || (!$("texto").value.trim() && !pendentes.some((p) => !p.erro)));
 }
@@ -827,22 +900,38 @@ const descer = () => { $("rolagem").scrollTop = $("rolagem").scrollHeight; };
 function abrirConversa(c) {
   if (c && c === atual) { if (celular.matches) document.body.classList.add("fechada"); return; }
   controle?.abort(); controle = null;
+  if (aberto) fecharLeitor();
   atual = c;
   if (celular.matches) document.body.classList.add("fechada");
   desenhar(); descer();
   if (!celular.matches) $("texto").focus();
 }
 async function copiarTexto(t, botao) {
-  try { await navigator.clipboard.writeText(t); botao.textContent = "Copiado"; }
-  catch { botao.textContent = "Não copiou"; }
-  setTimeout(() => (botao.textContent = "Copiar"), 1500);
+  const r = botao.querySelector("span") || botao;
+  try { await navigator.clipboard.writeText(t); r.textContent = "Copiado"; }
+  catch { r.textContent = "Não copiou"; }
+  setTimeout(() => (r.textContent = "Copiar"), 1500);
 }
 
 /* ---------- Anexos ---------- */
 const TIPO = { imagem: "Imagem", video: "Vídeo", texto: "Documento" };
+const PLANILHAS = grupo("xls xlsx xlsm xltx xlsb ods csv tsv"), CODIGOS = grupo("html htm svg css js mjs ts tsx jsx json xml py php java c cpp cs go rb rs sh sql yml yaml");
+function rosto(a) { // ícone e nome do tipo
+  const e = extensao(a.nome);
+  if (a.erro) return [/senha/.test(a.erro) ? "lock" : "error", ""];
+  if (a.tipo === "imagem" || FOTOS.has(e)) return ["image", "Imagem"];
+  if (a.tipo === "video" || VIDEOS[e]) return ["video", "Vídeo"];
+  if (AUDIOS.has(e)) return ["mic", "Áudio"];
+  if (PACOTES.has(e) || (!e && a.resumo)) return ["zip", "Pacote"];
+  if (PLANILHAS.has(e)) return ["table", "Planilha"];
+  if (e === "html" || e === "htm") return ["code", "Página HTML"];
+  if (CODIGOS.has(e)) return ["code", "Código"];
+  return ["file", e === "pdf" ? "PDF" : TIPO[a.tipo] || "Documento"];
+}
 function ficha(a, tirar) {
   const d = el("div", "ficha" + (a.erro ? " ruim" : ""));
-  const mini = el("span", "mini", (extensao(a.nome) || (a.resumo ? "pasta" : "txt")).slice(0, 4).toUpperCase());
+  const mini = el("span", "mini"), [desenho, tipo] = rosto(a);
+  mini.innerHTML = icone(desenho); d.title = a.nome;
   if (a.tipo === "imagem") pegarAnexo(a.id).then((r) => {
     if (!r?.blob) return;
     const i = el("img"); i.alt = "";
@@ -850,7 +939,7 @@ function ficha(a, tirar) {
     mini.replaceChildren(i);
   });
   const t = el("div", "sobre");
-  t.append(el("strong", "", a.nome), el("small", a.lendo ? "pensando" : "", a.erro || (a.lendo ? `Lendo… ${a.passo || ""}` : a.resumo || TIPO[a.tipo])));
+  t.append(el("strong", "", a.nome), el("small", a.lendo ? "pensando" : "", a.erro || (a.lendo ? `Lendo… ${a.passo || ""}` : a.resumo || tipo)));
   d.append(mini, t);
   if (!tirar && /^(html?|svg)$/.test(extensao(a.nome))) {
     d.classList.add("clicavel"); d.tabIndex = 0; d.setAttribute("role", "button");
@@ -863,16 +952,21 @@ function ficha(a, tirar) {
     t.append(de);
   }
   if (tirar) {
-    const x = el("button", "apagar", "×");
-    x.type = "button"; x.setAttribute("aria-label", `Tirar ${a.nome}`); x.onclick = tirar;
+    const x = el("button", "apagar icone");
+    x.innerHTML = icone("close"); x.type = "button"; x.setAttribute("aria-label", `Tirar ${a.nome}`); x.onclick = tirar;
     d.append(x);
   }
   return d;
 }
 function desenharPendentes() {
-  $("pendentes").replaceChildren(...pendentes.map((p) => (p.el = ficha(p, () => {
-    pendentes = pendentes.filter((x) => x !== p); memoria.delete(p.id); p.parar.abort(); desenharPendentes();
-  }))));
+  $("pendentes").replaceChildren(...pendentes.map((p) => {
+    p.el = ficha(p, () => {
+      pendentes = pendentes.filter((x) => x !== p); memoria.delete(p.id); p.parar.abort(); desenharPendentes();
+    });
+    if (!p.visto) { p.visto = true; p.el.classList.add("entra"); }
+    return p.el;
+  }));
+  document.body.classList.toggle("comAnexos", pendentes.length > 0);
   desenharBotao();
 }
 let fila = Promise.resolve(); // um arquivo por vez, para não travar o celular
@@ -941,9 +1035,10 @@ async function soltou(dt) {
 let gravador = null, transcricao = null;
 const relogioMic = (s) => { $("tempo").innerHTML = `<span class="palavra">Gravando </span>${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 function estadoMic(estado) { // "", "gravando" ou "transcrevendo"
-  document.body.dataset.mic = estado;
+  if (estado) document.body.dataset.mic = estado; else delete document.body.dataset.mic;
+  $("mic").innerHTML = icone(estado ? "stop" : "mic");
   $("mic").disabled = estado === "transcrevendo";
-  $("mic").setAttribute("aria-label", estado === "gravando" ? "Terminar gravação" : "Falar");
+  $("mic").title = estado === "gravando" ? "Terminar gravação" : "Falar"; $("mic").setAttribute("aria-label", $("mic").title);
   $("cancelarMic").hidden = !estado;
   if (estado === "gravando") relogioMic(0); else $("tempo").textContent = estado ? "Transcrevendo…" : "";
 }
@@ -1291,19 +1386,13 @@ async function responder(antiga) {
 }
 
 /* ---------- Modelos ---------- */
-const ESTRELA = '<svg viewBox="0 0 24 24"><path d="M12 4l2.5 5.1 5.5.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.8z"/></svg>';
 const nomeDe = (id) => modelos.find((m) => m.id === id)?.name || id;
 function escolher(id) {
   modelo = id; if (id) guardar("modelo", id);
   $("nomeModelo").textContent = id ? nomeDe(id) : "Escolher modelo";
 }
-function precoDe(m) {
-  const { prompt: e, completion: s } = m.pricing || {};
-  if (typeof e !== "number" || typeof s !== "number") return "";
-  const f = (n) => n.toLocaleString("pt-BR", { maximumFractionDigits: 3 });
-  return `US$ ${f(e)} / ${f(s)} por milhão`;
-}
-const leDe = ({ capabilities: c = {} }) => (c.vision && c.video_input ? "lê imagem e vídeo" : c.vision ? "lê imagem" : c.video_input ? "lê vídeo" : "");
+const dinheiro = (n) => (typeof n === "number" ? n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 3 }) : "–");
+const leDe = ({ capabilities: c = {} }) => (c.vision && c.video_input ? ["video", "Lê imagem e vídeo"] : c.vision ? ["image", "Lê imagem"] : c.video_input ? ["video", "Lê vídeo"] : ["chat", "Texto"]);
 function filtrar(o) {
   $("filtros").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sabe === o));
 }
@@ -1313,11 +1402,13 @@ function desenharModelos() {
   const achados = modelos.filter((m) => { const t = `${m.name} ${m.id}`.toLowerCase(); return (!saber || m.capabilities?.[saber]) && palavras.every((p) => t.includes(p)); });
   const opcao = (m) => {
     const d = el("div", "op" + (m.id === modelo ? " ativa" : ""));
-    const b = el("button", "escolher", m.name || m.id);
-    b.append(el("small", "", [m.id, leDe(m), precoDe(m)].filter(Boolean).join(" · ")));
+    const b = el("button", "escolher"), [desenho, le] = leDe(m), preco = m.pricing || {};
+    b.innerHTML = `<span class="detalhes"><strong>${escapar(m.name || m.id)}${icone("check")}</strong><span class="pode">${icone(desenho)}${le}</span><small>${escapar(m.id)}</small></span>`
+      + `<span class="preco"><span>Entrada </span>${dinheiro(preco.prompt)}</span><span class="preco"><span>Saída </span>${dinheiro(preco.completion)}</span>`;
+    if (m.id === modelo) b.setAttribute("aria-current", "true");
     b.onclick = () => { escolher(m.id); $("modelos").close(); };
     const fav = el("button", "estrela");
-    fav.innerHTML = ESTRELA;
+    fav.innerHTML = icone("star");
     fav.setAttribute("aria-label", `Favoritar ${m.name || m.id}`);
     fav.setAttribute("aria-pressed", favoritos.includes(m.id));
     fav.onclick = () => {
@@ -1332,7 +1423,11 @@ function desenharModelos() {
   const itens = [];
   if (meus.length) itens.push(el("p", "grupo", "Meus modelos"), ...meus.map(opcao));
   if (outros.length) itens.push(el("p", "grupo", meus.length ? "Todos os outros" : "Toque na estrela para fixar os que você usa"), ...outros.map(opcao));
-  if (!itens.length) itens.push(el("p", "grupo", modelos.length ? "Nenhum modelo com esse nome." : "Não consegui carregar a lista. Feche e abra de novo."));
+  if (!itens.length) {
+    const p = el("p", "sem");
+    p.innerHTML = icone("search"); p.append(modelos.length ? "Nenhum modelo com esse nome." : "Não consegui carregar a lista. Feche e abra de novo.");
+    itens.push(p);
+  }
   $("listaModelos").replaceChildren(...itens);
 }
 async function carregarModelos() {
@@ -1344,10 +1439,11 @@ async function carregarModelos() {
   escolher(modelo);
   desenharMensagens();
 }
-$("filtros").onclick = (e) => { if (e.target.dataset.sabe !== undefined) { filtrar(e.target.dataset.sabe); desenharModelos(); $("listaModelos").scrollTop = 0; } };
+$("filtros").onclick = (e) => { const f = e.target.closest("[data-sabe]"); if (f) { filtrar(f.dataset.sabe); desenharModelos(); $("listaModelos").scrollTop = 0; } };
 async function abrirModelos(saber = "") {
   $("busca").value = ""; filtrar(saber);
   $("modelos").showModal();
+  if (!celular.matches) $("busca").focus(); // no celular o teclado taparia a lista
   if (!modelos.length) { $("listaModelos").replaceChildren(el("p", "grupo", "Carregando…")); await carregarModelos(); }
   desenharModelos();
   $("listaModelos").scrollTop = 0;
@@ -1401,17 +1497,29 @@ $("mensagens").addEventListener("click", (e) => {
   else if ("abrir" in b.dataset) abrirLeitor(nome, codigo);
   else baixarArquivo(nome, codigo);
 });
-$("nova").onclick = () => abrirConversa(null);
+$("nova").onclick = $("atalho").onclick = () => abrirConversa(null);
 $("menu").onclick = () => {
-  // Com o leitor aberto em tela média a lista fica escondida: volta a mostrar
-  if (aberto && !celular.matches && !$("lateral").offsetWidth && matchMedia("(max-width:1250px)").matches) { fecharLeitor(); document.body.classList.remove("fechada"); }
-  else document.body.classList.toggle("fechada");
+  if (aberto && !celular.matches && innerWidth < 1400) fecharLeitor(); // não cabem lista, conversa e leitor juntos
+  document.body.classList.remove("fechada");
+  if (celular.matches) $("recolher").focus();
 };
+$("recolher").onclick = () => { document.body.classList.add("fechada"); $("menu").focus(); };
 $("fundo").onclick = () => document.body.classList.add("fechada");
+celular.onchange = () => document.body.classList.toggle("fechada", celular.matches || !!aberto);
+
+/* ---------- Claro e escuro ---------- */
+function tema(modo) {
+  document.documentElement.dataset.modo = modo;
+  document.querySelector("meta[name=theme-color]").content = modo === "claro" ? "#ffffff" : "#212327";
+  const b = $("tema");
+  b.innerHTML = icone(modo === "claro" ? "lua" : "sol"); b.title = modo === "claro" ? "Usar modo escuro" : "Usar modo claro"; b.setAttribute("aria-label", b.title);
+}
+$("tema").onclick = () => { const m = document.documentElement.dataset.modo === "claro" ? "escuro" : "claro"; guardar("tema", m); tema(m); };
+tema(ler("tema") === "claro" ? "claro" : "escuro");
 
 /* ---------- Chave ---------- */
 function pedirChave(aviso = "") {
-  $("erroChave").textContent = aviso;
+  $("erroChave").textContent = aviso; $("chave").setAttribute("aria-invalid", !!aviso);
   if (!$("entrada").open) $("entrada").showModal();
 }
 $("formChave").onsubmit = (e) => {
@@ -1421,6 +1529,7 @@ $("formChave").onsubmit = (e) => {
   guardar("chave", chave); $("chave").value = ""; $("entrada").close(); $("texto").focus();
 };
 $("sair").onclick = () => pedirChave();
+$("fecharChave").onclick = () => $("entrada").close();
 
 if (celular.matches) document.body.classList.add("fechada");
 const mostrarHtml = () => $("emHtml").setAttribute("aria-pressed", responderEmHtml);

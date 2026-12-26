@@ -1,84 +1,104 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-modo="escuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#212327">
 <title>Meu Chat</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 6h24v17H14l-7 5v-5H4z' fill='%230f6b6b'/></svg>">
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -5 52 52'><rect x='-5' y='-5' width='52' height='52' rx='9' fill='%23cdf777'/><path fill='%2315210c' d='M0 34 14 7h8L8 34Zm12 0L26 7h8L20 34Zm12 0L36 11l5 8-8 15Z'/></svg>">
+<script>try{document.documentElement.dataset.modo=localStorage.getItem("chat-tema")||"escuro"}catch{}</script>
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
-<body>
+<body class="estudio inicial">
+<div class="produto">
 <aside id="lateral" aria-label="Conversas">
-  <div class="marca">Meu Chat</div>
-  <button id="nova" class="nova">Nova conversa</button>
+  <div class="ident"><div class="marca"><svg class="sign" viewBox="0 0 42 42" aria-hidden="true"><g fill="currentColor"><path d="M0 34 14 7h8L8 34Zm12 0L26 7h8L20 34Zm12 0L36 11l5 8-8 15Z"/></g></svg>Meu Chat</div><button type="button" id="recolher" class="icone" aria-label="Fechar conversas" title="Fechar conversas"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM10 5v14"/></svg></button></div>
+  <button id="nova" class="nova"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M10 11l9-9 3 3-9 9-4 1z"/></svg>Nova conversa</button>
   <nav id="lista"></nav>
-  <button id="sair" class="discreto">Trocar chave da API</button>
+  <div class="rodape">
+    <button id="sair"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4l-7 7v4h4v-3h3v-2zM16 8h.1"/></svg>Trocar chave da API</button>
+    <button type="button" id="tema" class="icone"></button>
+  </div>
 </aside>
 <div id="fundo"></div>
 <main>
   <header>
-    <button id="menu" class="icone" aria-label="Abrir ou fechar conversas"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <button id="modelo" class="modelo" aria-haspopup="dialog"><span id="nomeModelo">Carregando modelos…</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button>
+    <button type="button" id="menu" class="icone" aria-label="Abrir conversas" title="Abrir conversas"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM10 5v14"/></svg></button>
+    <div class="marca"><svg class="sign" viewBox="0 0 42 42" aria-hidden="true"><g fill="currentColor"><path d="M0 34 14 7h8L8 34Zm12 0L26 7h8L20 34Zm12 0L36 11l5 8-8 15Z"/></g></svg>Meu Chat</div>
+    <span class="assunto" id="assunto"></span>
+    <button id="modelo" aria-haspopup="dialog"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span id="nomeModelo">Carregando modelos…</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button type="button" id="atalho" class="icone" aria-label="Nova conversa" title="Nova conversa"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M10 11l9-9 3 3-9 9-4 1z"/></svg></button>
   </header>
-  <section id="rolagem"><div id="mensagens"></div></section>
-  <form id="form">
-    <div class="caixa">
-      <div id="pendentes" class="anexos"></div>
-      <textarea id="texto" rows="1" placeholder="Escreva sua mensagem" aria-label="Mensagem"></textarea>
-      <div class="barra">
-        <button type="button" id="anexar" class="icone" aria-label="Anexar arquivos" title="Anexar arquivos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-        <input id="arquivos" type="file" multiple hidden>
-        <button type="button" id="emHtml" class="pilula" aria-pressed="false" title="A resposta vem como página e abre sozinha no leitor">Responder em HTML</button>
-        <span id="tempo" role="status"></span>
-        <button type="button" id="cancelarMic" class="pilula" hidden>Cancelar</button>
-        <button type="button" id="mic" class="icone" aria-label="Falar" title="Falar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
-        <button id="enviar" class="enviar" aria-label="Enviar"></button>
+  <div class="centro">
+    <section id="rolagem"><div id="mensagens"></div></section>
+    <form id="form">
+      <div class="caixa">
+        <div id="pendentes" class="anexos"></div>
+        <textarea id="texto" rows="1" placeholder="Escreva sua mensagem" aria-label="Mensagem"></textarea>
+        <div class="barra">
+          <button type="button" id="anexar" class="icone" aria-label="Anexar arquivos" title="Anexar arquivos"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11 11 20a6 6 0 0 1-8-8l9-9a4 4 0 1 1 6 6l-9 9a2 2 0 0 1-3-3l9-9"/></svg></button>
+          <input id="arquivos" type="file" multiple hidden>
+          <button type="button" id="emHtml" class="pilula" aria-pressed="false" aria-label="Responder em HTML" title="A resposta vem como página e abre sozinha no leitor"><span class="switch"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></svg></span><span><span class="extenso">Responder em </span>HTML</span></button>
+          <span id="tempo" role="status"></span>
+          <button type="button" id="cancelarMic" hidden>Cancelar</button>
+          <button type="button" id="mic" class="icone" aria-label="Falar" title="Falar"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button id="enviar" class="icone" aria-label="Enviar"></button>
+        </div>
       </div>
-    </div>
-    <p class="nota" id="nota">A IA pode errar. Confira o que for importante.</p>
-  </form>
+      <p class="nota" id="nota">A IA pode errar. Confira o que for importante.</p>
+    </form>
+  </div>
 </main>
 <section id="leitor" aria-label="Leitor de páginas">
   <div class="topo">
     <strong id="nomeLeitor"></strong>
-    <button id="telaCheia" class="icone" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-    <button id="fecharLeitor" class="icone" aria-label="Fechar leitor"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="abas">
+      <button type="button" id="verPagina" class="pilula" aria-pressed="true"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18"/></svg>Página</button>
+      <button type="button" id="verCodigo" class="pilula" aria-pressed="false"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Código</button>
+    </div>
+    <div class="formatos">
+      <button type="button" id="exportar" aria-label="Baixar" title="Baixar" aria-expanded="false"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Baixar</span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="opcoes" id="formatos" hidden>
+        <button type="button" id="baixarHtml"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>HTML</button>
+        <button type="button" id="baixarPdf"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PDF</button>
+        <button type="button" id="baixarWord"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Word</button>
+      </div>
+    </div>
+    <button type="button" id="telaCheia" class="icone" aria-label="Tela cheia" title="Tela cheia"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button type="button" id="fecharLeitor" class="icone" aria-label="Fechar leitor" title="Fechar leitor"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <div class="topo opcoes">
-    <button id="verPagina" class="pilula" aria-pressed="true">Página</button>
-    <button id="verCodigo" class="pilula" aria-pressed="false">Código</button>
-    <span class="baixe">Baixar</span>
-    <button id="baixarHtml" class="pilula">HTML</button>
-    <button id="baixarPdf" class="pilula">PDF</button>
-    <button id="baixarWord" class="pilula">Word</button>
+  <div class="mesa">
+    <iframe id="pagina" title="Página"></iframe>
+    <pre id="caixaCodigo" hidden><code id="codigoLeitor"></code></pre>
   </div>
-  <iframe id="pagina" title="Página"></iframe>
-  <pre id="caixaCodigo" hidden><code id="codigoLeitor"></code></pre>
 </section>
-<dialog id="entrada">
+<div id="queda"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>Solte os arquivos aqui</div>
+</div>
+<dialog id="entrada" aria-labelledby="conectar">
   <form id="formChave">
-    <h2>Conectar ao NanoGPT</h2>
+    <div class="ident"><div class="marca"><svg class="sign" viewBox="0 0 42 42" aria-hidden="true"><g fill="currentColor"><path d="M0 34 14 7h8L8 34Zm12 0L26 7h8L20 34Zm12 0L36 11l5 8-8 15Z"/></g></svg>Meu Chat</div><button type="button" id="fecharChave" class="icone" aria-label="Fechar" title="Fechar"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <h2 id="conectar">Conectar ao NanoGPT</h2>
     <label for="chave">Chave da API</label>
-    <input id="chave" type="password" autocomplete="off" spellcheck="false" required>
+    <input id="chave" type="password" autocomplete="off" spellcheck="false" required autofocus>
+    <p class="dica"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3"/></svg>Fica salva só neste navegador.</p>
     <p id="erroChave" role="alert"></p>
-    <p class="dica">Fica salva só neste navegador.</p>
-    <button class="nova">Salvar e usar</button>
+    <button class="nova">Salvar e usar<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
   </form>
 </dialog>
 <dialog id="modelos" aria-label="Escolher modelo">
-  <div class="busca">
-    <input id="busca" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo" autocomplete="off">
-    <button id="fecharModelos" class="icone" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
+  <div class="ident"><h2>Escolher modelo</h2><button type="button" id="fecharModelos" class="icone" aria-label="Fechar" title="Fechar"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="busca"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5"/></svg><input id="busca" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo" autocomplete="off"></div>
   <div id="filtros">
     <button class="pilula" data-sabe="" aria-pressed="true">Todos</button>
-    <button class="pilula" data-sabe="vision" aria-pressed="false">Leem imagem</button>
-    <button class="pilula" data-sabe="video_input" aria-pressed="false">Leem vídeo</button>
+    <button class="pilula" data-sabe="vision" aria-pressed="false"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M15 9h.2"/></svg>Leem imagem</button>
+    <button class="pilula" data-sabe="video_input" aria-pressed="false"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h13v12H2zM15 10l7-4v12l-7-4"/></svg>Leem vídeo</button>
   </div>
+  <div class="legenda">US$ por milhão de tokens<span>Entrada</span><span>Saída</span></div>
   <div id="listaModelos"></div>
 </dialog>
+<template id="desenho"><svg class="art" viewBox="0 0 480 170" aria-hidden="true"><g stroke="currentColor" stroke-width="1.25" fill="none"><path d="M69 109L166 16L274 117L384 20"/><path d="M72.9 110.7L168.8 19.2L276.2 113.2L385 23.4"/><path d="M76.8 112.4L171.6 22.4L278.4 109.4L386 26.8"/><path d="M80.7 114.1L174.4 25.6L280.6 105.6L387 30.2"/><path d="M84.6 115.8L177.2 28.8L282.8 101.8L388 33.6"/><path d="M88.5 117.5L180 32L285 98L389 37"/><path d="M92.4 119.2L182.8 35.2L287.2 94.2L390 40.4"/><path d="M96.3 120.9L185.6 38.4L289.4 90.4L391 43.8"/><path d="M100.2 122.6L188.4 41.6L291.6 86.6L392 47.2"/><path d="M104.1 124.3L191.2 44.8L293.8 82.8L393 50.6"/><path d="M108 126L194 48L296 79L394 54"/><path d="M111.9 127.7L196.8 51.2L298.2 75.2L395 57.4"/><path d="M115.8 129.4L199.6 54.4L300.4 71.4L396 60.8"/><path d="M119.7 131.1L202.4 57.6L302.6 67.6L397 64.2"/><path d="M123.6 132.8L205.2 60.8L304.8 63.8L398 67.6"/><path d="M127.5 134.5L208 64L307 60L399 71"/><path d="M131.4 136.2L210.8 67.2L309.2 56.2L400 74.4"/><path d="M135.3 137.9L213.6 70.4L311.4 52.4L401 77.8"/><path d="M139.2 139.6L216.4 73.6L313.6 48.6L402 81.2"/><path d="M143.1 141.3L219.2 76.8L315.8 44.8L403 84.6"/><path d="M147 143L222 80L318 41L404 88"/><path d="M150.9 144.7L224.8 83.2L320.2 37.2L405 91.4"/><path d="M154.8 146.4L227.6 86.4L322.4 33.4L406 94.8"/><path d="M158.7 148.1L230.4 89.6L324.6 29.6L407 98.2"/><path d="M162.6 149.8L233.2 92.8L326.8 25.8L408 101.6"/><path d="M166.5 151.5L236 96L329 22L409 105"/><path d="M170.4 153.2L238.8 99.2L331.2 18.2L410 108.4"/><path d="M174.3 154.9L241.6 102.4L333.4 14.4L411 111.8"/><path d="M178.2 156.6L244.4 105.6L335.6 10.6L412 115.2"/></g></svg></template>
 <script src="lib/fflate.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

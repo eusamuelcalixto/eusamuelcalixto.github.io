@@ -8,3 +8,5 @@ Chat com IA pelo NanoGPT, direto no navegador, sem servidor.
 - O NanoGPT aceita até 32 MB por envio e cada modelo tem um limite de leitura. Quando o material passa disso, o site divide, lê em partes e responde juntando as anotações.
 - "Responder em HTML" faz a resposta vir como página, aberta num leitor isolado, com opção de baixar em HTML, PDF e Word.
 - As conversas e anexos ficam salvas só no navegador em que foram feitas.
+
+Design "Estúdio", claro e escuro (o botão fica no fim da lista de conversas).
