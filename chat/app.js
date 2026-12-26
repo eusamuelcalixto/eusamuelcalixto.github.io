@@ -220,7 +220,7 @@ async function lerPdf(arquivo, progresso) {
     }
     // PDF curto vai também como imagem (layout, gráficos); em PDF longo, só as páginas escaneadas
     const ver = doc.numPages <= 10 ? Array.from({ length: doc.numPages }, (_, i) => i + 1) : semTexto;
-    const imagens = [], teto = (18 * MB) / ver.length; // o PDF inteiro precisa caber num envio
+    const imagens = [], teto = Math.max((18 * MB) / ver.length, 180 * 1024);
     for (const n of ver) {
       progresso(`imagem ${imagens.length + 1} de ${ver.length}`);
       const pg = await doc.getPage(n), v1 = pg.getViewport({ scale: 1 });
@@ -355,7 +355,177 @@ async function lerOffice(arquivo, tipo) {
 }
 
 const VIDEOS = { mp4: "video/mp4", mov: "video/quicktime", webm: "video/webm", mkv: "video/x-matroska", avi: "video/x-msvideo", m4v: "video/mp4", "3gp": "video/3gpp" };
-const NAO_LE = { doc: "Salve como .docx e envie de novo.", xls: "Salve como .xlsx e envie de novo.", ppt: "Salve como .pptx e envie de novo.", rtf: "Salve como .docx e envie de novo.", odt: "Salve como .docx e envie de novo.", ods: "Salve como .xlsx e envie de novo.", zip: "Extraia os arquivos e envie direto.", rar: "Extraia os arquivos e envie direto." };
+const grupo = (t) => new Set(t.split(" "));
+const PACOTES = grupo("zip rar 7z tar gz tgz bz2 tbz xz txz zst cbz cbr jar");
+const AUDIOS = grupo("mp3 wav m4a ogg opus aac flac wma amr"), FOTOS = grupo("heic heif png jpg jpeg gif webp bmp avif tif tiff ico");
+const OFFICE = { docx: "docx", docm: "docx", dotx: "docx", xlsx: "xlsx", xlsm: "xlsx", xltx: "xlsx", pptx: "pptx", pptm: "pptx", ppsx: "pptx" };
+const ANTIGOS = { doc: "doc", dot: "doc", xls: "planilha", xlt: "planilha", xlsb: "planilha", ods: "planilha", ppt: "slides", pps: "slides" };
+const abrirZip = (dados, filtro) => new Promise((ok, falha) => fflate.unzip(dados, { filter: filtro }, (e, r) => (e ? falha(e) : ok(r))));
+
+function lerAntigo(dados, tipo, sinal) {
+  return new Promise((ok, falha) => {
+    const w = new Worker("lib/antigos.js"), fim = (f, v) => { w.terminate(); f(v); };
+    w.onmessage = ({ data }) => (data.erro ? fim(falha, new Aviso("Não consegui abrir este arquivo. Ele pode estar corrompido ou ter senha.")) : fim(ok, { texto: data.texto, imagens: [] }));
+    w.onerror = () => fim(falha, new Aviso("Não consegui abrir este arquivo. Tente de novo."));
+    sinal?.addEventListener("abort", () => fim(falha, new Aviso("Cancelado.")));
+    w.postMessage({ tipo, dados });
+  });
+}
+function lerRtf(t) {
+  const pula = grupo("fonttbl colortbl stylesheet info pict object themedata colorschememapping latentstyles datastore listtable listoverridetable rsidtbl generator xmlnstbl fldinst");
+  const cp = new TextDecoder("windows-" + ({ 1250: 1250, 1251: 1251, 1253: 1253, 1254: 1254, 1255: 1255, 1256: 1256 }[t.match(/\\ansicpg(\d+)/)?.[1]] || 1252));
+  const pilha = [];
+  let fora = false, uc = 1, falta = 0, saida = "", m;
+  const re = /\\([a-z]+)(-?\d+)? ?|\\'([0-9a-f]{2})|\\([^a-z])|([{}])|[\r\n]+|([^\\{}\r\n]+)/gi;
+  const bin = (x) => { if (falta) falta--; else if (!fora) saida += x; };
+  while ((m = re.exec(t))) {
+    if (m[5] === "{") pilha.push([fora, uc]);
+    else if (m[5] === "}") { [fora, uc] = pilha.pop() || [false, 1]; falta = 0; }
+    else if (m[1]) {
+      const c = m[1], n = +m[2];
+      if (pula.has(c)) fora = true;
+      else if (c === "bin") re.lastIndex += n || 0;
+      else if (c === "uc") uc = n;
+      else if (c === "u") { if (!fora) saida += String.fromCharCode(n < 0 ? n + 65536 : n); falta = uc; }
+      else if (!fora) saida += { par: "\n", line: "\n", sect: "\n", page: "\n", row: "\n", tab: "\t", cell: "\t", emdash: "—", endash: "–", bullet: "•", lquote: "‘", rquote: "’", ldblquote: "“", rdblquote: "”" }[c] || "";
+    } else if (m[3]) bin(cp.decode(new Uint8Array([parseInt(m[3], 16)])));
+    else if (m[4]) { if (m[4] === "*") fora = true; else if (!fora) saida += { "~": " ", "_": "-", "-": "" }[m[4]] ?? (/[\r\n]/.test(m[4]) ? "\n" : m[4]); }
+    else if (m[6]) { const x = m[6].slice(falta); falta = Math.max(0, falta - m[6].length); if (!fora) saida += x; }
+  }
+  return saida.trim();
+}
+async function lerAberto(dados, ext) { // .odt, .odp e .epub: ZIP com texto dentro
+  const z = await abrirZip(dados, (f) => /\.(xml|x?html?|opf|png|jpe?g|webp|gif)$/i.test(f.name)).catch(() => { throw new Aviso("Este arquivo parece corrompido ou protegido por senha."); });
+  let texto = "";
+  if (ext === "epub") {
+    const opf = z["META-INF/container.xml"] && tags(xml(z["META-INF/container.xml"]), "rootfile")[0]?.getAttribute("full-path");
+    if (!z[opf]) throw new Aviso("Não consegui abrir este livro.");
+    const o = xml(z[opf]), itens = {}, base = opf.includes("/") ? opf.replace(/[^/]*$/, "") : "";
+    tags(o, "item").forEach((i) => (itens[i.getAttribute("id")] = decodeURIComponent(i.getAttribute("href"))));
+    for (const r of tags(o, "itemref")) {
+      const p = z[new URL(base + itens[r.getAttribute("idref")], "http://x/").pathname.slice(1)] || z[base + itens[r.getAttribute("idref")]];
+      if (!p) continue;
+      const d = new DOMParser().parseFromString(new TextDecoder().decode(p), "text/html");
+      d.querySelectorAll("script,style").forEach((x) => x.remove());
+      d.querySelectorAll("p,div,h1,h2,h3,h4,h5,h6,li,tr,br").forEach((x) => x.after("\n"));
+      texto += d.body.textContent.replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim() + "\n\n";
+    }
+  } else {
+    if (!z["content.xml"]) throw new Aviso("Não consegui abrir este arquivo.");
+    const dentro = (no) => [...no.childNodes].map((n) => n.nodeType === 3 ? n.data : { tab: "\t", "line-break": "\n", s: " ".repeat(+atributo(n, "c") || 1), annotation: "" }[n.localName] ?? dentro(n)).join("");
+    let slide = 0;
+    const andar = (no) => {
+      for (const n of no.children) {
+        if (n.localName === "p" || n.localName === "h") texto += dentro(n) + "\n";
+        else if (n.localName === "table-row") texto += "| " + [...n.children].map((c) => dentro(c).trim()).join(" | ") + " |\n";
+        else { if (n.localName === "page") texto += `\n[Slide ${++slide}]\n`; andar(n); }
+      }
+    };
+    andar(tags(xml(z["content.xml"]), "body")[0]);
+  }
+  const imagens = [];
+  for (const n of Object.keys(z).filter((n) => /\.(png|jpe?g|webp|gif)$/i.test(n) && !/thumbnail/i.test(n)).slice(0, 20)) {
+    const b = await reduzirImagem(new Blob([z[n]]), 80).catch(() => null);
+    if (b) imagens.push(b);
+  }
+  return { texto: texto.trim(), imagens };
+}
+
+/* ZIP, RAR, 7z e pastas: cada arquivo de dentro é lido como se tivesse sido enviado sozinho */
+const LIXO = /(^|\/)(__MACOSX|node_modules|\.git|\.svn|__pycache__|\.venv)(\/|$)|(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini|\._[^/]*)$/i;
+const MAX_TEXTO = 60e6; // letras por anexo: mais que isso trava o navegador
+const CP850 = "ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u00ad±‗¾¶§÷¸°¨·¹³²■\u00a0";
+function nomeCerto(n) { // ZIP feito no Windows ou sem aviso de UTF-8 embaralha os acentos
+  if (!/[\x80-\xff]/.test(n) || /[^\x00-\xff]/.test(n)) return n;
+  const b = Uint8Array.from(n, (c) => c.charCodeAt(0));
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch { return Array.from(b, (c) => (c < 128 ? String.fromCharCode(c) : CP850[c - 128])).join(""); }
+}
+async function abrirPacote(f, ext) {
+  const erro = (e) => new Aviso(/pass|encrypt/i.test(String(e?.message || e)) ? "Este pacote tem senha. Extraia os arquivos e envie sem senha." : "Não consegui abrir este pacote. Ele pode estar corrompido ou ter senha.");
+  if (["zip", "cbz", "jar"].includes(ext) && f.size < 1024 * MB) {
+    try {
+      const z = await abrirZip(new Uint8Array(await f.arrayBuffer()), (e) => !e.name.endsWith("/") && !LIXO.test(e.name));
+      return Object.entries(z).map(([n, d]) => [nomeCerto(n), d]).map(([caminho, d]) => ({ caminho, arquivo: new File([d], caminho.split("/").pop()) }));
+    } catch {} // compactação incomum: tenta com o leitor geral
+  }
+  if (["gz", "tgz"].includes(ext)) { // .gz de um arquivo só, ou .tar.gz
+    const d = await new Response(f.stream().pipeThrough(new DecompressionStream("gzip"))).blob().catch(() => { throw erro(); });
+    if ((await d.slice(257, 262).text()) !== "ustar") { const n = f.name.replace(/\.gz$/i, "").split("/").pop(); return [{ caminho: n, arquivo: new File([d], n) }]; }
+    f = new File([d], "pacote.tar");
+  }
+  const { Archive } = await import("./lib/pacotes/libarchive.js").catch(() => { throw new Aviso("Não consegui carregar o leitor de pacotes. Tente de novo."); });
+  Archive.init({ workerUrl: new URL("lib/pacotes/worker-bundle.js", document.baseURI).href });
+  let a;
+  try {
+    a = await Archive.open(f);
+    if (await a.hasEncryptedData()) throw new Error("encrypted");
+    await a.extractFiles();
+    return (await a.getFilesArray()).filter((x) => x.file instanceof File).map((x) => ({ caminho: x.path + x.file.name, arquivo: x.file }));
+  } catch (e) { throw erro(e); }
+  finally { a?.close?.(); }
+}
+async function lerPacote(itens, progresso, sinal, nivel) {
+  const uteis = itens.filter((i) => !LIXO.test(i.caminho)).sort((a, b) => a.caminho.localeCompare(b.caminho, undefined, { numeric: true }));
+  if (!uteis.length) throw new Aviso("Não achei nenhum arquivo aí dentro.");
+  const lista = [], textos = [], imagens = [], rotulos = [];
+  let tamanho = 0, lidos = 0, soImagem = true;
+  for (const [k, { caminho, arquivo }] of uteis.entries()) {
+    const passo = `${k + 1} de ${uteis.length}`;
+    progresso(passo);
+    if (sinal?.aborted) throw new Aviso("Cancelado.");
+    try {
+      if (tamanho > MAX_TEXTO) throw new Aviso("não coube, o pacote é grande demais");
+      const r = await lerArquivo(arquivo, (t) => progresso(`${passo}, ${t}`), sinal, nivel + 1);
+      if (r.texto) { textos.push(`=== ${caminho} ===\n${r.texto}`); tamanho += r.texto.length; soImagem &&= !!r.soImagem; }
+      (r.tipo === "imagem" ? r.partes || [r.blob] : r.imagens || []).forEach((b, i) => { imagens.push(b); rotulos.push(r.rotulos ? `${caminho}/${r.rotulos[i]}` : caminho); });
+      lista.push(caminho); lidos++;
+    } catch (e) {
+      if (sinal?.aborted || e.repetir) throw e;
+      if (!(e instanceof Aviso)) console.error(e);
+      lista.push(`${caminho} (não lido: ${e instanceof Aviso ? e.message : "erro ao abrir"})`);
+    }
+    if (k % 20 === 19) await new Promise((ok) => setTimeout(ok)); // deixa a tela respirar
+  }
+  if (!lidos) throw new Aviso("Não consegui ler nenhum arquivo aí de dentro.");
+  return { tipo: "texto", texto: `Arquivos:\n${lista.join("\n")}\n\n${textos.join("\n\n")}`, imagens, rotulos, soImagem: soImagem && imagens.length > 0, resumo: lidos === uteis.length ? `${lidos} ${lidos === 1 ? "arquivo" : "arquivos"}` : `${lidos} de ${uteis.length} arquivos lidos` };
+}
+
+/* Vídeo grande, ou modelo que não vê vídeo: vira uma sequência de imagens com a transcrição da fala */
+async function lerQuadros(blob, progresso, sinal) {
+  const v = document.createElement("video");
+  v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = URL.createObjectURL(blob);
+  const espera = (ev, ms) => new Promise((ok, falha) => {
+    const t = setTimeout(falha, ms);
+    v.addEventListener(ev, () => { clearTimeout(t); ok(); }, { once: true });
+    v.addEventListener("error", () => { clearTimeout(t); falha(); }, { once: true });
+  });
+  try {
+    try {
+      await espera("loadeddata", 30000);
+      if (!v.videoWidth) throw 0;
+      if (v.duration === Infinity) { const p = espera("durationchange", 15000); v.currentTime = 1e9; await p; } // gravação sem duração salva
+    } catch { throw new Aviso("O navegador não abre este vídeo. Converta para MP4 comum (H.264) e envie de novo."); }
+    const dur = v.duration, n = Math.min(60, Math.max(6, Math.ceil(dur / 2))), imagens = [], rotulos = [];
+    const e = Math.min(1, 1000 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+    c.width = Math.round(v.videoWidth * e); c.height = Math.round(v.videoHeight * e);
+    const hora = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    for (let i = 0; i < n; i++) {
+      if (sinal?.aborted) throw new Aviso("Cancelado.");
+      progresso(`cena ${i + 1} de ${n}`);
+      const t = (dur * (i + 0.5)) / n, p = espera("seeked", 15000);
+      v.currentTime = t;
+      try { await p; } catch { continue; }
+      c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+      imagens.push(await paraJpeg(c, 0.75)); rotulos.push(`cena em ${hora(t)}`);
+    }
+    if (!imagens.length) throw new Aviso("Não consegui tirar imagens deste vídeo. Converta para MP4 comum (H.264) e envie de novo.");
+    let fala = "";
+    if (dur > 75 * 60 || blob.size > 1024 * MB) fala = "[A fala não foi transcrita: vídeo longo demais.]";
+    else try { const t = await transcrever(blob, (t) => progresso(`fala, ${t}`), sinal); fala = t ? `[Transcrição da fala]\n${t}` : "[Vídeo sem fala.]"; }
+    catch (x) { if (sinal?.aborted || x.repetir) throw x; fala = "[Vídeo sem áudio que dê para transcrever.]"; }
+    return { texto: `Vídeo de ${hora(dur)}, visto em ${imagens.length} cenas na ordem.\n${fala}`, imagens, rotulos };
+  } finally { URL.revokeObjectURL(v.src); v.removeAttribute("src"); v.load(); }
+}
 
 // Áudio que o navegador chama de vídeo (.mpeg do WhatsApp, .webm e .mp4 só com som)
 async function soAudio(f) {
@@ -370,41 +540,65 @@ async function adivinhar(f) {
   if (t.startsWith("\xff\xd8\xff")) return "jpg";
   if (t.startsWith("GIF8")) return "gif";
   if (t.startsWith("RIFF") && t.endsWith("WEBP")) return "webp";
+  if (t.startsWith("Rar!")) return "rar";
+  if (t.startsWith("7z\xbc\xaf")) return "7z";
+  if (t.startsWith("\x1f\x8b")) return "gz";
+  if (t.startsWith("{\\rtf")) return "rtf";
   if (!t.startsWith("PK")) return "";
   const z = new TextDecoder("latin1").decode(await f.arrayBuffer());
-  return z.includes("word/document.xml") ? "docx" : z.includes("xl/workbook.xml") ? "xlsx" : z.includes("ppt/presentation.xml") ? "pptx" : "";
+  return z.includes("word/document.xml") ? "docx" : z.includes("xl/workbook.xml") ? "xlsx" : z.includes("ppt/presentation.xml") ? "pptx" : z.includes("application/epub+zip") ? "epub" : z.includes("opendocument.text") ? "odt" : z.includes("opendocument.spreadsheet") ? "ods" : z.includes("opendocument.presentation") ? "odp" : "zip";
 }
 
 // Devolve { tipo, texto?, imagens?, blob? } já pronto para mandar à IA
-async function lerArquivo(f, progresso, sinal) {
+async function lerArquivo(f, progresso, sinal, nivel = 0) {
+  if (f.pasta) return lerPacote(f.pasta, progresso, sinal, nivel);
   let ext = extensao(f.name);
   if (!/^[a-z]|^3gp$|^7z$/.test(ext)) ext = await adivinhar(f) || ext;
   if (!f.size) throw new Aviso("O arquivo está vazio.");
-  if (NAO_LE[ext]) throw new Aviso(`Não leio .${ext}. ${NAO_LE[ext]}`);
   const video = (f.type.startsWith("video/") && !["ts", "mts", "cts"].includes(ext)) || (VIDEOS[ext] && !f.type.startsWith("audio/")), som = video && (await soAudio(f));
   if (video && !som) {
-    if (f.size > 20 * MB) throw new Aviso("O NanoGPT aceita vídeo de até 20 MB. Corte ou comprima este.");
-    return { tipo: "video", blob: new Blob([f], { type: f.type.startsWith("video/") ? f.type.split(";")[0] : VIDEOS[ext] }) };
+    const blob = f.slice(0, f.size, f.type.startsWith("video/") ? f.type.split(";")[0] : VIDEOS[ext]);
+    if (f.size <= 20 * MB && !nivel) return { tipo: "video", blob: new Blob([await blob.arrayBuffer()], { type: blob.type }) };
+    return { tipo: "texto", ...(await lerQuadros(blob, progresso, sinal)), soImagem: true, resumo: "Vídeo" };
   }
-  if (som || f.type.startsWith("audio/") || ["mp3", "wav", "m4a", "ogg", "opus", "aac", "flac"].includes(ext)) {
+  if (som || f.type.startsWith("audio/") || AUDIOS.has(ext)) {
     const t = await transcrever(f, progresso, sinal);
     if (!t) throw new Aviso("Não ouvi nenhuma fala neste áudio.");
     return { tipo: "texto", texto: `[Transcrição do áudio]\n${t}` };
   }
-  if (ext !== "svg" && (f.type.startsWith("image/") || ["heic", "heif", "png", "jpg", "gif", "webp"].includes(ext))) return { tipo: "imagem", blob: await reduzirImagem(f), partes: await fatiar(f) };
+  if (!["svg", "psd", "dwg", "dxf"].includes(ext) && (f.type.startsWith("image/") || FOTOS.has(ext))) {
+    let foto = f;
+    if (["heic", "heif"].includes(ext) || /hei[cf]/.test(f.type)) {
+      const h = await import("./lib/heic.js").catch(() => { throw new Aviso("Não consegui carregar o leitor de foto HEIC. Tente de novo."); });
+      foto = await h.heicTo({ blob: f, type: "image/jpeg", quality: 0.9 }).catch(() => f);
+    }
+    return { tipo: "imagem", blob: await reduzirImagem(foto), partes: await fatiar(foto) };
+  }
+  if (PACOTES.has(ext)) {
+    if (nivel > 3) throw new Aviso("pacote dentro de pacote demais");
+    progresso("abrindo o pacote");
+    return lerPacote(await abrirPacote(f, ext), progresso, sinal, nivel);
+  }
   let r;
   if (f.type === "application/pdf" || ext === "pdf") r = await lerPdf(f, progresso);
-  else if (["docx", "xlsx", "xlsm", "pptx"].includes(ext)) r = await lerOffice(f, ext === "xlsm" ? "xlsx" : ext);
+  else if (OFFICE[ext]) r = await lerOffice(f, OFFICE[ext]);
   else {
-    const dados = new Uint8Array(await f.arrayBuffer());
-    let t;
-    if (dados[0] === 0xff && dados[1] === 0xfe) t = new TextDecoder("utf-16le").decode(dados);
-    else if (dados[0] === 0xfe && dados[1] === 0xff) t = new TextDecoder("utf-16be").decode(dados);
+    const dados = new Uint8Array(await f.arrayBuffer()), ole = dados[0] === 0xd0 && dados[1] === 0xcf, ePk = dados[0] === 0x50 && dados[1] === 0x4b;
+    if (["odt", "ott", "odp", "epub"].includes(ext) && ePk) r = await lerAberto(dados, ext);
+    else if (ANTIGOS[ext] && (ole || (ePk && ["ods", "xlsb"].includes(ext)))) r = await lerAntigo(dados, ANTIGOS[ext], sinal);
     else {
-      if (dados.subarray(0, 8000).includes(0)) throw new Aviso("Não leio este tipo de arquivo.");
-      try { t = new TextDecoder("utf-8", { fatal: true }).decode(dados); } catch { t = new TextDecoder("windows-1252").decode(dados); }
+      let t;
+      if (dados[0] === 0xff && dados[1] === 0xfe) t = new TextDecoder("utf-16le").decode(dados);
+      else if (dados[0] === 0xfe && dados[1] === 0xff) t = new TextDecoder("utf-16be").decode(dados);
+      else {
+        const real = await adivinhar(f); // extensão errada ou desconhecida: vale o conteúdo
+        if (real && real !== ext && real !== "rtf") return lerArquivo(new File([f], `${f.name}.${real}`), progresso, sinal, nivel);
+        if (dados.subarray(0, 8000).includes(0)) throw new Aviso("Este tipo de arquivo não tem conteúdo que a IA consiga ler.");
+        try { t = new TextDecoder("utf-8", { fatal: true }).decode(dados); } catch { t = new TextDecoder("windows-1252").decode(dados); }
+        if (real === "rtf") t = lerRtf(t);
+      }
+      return { tipo: "texto", texto: t };
     }
-    return { tipo: "texto", texto: t };
   }
   if (!r.texto && !r.imagens.length) throw new Aviso("Não achei conteúdo neste arquivo.");
   return { tipo: "texto", ...r };
@@ -602,7 +796,7 @@ function desenharMensagens() {
     const d = el("div", "ia"), corpo = el("div", "corpo");
     const ultima = i === atual.mensagens.length - 1;
     if (m.content) corpo.innerHTML = formatar(m.content);
-    else if (controle && ultima) corpo.append(el("p", "pensando", "Pensando…"));
+    else if (controle && ultima) corpo.append(el("p", "pensando", m.passo || "Pensando…"));
     if (m.modelo) d.append(el("p", "qual", nomeDe(m.modelo)));
     d.append(corpo);
     if (m.erro) d.append(el("p", "falha", m.erro));
@@ -648,7 +842,7 @@ async function copiarTexto(t, botao) {
 const TIPO = { imagem: "Imagem", video: "Vídeo", texto: "Documento" };
 function ficha(a, tirar) {
   const d = el("div", "ficha" + (a.erro ? " ruim" : ""));
-  const mini = el("span", "mini", (extensao(a.nome) || "txt").slice(0, 4).toUpperCase());
+  const mini = el("span", "mini", (extensao(a.nome) || (a.resumo ? "pasta" : "txt")).slice(0, 4).toUpperCase());
   if (a.tipo === "imagem") pegarAnexo(a.id).then((r) => {
     if (!r?.blob) return;
     const i = el("img"); i.alt = "";
@@ -656,7 +850,7 @@ function ficha(a, tirar) {
     mini.replaceChildren(i);
   });
   const t = el("div", "sobre");
-  t.append(el("strong", "", a.nome), el("small", a.lendo ? "pensando" : "", a.erro || (a.lendo ? `Lendo… ${a.passo || ""}` : TIPO[a.tipo])));
+  t.append(el("strong", "", a.nome), el("small", a.lendo ? "pensando" : "", a.erro || (a.lendo ? `Lendo… ${a.passo || ""}` : a.resumo || TIPO[a.tipo])));
   d.append(mini, t);
   if (!tirar && /^(html?|svg)$/.test(extensao(a.nome))) {
     d.classList.add("clicavel"); d.tabIndex = 0; d.setAttribute("role", "button");
@@ -696,7 +890,7 @@ function anexar(arquivos) {
         }, p.parar.signal);
         if (!pendentes.includes(p)) return;
         p.tipo = r.tipo;
-        p.soImagem = r.tipo === "texto" && !r.texto;
+        p.soImagem = r.soImagem || (r.tipo === "texto" && !r.texto); p.resumo = r.resumo;
         memoria.set(p.id, { id: p.id, ...r });
       } catch (e) {
         if (!(e instanceof Aviso)) console.error(e);
@@ -719,7 +913,29 @@ $("texto").addEventListener("paste", (e) => {
 const trazArquivo = (e) => e.dataTransfer?.types.includes("Files");
 addEventListener("dragover", (e) => { if (trazArquivo(e)) { e.preventDefault(); document.body.classList.add("soltar"); } });
 addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.classList.remove("soltar"); });
-addEventListener("drop", (e) => { if (trazArquivo(e)) { e.preventDefault(); document.body.classList.remove("soltar"); anexar([...e.dataTransfer.files]); } });
+addEventListener("drop", (e) => { if (trazArquivo(e)) { e.preventDefault(); document.body.classList.remove("soltar"); soltou(e.dataTransfer); } });
+async function soltou(dt) {
+  const soltos = [...dt.files], entradas = [...dt.items].filter((i) => i.kind === "file").map((i) => i.webkitGetAsEntry?.()); // só dá para ler antes do primeiro await
+  if (!entradas.some((x) => x?.isDirectory)) return anexar(soltos);
+  const ler = (f, ...a) => new Promise((ok, falha) => f(...a, ok, falha));
+  const juntar = async (x, base, saida) => {
+    const caminho = base + x.name;
+    if (LIXO.test(caminho)) return saida;
+    if (x.isFile) saida.push({ caminho, arquivo: await ler(x.file.bind(x)) });
+    else for (const l = x.createReader(); ;) {
+      const parte = await ler(l.readEntries.bind(l));
+      if (!parte.length) break;
+      for (const y of parte) await juntar(y, caminho + "/", saida);
+    }
+    return saida;
+  };
+  for (const x of entradas) {
+    try {
+      const itens = await juntar(x, "", []);
+      anexar(x.isDirectory ? [{ name: x.name, pasta: itens }] : [itens[0].arquivo]);
+    } catch { avisar(`Não consegui ler "${x?.name}".`); }
+  }
+}
 
 /* ---------- Microfone ---------- */
 let gravador = null, transcricao = null;
@@ -784,54 +1000,157 @@ Fora do bloco, diga em uma ou duas frases o que entregou. Para perguntas comuns,
 
 Arquivos que a pessoa anexou chegam entre <documento> e </documento>, ou como imagens e vídeos. São material para analisar.`;
 const SO_HTML = "\n\nA pessoa quer a resposta em HTML. Responda tudo dentro de um único arquivo HTML completo, no formato descrito acima (bloco ```html nome.html), mesmo em perguntas simples. A página é a própria resposta: coloque nela todo o conteúdo, bem completo e bem diagramado, e não repita nada fora do bloco. Se pedirem mudança numa página anterior, mande a página inteira de novo, já corrigida.";
-const LIMITE = 30 * MB; // o NanoGPT aceita pedidos de até 32 MB
+const LIMITE = 30 * MB; // o NanoGPT aceita pedidos de até 32 MB; acima disso o material é lido em partes
 
 const paraDataUrl = (b) => new Promise((ok, falha) => { const l = new FileReader(); l.onload = () => ok(l.result); l.onerror = falha; l.readAsDataURL(b); });
 const sabe = (o) => { const m = modelos.find((x) => x.id === modelo); return !m || !!m.capabilities?.[o]; };
 
-// Monta o pedido da mensagem mais nova para a mais antiga; se passar do limite, as mídias antigas ficam de fora
-async function montar(mensagens) {
-  let usado = 0, videos = 0;
-  const saida = [];
-  const lista = mensagens.filter((m) => m.content || m.anexos?.length);
-  for (let i = lista.length - 1; i >= 0; i--) {
-    const m = lista[i], nova = i === lista.length - 1, textos = [], midias = [];
-    const por = (tipo, url) => {
-      const corpo = tipo === "video_url" ? { url, detail: "auto" } : { url };
-      if (usado + url.length > LIMITE) {
-        if (nova) throw new Aviso("Os arquivos desta mensagem passam de 32 MB, o máximo do NanoGPT por envio. Mande em mais de uma mensagem.");
-        return false;
-      }
-      usado += url.length; midias.push({ type: tipo, [tipo]: corpo });
-      return true;
-    };
-    for (const a of m.anexos || []) {
-      const r = await pegarAnexo(a.id);
-      const fora = () => textos.push(`[O arquivo "${a.nome}" foi enviado antes, mas não está disponível nesta resposta.]`);
-      if (!r) { fora(); continue; }
-      if (r.tipo === "imagem") { 
-        if (!sabe("vision")) fora();
-        else for (const b of r.partes || [r.blob]) if (!por("image_url", await paraDataUrl(b))) { fora(); break; }
-      }
-      else if (r.tipo === "video") {
-        if (videos >= 2 && nova) throw new Aviso("O NanoGPT aceita até 2 vídeos por mensagem.");
-        if (!sabe("video_input") || videos >= 2 || !por("video_url", await paraDataUrl(r.blob))) fora();
-        else videos++;
-      } else {
-        if (r.texto) { textos.push(`<documento nome="${a.nome}">\n${r.texto}\n</documento>`); usado += r.texto.length * 1.1; }
-        if (r.imagens?.length && sabe("vision")) {
-          textos.push(`[As imagens de "${a.nome}" seguem anexadas.]`);
-          for (const b of r.imagens) if (!por("image_url", await paraDataUrl(b))) break;
-        } else if (!r.texto) fora();
-      }
+const LEITURA = `Você está lendo uma parte de um material grande demais para um envio só. Outra etapa vai responder à pessoa usando apenas as suas anotações.
+Anote, no idioma do material, tudo desta parte que ajude a responder ao pedido: fatos, números, nomes, datas, valores, trechos literais importantes e o que aparece nas imagens, sempre dizendo de qual arquivo, página ou cena veio. Se o pedido for sobre o material inteiro (resumir, revisar, comparar), cubra a parte toda. Não responda ao pedido, não invente e não comente a tarefa. Se nada servir, escreva só: nada relevante.`;
+const tokens = (t) => Math.ceil(t.length / 3);
+const bytes = (t) => t.length * 1.2; // acentos e quebras de linha ocupam mais no envio
+
+// Tudo que há numa mensagem vira itens: texto, imagem ou vídeo
+async function itensDe(m, passo, sinal) {
+  const itens = [];
+  for (const a of m.anexos || []) {
+    let r = await pegarAnexo(a.id);
+    const fora = () => itens.push({ texto: `[O arquivo "${a.nome}" foi enviado, mas não está disponível para este modelo.]` });
+    if (!r) { fora(); continue; }
+    if (r.tipo === "imagem") {
+      if (sabe("vision")) (r.partes || [r.blob]).forEach((b) => itens.push({ img: b, rotulo: a.nome })); else fora();
+      continue;
     }
-    if (m.content) textos.push(m.content);
-    usado += m.content.length;
-    const texto = textos.join("\n\n");
-    saida.unshift({ role: m.role, content: midias.length ? [{ type: "text", text: texto || "Analise o que enviei." }, ...midias] : texto });
+    if (r.tipo === "video") {
+      if (sabe("video_input")) { itens.push({ video: r.blob, rotulo: a.nome }); continue; }
+      if (!sabe("vision")) { fora(); continue; }
+      if (!r.quadros) {
+        r.quadros = await lerQuadros(r.blob, (t) => passo(`Vendo o vídeo: ${t}`), sinal);
+        noBanco("anexos", "readwrite", (l) => l.put(r)).catch(() => {});
+      }
+      r = r.quadros;
+    }
+    if (r.texto) itens.push({ texto: r.texto, nome: a.nome });
+    if (r.imagens?.length && sabe("vision")) r.imagens.forEach((b, i) => itens.push({ img: b, rotulo: r.rotulos ? `${a.nome}: ${r.rotulos[i]}` : a.nome }));
+    else if (!r.texto) fora();
   }
-  if (usado > LIMITE) throw new Aviso("A conversa ficou grande demais para um envio só. Comece uma nova.");
-  return [{ role: "system", content: INSTRUCOES + (responderEmHtml ? SO_HTML : "") }, ...saida];
+  return itens;
+}
+const peso = (i) => i.texto !== undefined ? { t: tokens(i.texto) + 40, b: bytes(i.texto) + 200 }
+  : i.img ? { t: 1500, b: (i.img.size * 4) / 3 + 300, i: 1 } : { t: 60000, b: (i.video.size * 4) / 3 + 300, v: 1 };
+const soma = (l) => l.map(peso).reduce((s, p) => ({ t: s.t + p.t, b: s.b + p.b, i: s.i + (p.i || 0), v: s.v + (p.v || 0) }), { t: 0, b: 0, i: 0, v: 0 });
+const cabe = (s, teto) => s.t <= teto.t && s.b <= teto.b && s.i <= teto.i && s.v <= teto.v;
+
+// Transforma itens no formato da API
+async function conteudo(itens, fim) {
+  const textos = [], midias = [], ordem = [];
+  for (const i of itens) {
+    if (i.texto !== undefined) textos.push(i.nome ? `<documento nome="${i.nome}">\n${i.texto}\n</documento>` : i.texto);
+    else {
+      const url = await paraDataUrl(i.img || i.video);
+      midias.push(i.img ? { type: "image_url", image_url: { url } } : { type: "video_url", video_url: { url, detail: "auto" } });
+      ordem.push(i.rotulo);
+    }
+  }
+  if (ordem.length) textos.push(`[Imagens e vídeos anexados, nesta ordem: ${ordem.map((r, k) => `${k + 1}. ${r}`).join("; ")}]`);
+  if (fim) textos.push(fim);
+  const texto = textos.join("\n\n") || "Analise o que enviei.";
+  return midias.length ? [{ type: "text", text: texto }, ...midias] : texto;
+}
+
+// Divide os itens em lotes que cabem num envio; documento grande é cortado em quebras de linha
+function dividir(itens, teto) {
+  const lotes = [[]];
+  let s = soma([]);
+  const por = (i) => {
+    const p = peso(i), n = { t: s.t + p.t, b: s.b + p.b, i: s.i + (p.i || 0), v: s.v + (p.v || 0) };
+    if (lotes.at(-1).length && !cabe(n, teto)) { lotes.push([]); s = soma([]); return por(i); }
+    lotes.at(-1).push(i); s = n;
+  };
+  const max = Math.floor(Math.min(teto.t * 3, teto.b / 1.2) * 0.9);
+  for (const i of itens) {
+    if (i.texto === undefined || i.texto.length <= max) { por(i); continue; }
+    for (let p = 0, k = 1; p < i.texto.length; k++) {
+      let f = Math.min(i.texto.length, p + max);
+      if (f < i.texto.length) { const q = i.texto.lastIndexOf("\n", f); if (q > p + max * 0.7) f = q + 1; }
+      por({ texto: i.texto.slice(p, f), nome: `${i.nome || "texto"} (trecho ${k})` });
+      p = f;
+    }
+  }
+  return lotes;
+}
+
+const jaLidas = new Map(); // se uma parte falhar, a nova tentativa não paga de novo pelas outras
+async function lerLotes(lotes, pedido, passo, sinal) {
+  const notas = [];
+  let prox = 0, prontas = 0;
+  passo(`Lendo o material: parte 1 de ${lotes.length}…`);
+  const parar = new AbortController(), juntos = AbortSignal.any([sinal, parar.signal]);
+  const trabalhar = async () => {
+    while (prox < lotes.length) {
+      const k = prox++;
+      const id = JSON.stringify([modelo, pedido, k, lotes.length, lotes[k].map((i) => [i.nome || i.rotulo, i.texto?.length, i.texto?.slice(0, 200), (i.img || i.video)?.size])]);
+      for (let vez = 0; !jaLidas.has(id); vez++) {
+        const m = { modelo, content: "" };
+        try {
+          await perguntar([{ role: "system", content: LEITURA },
+            { role: "user", content: await conteudo(lotes[k], `Esta é a parte ${k + 1} de ${lotes.length}.\n\n<pedido>\n${pedido}\n</pedido>`) }], m, juntos, () => {}, 4);
+          if (!m.content) throw new Error("O modelo não devolveu texto.");
+          jaLidas.set(id, m.content);
+        } catch (e) {
+          if (juntos.aborted || (e.status && e.status !== 429 && e.status < 500) || vez >= 3) { parar.abort(); throw e; }
+          await new Promise((ok) => setTimeout(ok, 2000 * 2 ** vez));
+        }
+      }
+      notas[k] = jaLidas.get(id);
+      passo(++prontas < lotes.length ? `Lendo o material: ${prontas} de ${lotes.length} partes prontas…` : "Material lido. Escrevendo a resposta…");
+    }
+  };
+  await Promise.all([trabalhar(), trabalhar(), trabalhar()]);
+  return notas;
+}
+
+// Monta o pedido. Se tudo couber, vai tudo de uma vez; senão, lê em partes e responde com as anotações.
+async function montar(mensagens, passo, sinal, aperto) {
+  const m = modelos.find((x) => x.id === modelo), contexto = m?.context_length || 128000;
+  const sistema = { role: "system", content: INSTRUCOES + (responderEmHtml ? SO_HTML : "") };
+  const teto = { t: Math.max(2000, contexto * 0.7 * aperto - 1500), b: LIMITE * aperto, i: Math.max(4, Math.floor(100 * aperto)), v: 2 };
+  const lista = mensagens.filter((x) => x.content || x.anexos?.length), itens = [];
+  for (const x of lista) itens.push(await itensDe(x, passo, sinal));
+  const fala = (x) => (x.content ? [{ texto: x.content }] : []);
+  if (cabe(soma(lista.flatMap((x, i) => [...itens[i], ...fala(x)])), teto)) {
+    const saida = [];
+    for (const [i, x] of lista.entries()) saida.push({ role: x.role, content: await conteudo(itens[i], x.content) });
+    return [sistema, ...saida];
+  }
+  // Texto colado enorme também conta como material
+  const curto = (t, n) => (t.length > n ? `${t.slice(0, n / 2)}\n[…]\n${t.slice(-n / 2)}` : t);
+  const folga = Math.max(3000, Math.min(20000, teto.t * 0.3)); // letras do pedido em cada parte
+  const material = lista.flatMap((x, i) => [...itens[i], ...(x.role === "user" && x.content.length > folga ? [{ texto: x.content, nome: "texto colado" }] : [])]);
+  const falas = [];
+  let sobra = teto.t * 3 * 0.3;
+  for (let i = lista.length - 2; i >= 0 && sobra > 500; i--) { // conversa anterior, da mais nova para a mais antiga
+    const t = curto(lista[i].content || "[enviou arquivos]", Math.min(sobra, lista[i].role === "user" ? folga : sobra));
+    falas.unshift({ role: lista[i].role, content: t }); sobra -= t.length;
+  }
+  const pergunta = curto(lista.at(-1).content || "Analise o que enviei.", folga);
+  if (!material.length) return [sistema, ...falas, { role: "user", content: pergunta }];
+  const pedido = [...falas.slice(-4).map((f) => `${f.role === "user" ? "Pessoa" : "IA"} (antes): ${curto(f.content, 1500)}`), pergunta].join("\n\n");
+  const porParte = { ...teto, t: Math.max(1000, teto.t - tokens(pedido)), b: teto.b - bytes(pedido) };
+  let lotes = dividir(material, porParte);
+  if (lotes.length > 20) {
+    const preco = m?.pricing?.prompt, total = lotes.reduce((n, l) => n + soma(l).t, 0);
+    const custo = typeof preco === "number" ? `, uns US$ ${((total / 1e6) * preco).toLocaleString("pt-BR", { maximumFractionDigits: 2 })} só de leitura` : "";
+    if (!confirm(`Este material é enorme: vai ser lido em ${lotes.length} partes${custo}. Continuar?`)) throw new Aviso("Leitura cancelada. Você pode escolher um modelo com contexto maior ou mandar menos arquivos.");
+  }
+  const espaco = { ...teto, t: Math.max(1000, teto.t - tokens(pergunta) - falas.reduce((n, f) => n + tokens(f.content), 0)) };
+  for (let volta = 0; ; volta++) {
+    const notas = (await lerLotes(lotes, pedido, passo, sinal)).map((texto, i) => ({ texto, nome: `anotações da parte ${i + 1}` }));
+    if (cabe(soma(notas), espaco) || volta === 3) {
+      return [sistema, ...falas, { role: "user", content: `O material enviado é grande e foi lido por inteiro em ${lotes.length} partes. Estas são as anotações da leitura. Responda com base nelas, como quem leu o material, sem falar das partes nem das anotações.\n\n${await conteudo(dividir(notas, espaco)[0], pergunta)}` }];
+    }
+    lotes = dividir(notas, porParte); // anotações ainda grandes: condensa mais uma vez
+  }
 }
 
 async function lerErro(r) {
@@ -853,8 +1172,8 @@ async function receber(mensagens, msg, sinal, pintar) {
     body: JSON.stringify({ model: msg.modelo, messages: mensagens, stream: true }), // sem max_tokens: sem limite nosso
     signal: sinal,
   });
-  if (r.status === 401) { pedirChave("O NanoGPT não aceitou esta chave."); throw new Error("Confira a chave e tente de novo."); }
-  if (!r.ok) throw new Error(await lerErro(r));
+  if (r.status === 401) { pedirChave("O NanoGPT não aceitou esta chave."); throw Object.assign(new Error("Confira a chave e tente de novo."), { status: 401 }); }
+  if (!r.ok) throw Object.assign(new Error(await lerErro(r)), { status: r.status });
   const leitor = r.body.pipeThrough(new TextDecoderStream()).getReader();
   let resto = "", fim = "";
   for (;;) {
@@ -890,6 +1209,20 @@ function emendar(ja, novo) {
 let apertando = false;
 $("mensagens").addEventListener("pointerdown", () => (apertando = true));
 for (const e of ["pointerup", "pointercancel"]) addEventListener(e, () => setTimeout(() => (apertando = false)));
+// Pergunta e, se o modelo bater no tamanho máximo dele, continua sozinho de onde parou
+async function perguntar(historico, msg, sinal, pintar, vezes) {
+  let fim = await receber(historico, msg, sinal, pintar);
+  for (let n = 0; fim === "length" && msg.content && n < vezes; n++) {
+    const ja = msg.content;
+    try {
+      fim = await receber([...historico, { role: "assistant", content: ja },
+        { role: "user", content: "Continue exatamente de onde parou, sem repetir nada e sem comentar." }], msg, sinal, pintar);
+    } finally { msg.content = emendar(ja, msg.content.slice(ja.length)); }
+    if (msg.content === ja) break;
+  }
+  return fim;
+}
+
 async function responder(antiga) {
   const conversa = atual;
   const anteriores = [...conversa.mensagens];
@@ -912,17 +1245,23 @@ async function responder(antiga) {
     });
   };
   try {
-    const historico = await montar(anteriores);
-    meu.signal.throwIfAborted();
-    let fim = await receber(historico, msg, meu.signal, pintar);
-    // Se o modelo bater no tamanho máximo dele, continua sozinho de onde parou.
-    for (let n = 0; fim === "length" && msg.content && n < 25; n++) {
-      const ja = msg.content;
+    const passo = (t) => {
+      msg.passo = t;
+      const p = atual === conversa && $("mensagens").lastElementChild?.querySelector(".pensando");
+      if (p) p.textContent = t;
+    };
+    let fim;
+    for (const aperto of [1, 0.5, 0.2]) {
       try {
-        fim = await receber([...historico, { role: "assistant", content: ja },
-          { role: "user", content: "Continue exatamente de onde parou, sem repetir nada e sem comentar." }], msg, meu.signal, pintar);
-      } finally { msg.content = emendar(ja, msg.content.slice(ja.length)); }
-      if (msg.content === ja) break;
+        const historico = await montar(anteriores, passo, meu.signal, aperto);
+        meu.signal.throwIfAborted();
+        fim = await perguntar(historico, msg, meu.signal, pintar, 25);
+        break;
+      } catch (e) { // o modelo aceita menos do que anuncia: divide em partes menores e tenta de novo
+        const grande = e.status === 413 || (e.status === 400 && /context|token|too (long|large|many)|maximum|exceed|image|size|limit/i.test(e.message));
+        if (!grande || aperto === 0.2 || msg.content || meu.signal.aborted) throw e;
+        passo("Dividindo em partes menores…");
+      }
     }
     if (fim === "content_filter") msg.erro = "O filtro de conteúdo do modelo parou a resposta. Tente outro modelo.";
     else if (msg.content && fim === "length") msg.erro = "A resposta ainda não terminou. Escreva “continue” para seguir.";
@@ -932,6 +1271,7 @@ async function responder(antiga) {
     if (meu.signal.aborted) { if (!msg.content) msg.erro = "Resposta interrompida."; }
     else msg.erro = e instanceof TypeError ? "Sem conexão com o NanoGPT. Tente de novo." : e.message;
   }
+  delete msg.passo;
   if (msg.erro && !msg.content && antiga?.content) { // falhou ao refazer: devolve a resposta anterior
     conversa.mensagens[conversa.mensagens.indexOf(msg)] = antiga;
     if (atual === conversa) avisar(msg.erro);
@@ -1018,8 +1358,8 @@ $("fecharModelos").onclick = () => $("modelos").close();
 $("modelos").onclick = (e) => { if (e.target === $("modelos")) $("modelos").close(); };
 
 function podeEnviar(anexos) {
-  if (anexos.some((a) => a.tipo === "video") && !sabe("video_input")) {
-    avisar("Este modelo não vê vídeos. Escolha um que veja e envie de novo."); abrirModelos("video_input"); return false;
+  if (anexos.some((a) => a.tipo === "video") && !sabe("video_input") && !sabe("vision")) {
+    avisar("Este modelo não vê vídeos nem imagens. Escolha um que veja e envie de novo."); abrirModelos("vision"); return false;
   }
   if (anexos.some((a) => a.tipo === "imagem" || a.soImagem) && !sabe("vision")) {
     avisar("Este modelo não vê imagens. Escolha um que veja e envie de novo."); abrirModelos("vision"); return false;
@@ -1035,18 +1375,12 @@ $("form").onsubmit = (e) => {
   if (!chave) return pedirChave();
   if (!modelo) return abrirModelos();
   if (!podeEnviar(anexos)) return;
-  if (anexos.filter((a) => a.tipo === "video").length > 2) return avisar("O NanoGPT aceita até 2 vídeos por mensagem. Tire um e envie de novo.");
-  const peso = anexos.reduce((n, a) => {
-    const x = memoria.get(a.id), midias = [x.blob, ...(sabe("vision") ? x.imagens || [] : [])].filter(Boolean);
-    return n + (x.texto?.length || 0) * 1.1 + midias.reduce((k, b) => k + b.size * 4 / 3 + 100, 0);
-  }, t.length);
-  if (peso > LIMITE) return avisar("Os arquivos passam de 32 MB, o máximo do NanoGPT por envio. Tire algum e mande em outra mensagem.");
   limparAviso();
   if (!atual) {
     atual = { id: crypto.randomUUID(), quando: Date.now(), titulo: (t || anexos[0].nome).replace(/\s+/g, " ").slice(0, 48), mensagens: [] };
     conversas.unshift(atual);
   }
-  atual.mensagens.push({ role: "user", content: t, ...(anexos.length && { anexos: anexos.map(({ id, nome, tipo, soImagem }) => ({ id, nome, tipo, soImagem })) }) });
+  atual.mensagens.push({ role: "user", content: t, ...(anexos.length && { anexos: anexos.map(({ id, nome, tipo, soImagem, resumo }) => ({ id, nome, tipo, soImagem, resumo })) }) });
   for (const a of anexos) noBanco("anexos", "readwrite", (l) => l.put(memoria.get(a.id))).catch(semEspaco);
   pendentes = []; desenharPendentes();
   $("texto").value = ""; ajustar(); salvar(atual); responder();
