@@ -215,13 +215,16 @@ tr:last-child td{border:0}
 .escrevendo>div{padding:20px;color:inherit}
 .escrevendo small{color:inherit}
 .pensando{color:var(--fraco)}
-.pensando:before,[data-mic=gravando] #tempo:before,[data-mic=transcrevendo] #tempo:before{content:"";display:block;width:10px;height:10px;flex:none;border-radius:50%;background:currentColor;animation:pulsar 700ms ease-in-out infinite alternate}
+.pensando:before,[data-mic=transcrevendo] #tempo:before{content:"";display:block;width:10px;height:10px;flex:none;border-radius:50%;background:currentColor;animation:pulsar 700ms ease-in-out infinite alternate}
 @keyframes pulsar{from{transform:scale(.65);opacity:.55}}
 #tempo{font-variant-numeric:tabular-nums;font-size:14px;justify-content:center}
-[data-mic=gravando] #tempo{color:var(--erro);font-weight:600}
-[data-mic=gravando] #mic{background:var(--erro);color:var(--sobre)}
-[data-mic=gravando] #mic .i,.ocupado #enviar .i{fill:currentColor}
-[data-mic] :is(#emHtml,#enviar),[data-mic=transcrevendo] #mic{display:none}
+#onda{flex:1;min-width:0;height:32px;color:var(--cor)}
+[data-mic] #tempo{flex:none;color:var(--texto);min-width:44px;justify-content:flex-end}
+[data-mic] #mic{background:var(--sinal);color:var(--tinta)}
+[data-mic=transcrevendo] :is(#onda,#mic){opacity:.45}
+#cancelarMic{height:40px;min-width:40px}
+.ocupado #enviar .i{fill:currentColor}
+[data-mic] :is(#emHtml,#enviar,#anexar){display:none}
 .ocupado #enviar{padding-inline:12px;font-size:14px}
 #queda{display:none;position:absolute;inset:16px;z-index:8;border:2px dashed var(--cor);border-radius:var(--r2);background:var(--minha);color:var(--forte);justify-content:center;flex-direction:column;gap:20px;font:var(--peso) var(--h)/1.2 var(--titulof);pointer-events:none;text-align:center}
 #queda .i{width:48px;height:48px}
@@ -256,7 +259,7 @@ tr:last-child td{border:0}
 .inicial .vazio .art{max-height:92px}
 th,td{padding:8px 6px}
 }
-@container chat (max-width:420px){[data-mic] #anexar,.ocupado .extenso{display:none}#tempo,#cancelarMic{font-size:13px}}
+@container chat (max-width:420px){[data-mic] #anexar,.ocupado .extenso{display:none}#tempo{font-size:13px}}
 
 /* Escolha de modelo e chave */
 dialog::backdrop{background:var(--veu)}
@@ -349,7 +352,7 @@ header:has(#modelo) #modelo{margin-inline:auto}
 :root{--alvo:44px;--alto:64px}
 #leitor{position:absolute;inset:0;width:100%;border:0;z-index:5}
 #telaCheia{display:none}
-#mic,#enviar,#modelo{min-width:44px;min-height:44px}
+#mic,#cancelarMic,#enviar,#modelo{min-width:44px;min-height:44px}
 #texto{min-height:44px}
 #exportar{min-height:44px}
 }

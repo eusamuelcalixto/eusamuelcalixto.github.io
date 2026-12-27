@@ -653,6 +653,7 @@ function wav(amostras) {
 }
 const repetivel = (t) => Object.assign(new Aviso(t), { repetir: true });
 // O NanoGPT aceita até 3 MB por áudio: corta em trechos de até 90 s, sempre num silêncio
+const TRANSCRITORES = ["gpt-4o-mini-transcribe", "Whisper-Large-V3"];
 async function transcrever(blob, progresso = () => {}, sinal) {
   if (!chave) { pedirChave(); throw repetivel("Coloque a chave da API primeiro."); }
   let audio;
@@ -660,6 +661,16 @@ async function transcrever(blob, progresso = () => {}, sinal) {
   catch { throw new Aviso("Não consegui ler este áudio."); }
   const N = audio.length, som = new Float32Array(N);
   for (let c = 0; c < audio.numberOfChannels; c++) { const d = audio.getChannelData(c); for (let i = 0; i < N; i++) som[i] += d[i] / audio.numberOfChannels; }
+  // Voz baixa: aumenta o volume antes de enviar
+  let forte = 0;
+  for (let p = 0; p < N; p += 1600) {
+    let e = 0;
+    for (let i = p; i < p + 1600 && i < N; i++) e += som[i] * som[i];
+    forte = Math.max(forte, Math.sqrt(e / 1600));
+  }
+  if (forte < 0.0004) return ""; // só silêncio: não gasta transcrição
+  const ganho = Math.min(30, 0.12 / forte);
+  if (ganho > 1) for (let i = 0; i < N; i++) som[i] *= ganho;
   const cortes = [0];
   while (N - cortes.at(-1) > 90 * 16000) {
     const ini = cortes.at(-1);
@@ -674,15 +685,24 @@ async function transcrever(blob, progresso = () => {}, sinal) {
   const textos = (blob.trechos ??= []); // se falhar no meio, a nova tentativa continua daqui
   for (let k = textos.length; k < cortes.length; k++) {
     progresso(cortes.length > 1 ? `trecho ${k + 1} de ${cortes.length}` : "transcrevendo");
-    const f = new FormData();
-    f.append("file", wav(som.subarray(cortes[k], cortes[k + 1] ?? N)), "audio.wav");
-    f.append("model", "Whisper-Large-V3");
-    let r;
-    try { r = await fetch(`${API}/audio/transcriptions`, { method: "POST", headers: { authorization: `Bearer ${chave}` }, body: f, signal: sinal }); }
-    catch { throw repetivel("Sem conexão com o NanoGPT. Tente de novo."); }
-    if (r.status === 401) { pedirChave("O NanoGPT não aceitou esta chave."); throw repetivel("Confira a chave e tente de novo."); }
-    if (!r.ok) throw repetivel(await lerErro(r));
-    textos.push(((await r.json()).text || "").trim());
+    const parte = wav(som.subarray(cortes[k], cortes[k + 1] ?? N));
+    let texto = "";
+    for (const m of TRANSCRITORES) { // se um falhar ou não entender, tenta o outro
+      const ultimo = m === TRANSCRITORES.at(-1), f = new FormData();
+      f.append("file", parte, "audio.wav");
+      f.append("model", m);
+      let r;
+      try { r = await fetch(`${API}/audio/transcriptions`, { method: "POST", headers: { authorization: `Bearer ${chave}` }, body: f, signal: sinal }); }
+      catch { throw repetivel("Sem conexão com o NanoGPT. Tente de novo."); }
+      if (r.status === 401) { pedirChave("O NanoGPT não aceitou esta chave."); throw repetivel("Confira a chave e tente de novo."); }
+      if (!r.ok) {
+        if (ultimo || r.status === 402 || r.status === 429) throw repetivel(await lerErro(r));
+        continue;
+      }
+      texto = ((await r.json().catch(() => ({}))).text || "").trim();
+      if (texto) break;
+    }
+    textos.push(texto);
   }
   return textos.filter(Boolean).join(" ");
 }
@@ -1033,14 +1053,42 @@ async function soltou(dt) {
 
 /* ---------- Microfone ---------- */
 let gravador = null, transcricao = null;
-const relogioMic = (s) => { $("tempo").innerHTML = `<span class="palavra">Gravando </span>${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const relogioMic = (s) => { $("tempo").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 function estadoMic(estado) { // "", "gravando" ou "transcrevendo"
   if (estado) document.body.dataset.mic = estado; else delete document.body.dataset.mic;
-  $("mic").innerHTML = icone(estado ? "stop" : "mic");
+  $("mic").innerHTML = icone(estado ? "check" : "mic");
   $("mic").disabled = estado === "transcrevendo";
-  $("mic").title = estado === "gravando" ? "Terminar gravação" : "Falar"; $("mic").setAttribute("aria-label", $("mic").title);
-  $("cancelarMic").hidden = !estado;
+  $("mic").title = estado === "gravando" ? "Concluir e transcrever" : "Falar"; $("mic").setAttribute("aria-label", $("mic").title);
+  $("cancelarMic").hidden = $("onda").hidden = !estado;
   if (estado === "gravando") relogioMic(0); else $("tempo").textContent = estado ? "Transcrevendo…" : "";
+}
+// Ondas da voz: mostram na hora se o microfone está ouvindo
+function ouvir(faixa) {
+  const ac = new AudioContext(), leitor = ac.createAnalyser(), dados = new Float32Array(1024), niveis = [];
+  leitor.fftSize = 1024;
+  ac.createMediaStreamSource(faixa).connect(leitor); ac.resume?.();
+  const tela = $("onda"), x = tela.getContext("2d"), inicio = Date.now();
+  let maior = 0, avisou = false;
+  const passo = setInterval(() => {
+    leitor.getFloatTimeDomainData(dados);
+    const v = Math.sqrt(dados.reduce((s, d) => s + d * d, 0) / dados.length);
+    maior = Math.max(maior, v); niveis.push(v);
+    const d = devicePixelRatio || 1, l = tela.clientWidth * d, a = tela.clientHeight * d;
+    if (tela.width !== l || tela.height !== a) { tela.width = l; tela.height = a; }
+    const n = Math.floor(l / (5 * d)), vistos = niveis.slice(-n);
+    x.clearRect(0, 0, l, a); x.fillStyle = getComputedStyle(tela).color;
+    for (let i = 0; i < n; i++) {
+      const k = vistos[i - (n - vistos.length)] ?? 0, t = Math.max(3 * d, Math.min(1, Math.sqrt(k) * 2.4) * a);
+      x.globalAlpha = i < n - vistos.length ? 0.3 : 1;
+      x.fillRect(i * 5 * d, (a - t) / 2, 3 * d, t);
+    }
+    if (niveis.length > n + 50) niveis.splice(0, 50);
+    if (!avisou && maior < 0.0004 && Date.now() - inicio > 3000 && ac.state === "running") {
+      avisou = true;
+      avisar(`Não estou ouvindo nada em "${faixa.getAudioTracks()[0]?.label || "microfone"}". Veja se ele está mudo no Windows ou no teclado.`);
+    } else if (avisou && maior >= 0.0004) { avisou = false; limparAviso(); }
+  }, 60);
+  return () => { clearInterval(passo); ac.close().catch(() => {}); };
 }
 async function escreverFala(audio) {
   const meu = (transcricao = new AbortController());
@@ -1049,7 +1097,7 @@ async function escreverFala(audio) {
     const t = await transcrever(audio, undefined, meu.signal);
     if (meu.signal.aborted) return;
     if (t) { const c = $("texto"); c.value = (c.value.trim() ? c.value.trimEnd() + " " : "") + t; ajustar(); c.focus(); }
-    else avisar("Não ouvi nada. Tente falar mais perto do microfone.");
+    else avisar("Não ouvi nenhuma fala. Veja se o microfone certo está escolhido no navegador e fale mais perto.");
   } catch (e) {
     if (meu.signal.aborted) return;
     avisar(e instanceof Aviso ? e.message : "Não consegui transcrever. Tente de novo.");
@@ -1064,22 +1112,29 @@ $("mic").onclick = async () => {
   if (!navigator.mediaDevices || !window.MediaRecorder) return avisar("Este navegador não grava áudio. Abra o site no Chrome ou no Safari.");
   limparAviso();
   let faixa;
-  try { faixa = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  try { faixa = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
   catch (e) { return avisar({ NotFoundError: "Nenhum microfone encontrado.", NotReadableError: "Não consegui abrir o microfone. Feche outros programas que o usam e tente de novo." }[e?.name] || "Libere o microfone para este site nas permissões do navegador."); }
   if (gravador) return faixa.getTracks().forEach((t) => t.stop());
   const g = (gravador = new MediaRecorder(faixa)), partes = [];
   g.inicio = Date.now();
   estadoMic("gravando");
+  let calar = () => {};
+  try { calar = ouvir(faixa); } catch {} // sem as ondas, a gravação segue
   const relogio = setInterval(() => relogioMic(Math.floor((Date.now() - g.inicio) / 1000)), 500);
   g.ondataavailable = (e) => partes.push(e.data);
   g.onstop = () => {
-    clearInterval(relogio); faixa.getTracks().forEach((t) => t.stop());
+    clearInterval(relogio); calar(); faixa.getTracks().forEach((t) => t.stop());
     gravador = null;
     if (g.cancelada) return estadoMic("");
     escreverFala(new Blob(partes, { type: g.mimeType }));
   };
-  g.start();
+  g.start(1000); // guarda aos poucos: nada se perde numa gravação longa
 };
+addEventListener("keydown", (e) => { // Enter conclui, Esc cancela
+  if (!gravador || e.isComposing || document.querySelector("dialog[open]") || (e.key !== "Enter" && e.key !== "Escape")) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  $(e.key === "Enter" ? "mic" : "cancelarMic").click();
+}, true);
 $("cancelarMic").onclick = () => {
   if (gravador) { gravador.cancelada = true; gravador.stop(); }
   else if (transcricao) { transcricao.abort(); transcricao = null; estadoMic(""); }
