@@ -23,10 +23,7 @@ const data=[
 ["Qual é o prazo de renovação da CNH para quem tem 70 anos ou mais?", 2, 0, 3, "Não pode renovar mais.", "A cada 10 anos.", "A cada 3 anos.", "A cada 5 anos."]]
 const T=data.length,DELE=data.filter(d=>d[2]).length
 // Desenho de cada assunto
-const FIGURAS=['<img src="placas/p001.webp" alt=""><img src="placas/p019.webp" alt="">',
-'<svg viewBox="0 0 64 64"><path d="M14 6h36v50l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="#fff"/><path d="M21 17h22M21 25h14" stroke="#bea2ff" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="39" r="13" fill="#ee2039"/><path d="m37 34 10 10m0-10L37 44" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
-'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="none" stroke="#fff" stroke-width="7"/><path d="M12 30c12-5 28-5 40 0M32 38v16" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="32" cy="33" r="7" fill="#bea2ff"/></svg>',
-'<svg viewBox="0 0 64 64"><path d="M23 18v-5q0-4 4-4h10q4 0 4 4v5" fill="none" stroke="#bea2ff" stroke-width="5"/><rect x="7" y="17" width="50" height="38" rx="9" fill="#fff"/><path d="M32 26v20M22 36h20" stroke="#16b062" stroke-width="7" stroke-linecap="round"/></svg>']
+const FIGURAS=['placas','infracoes','direcao','socorro'].map(f=>'<img src="img/a-'+f+'.webp" alt="">')
 const $=sel=>document.querySelector(sel),card=$('.quiz'),audioButton=$('.mute'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
 let n=0,hits=[],mute=false,ctx,busy=false,seguidas=0
 
@@ -123,6 +120,7 @@ function proxima(){
  card.classList.remove('revealed','ganhou','perdeu');$('#board').hidden=true;$('.result').hidden=false
  let x=hits.filter(Boolean).length
  avisar('TerminouTeste')
+ card.classList.add('fim-q')
  const nota=Math.floor(x/T*30),erros=T-x,salva=data.filter((d,j)=>!hits[j]&&d[2]).length,passa=nota>=20,tudo=x===T
  const por=TEMAS.map((t,k)=>({t,c:data.filter((d,j)=>d[3]===k&&hits[j]).length}))
  $('.result h2').textContent=tudo?'Você gabaritou.':!passa?'Hoje você reprovava.':nota<24?'Passava raspando.':'Hoje você passava.'
@@ -156,6 +154,8 @@ $('dialog').onclick=e=>{const r=$('dialog').getBoundingClientRect();if(e.target=
 for(let name of ['mudo'])new Image().src='img/'+name+'.webp'
 show()
 
+// Relógio do simulado andando
+{let s=42*60+18;const q=$('[data-relogio]');if(!reduce.matches)setInterval(()=>{s=s>1?s-1:3600;q.textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}
 // Barra de compra: só aparece depois de "O macete funciona? A gente testou." Some no preço e no final
 const fixo=$('.fixo'),naTela=c=>{const r=$(c).getBoundingClientRect();return r.top<innerHeight*.85&&r.bottom>innerHeight*.15}
 const barra=()=>{const on=$('#prova').getBoundingClientRect().bottom<innerHeight*.45&&!naTela('#preco')&&!naTela('.fim')
