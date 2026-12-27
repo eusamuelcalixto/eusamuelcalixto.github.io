@@ -1066,7 +1066,7 @@ function estadoMic(estado) { // "", "gravando" ou "transcrevendo"
 function ouvir(faixa) {
   const ac = new AudioContext(), leitor = ac.createAnalyser(), dados = new Float32Array(1024), niveis = [];
   leitor.fftSize = 1024;
-  ac.createMediaStreamSource(faixa).connect(leitor); ac.resume?.();
+  ac.createMediaStreamSource(faixa).connect(leitor); ac.resume().catch(() => {});
   const tela = $("onda"), x = tela.getContext("2d"), inicio = Date.now();
   let maior = 0, avisou = false;
   const passo = setInterval(() => {
