@@ -22,6 +22,11 @@ const data=[
 ["O que a linha de bordo amarela pode indicar?", 1, 1, 0, "Local de ultrapassagem permitida.", "Proibição de parada e estacionamento.", "Faixa de ônibus.", "Zona escolar."],
 ["Qual é o prazo de renovação da CNH para quem tem 70 anos ou mais?", 2, 0, 3, "Não pode renovar mais.", "A cada 10 anos.", "A cada 3 anos.", "A cada 5 anos."]]
 const T=data.length,DELE=data.filter(d=>d[2]).length
+// Desenho de cada assunto
+const FIGURAS=['<img src="placas/p001.webp" alt=""><img src="placas/p019.webp" alt="">',
+'<svg viewBox="0 0 64 64"><path d="M14 6h36v50l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="#fff"/><path d="M21 17h22M21 25h14" stroke="#bea2ff" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="39" r="13" fill="#ee2039"/><path d="m37 34 10 10m0-10L37 44" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="none" stroke="#fff" stroke-width="7"/><path d="M12 30c12-5 28-5 40 0M32 38v16" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="32" cy="33" r="7" fill="#bea2ff"/></svg>',
+'<svg viewBox="0 0 64 64"><path d="M23 18v-5q0-4 4-4h10q4 0 4 4v5" fill="none" stroke="#bea2ff" stroke-width="5"/><rect x="7" y="17" width="50" height="38" rx="9" fill="#fff"/><path d="M32 26v20M22 36h20" stroke="#16b062" stroke-width="7" stroke-linecap="round"/></svg>']
 const $=sel=>document.querySelector(sel),card=$('.quiz'),audioButton=$('.mute'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
 let n=0,hits=[],mute=false,ctx,busy=false,seguidas=0
 
@@ -118,17 +123,27 @@ function proxima(){
  card.classList.remove('revealed','ganhou','perdeu');$('#board').hidden=true;$('.result').hidden=false
  let x=hits.filter(Boolean).length
  avisar('TerminouTeste')
- $('.result h2').textContent='Você fez '+x+' de '+T+'.\nO macete fez '+DELE+'.'
- const por=TEMAS.map((t,k)=>{const l=data.map((d,j)=>d[3]===k?hits[j]:null).filter(v=>v!==null);return{t,c:l.filter(Boolean).length,n:l.length}})
- const pior=Math.max(...por.map(p=>p.n-p.c)),quais=por.filter(p=>p.n-p.c===pior).map(p=>p.t)
- // 20 de 30 na prova equivalem a 8 de 12 aqui
- $('#resumo').textContent=!pior?'Você acertou todas. Na prova são 30.':(x>=8?'Na proporção da prova, daria para passar. ':'Na proporção da prova, faltou para passar. ')+'Onde você mais errou: '+quais.join(', ').replace(/, ([^,]*)$/,' e $1')+'.'
- $('.temas').innerHTML=por.map(p=>'<li><span>'+p.t+'</span><b>'+p.c+' de '+p.n+'</b><i style="--v:'+p.c/p.n+'"></i></li>').join('')
+ const nota=Math.floor(x/T*30),erros=T-x,salva=data.filter((d,j)=>!hits[j]&&d[2]).length,passa=nota>=20,tudo=x===T
+ const por=TEMAS.map((t,k)=>({t,c:data.filter((d,j)=>d[3]===k&&hits[j]).length}))
+ $('.result h2').textContent=tudo?'Você gabaritou.':!passa?'Hoje você reprovava.':nota<24?'Passava raspando.':'Hoje você passava.'
+ $('.nota b').textContent=nota
+ $('#resumo').textContent=tudo?'Agora faz isso com 60 minutos no relógio.':!passa?'Pra passar, são 20.':nota===20?'Mais um erro e já era.':nota<24?'Só '+(nota-20)+' acima do mínimo.':'Só que na prova são 30, não 12.'
+ card.dataset.nota=!passa?'no':nota<24?'quase':'ok'
+ const f=$('.virada p');f.textContent=''
+ const poe=(a,b,c)=>{const e=document.createElement('b');e.textContent=b;f.append(a,e,c)}
+ if(tudo)poe('Na prova são ','30 perguntas','. Aqui foram só 12.')
+ else if(salva)poe(erros>1?'Das '+erros+' que você errou, o macete ':'A que você errou, o macete ',erros>1?'acertava '+(salva===erros?'todas':salva):'acertava','.')
+ else poe(erros>1?'As '+erros+' que você errou são ':'A que você errou é ',erros>1?'armadilhas':'armadilha','. Aí o macete falha.')
+ $('.virada small').textContent=tudo?'Treine com as 1.494 antes do dia.':salva?'E ele nem lê a pergunta.':'No Sabido tem um treino só delas.'
+ $('.result h3').textContent=tudo?'Seus assuntos':'Onde você perde ponto'
+ $('.temas').innerHTML=por.map((p,k)=>'<li class="'+['no','no','quase','ok'][p.c]+'"><span class="figura f'+k+'">'+FIGURAS[k]+'</span><strong>'+p.t+'</strong><span class="tres">'+[0,1,2].map(q=>'<i'+(q<p.c?' class="on"':'')+'></i>').join('')+'</span><em>'+['Perigo','Perigo','Atenção','Tá na mão'][p.c]+'</em></li>').join('')
+ $('.result .btn').textContent=tudo?'Quero treinar tudo':'Quero esses macetes'
+ // ponteiro sobe ate a nota
+ const ag=$('.agulha');ag.style.transition='none';ag.style.transform='rotate(0deg)';void ag.getBoundingClientRect();ag.style.transition='';ag.style.transform='rotate('+nota*6+'deg)'
  $('.result h2').focus({preventScroll:true});seguidas=0
  if(x>=8){play('fim');festa($('.result h2'),60)}
  see()}
 }
-$('#reset').onclick=()=>{n=0;hits=[];seguidas=0;show();see();$('#answers button').focus({preventScroll:true})}
 document.addEventListener('click',e=>{
  let a=e.target.closest('a'),b=e.target.closest('button')
  if(a||b&&!b.closest('#answers,.mute')&&!(b.id==='next'&&!$('.result').hidden))play('tap')

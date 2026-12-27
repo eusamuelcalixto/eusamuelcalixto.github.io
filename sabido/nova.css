@@ -74,6 +74,30 @@
 @media(max-width:899px){.passos article{min-height:0!important}.passos img{width:112px!important;height:auto!important;top:16px!important;right:18px!important}.passos h3{padding-top:64px;margin-top:0!important}}
 .v2 .logo-topo{display:block;width:124px;height:34px;margin:0 auto 20px}
 @media(min-width:900px){.v2 .logo-topo{width:153px;height:42px;margin:0 0 26px}}
+.v2 .jogo .result{padding:8px 0 0!important;max-width:none}
+.v2 .jogo .result h2{font-size:clamp(28px,8.2vw,38px);line-height:1.1;margin:10px 0 0;color:#fff}
+.painel{position:relative;max-width:320px;margin:10px auto 0}
+.painel svg{display:block;width:100%;overflow:visible}
+.arco{fill:none;stroke-width:26}.arco.no{stroke:#ee2039;stroke-dasharray:19.7 40}.arco.ok{stroke:#2be08a;stroke-dasharray:0 20 10 40}
+.risco path{stroke:#fff;stroke-width:4;stroke-linecap:round}.risco text{fill:#fff;font:800 17px var(--d);text-anchor:middle}
+.agulha{transform-origin:150px 150px;transition:transform 1.3s cubic-bezier(.3,1.35,.5,1)}.agulha path,.agulha circle{fill:#fff}
+.v2 .jogo .result .nota{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:16px 0 0;font:800 22px/1 var(--d);color:#d3c5f0}
+.nota b{font-size:66px;letter-spacing:-.04em;color:#fff}
+[data-nota=no] .nota b{color:#ff6b7c}[data-nota=quase] .nota b{color:#ffc81c}[data-nota=ok] .nota b{color:#2be08a}
+.v2 .jogo .result #resumo{margin:8px 0 0;font-size:17px;font-weight:600;color:#fff}
+.virada{margin:24px 0 0;padding:20px;border-radius:24px;background:#fff;color:var(--ink);text-align:left}
+.v2 .jogo .result .virada p{margin:0;color:var(--ink);font:800 24px/1.22 var(--d);letter-spacing:-.012em!important;word-spacing:.07em;text-wrap:balance}
+.virada b{color:var(--accent)}.virada small{display:block;margin-top:8px;font-size:16px;font-weight:600;color:#5a4a78}
+.v2 .jogo .result h3{margin:28px 0 14px;font:800 21px/1.2 var(--d);text-align:left;color:#fff}
+.v2 .jogo .temas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px;padding:0}
+.v2 .jogo .temas li{--c:#ee2039;--t:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:14px;border-radius:22px;background:#4b3472;text-align:left;min-width:0}
+.temas .quase{--c:#ffc81c!important;--t:#241838!important}.temas .ok{--c:#16b062!important}
+.temas .figura{display:flex;height:60px;margin-bottom:12px}.temas .figura svg{width:60px;height:60px}.temas .figura img{width:60px;height:60px;object-fit:contain}.temas .figura img+img{margin-left:5px}
+.temas strong{font:800 17px/1.2 var(--d);color:#fff;min-height:2.4em;display:flex;align-items:center}
+.temas .tres{display:flex;gap:5px;width:100%;margin:10px 0 12px}.v2 .temas .tres i{flex:1;height:9px;border-radius:9px;background:#6c5594}.v2 .temas .tres .on{background:var(--c)}
+.temas em{font:800 14px/1 var(--b,inherit);font-style:normal;color:var(--t);background:var(--c);border-radius:99px;padding:7px 12px}
+.v2 .jogo .result .conta{margin:14px 0 4px;font-size:13px;color:#d3c5f0}
+@media(min-width:640px){.v2 .jogo .temas{grid-template-columns:repeat(2,1fr)}}
 footer .logo{display:block;width:146px;height:40px;margin-bottom:14px}
 .v2 .topo-q b{white-space:nowrap;letter-spacing:-.01em!important;word-spacing:.06em}.passos h3{line-height:1.18}
 .g h3{line-height:1.2}.g p{line-height:1.5}
