@@ -242,3 +242,4 @@ footer .logo{display:block;width:146px;height:40px;margin-bottom:14px}
 .v2 #answers button:hover{transform:none}
 @media(min-width:740px){.v2 .junto .i:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}}
 @media(min-width:740px) and (max-width:899px){.folhas{grid-template-columns:1fr}.muitas h2{font-size:42px}}
+@media(min-width:900px){.bilhetes{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}.bilhetes article{padding:40px 26px 30px}}@media(min-width:740px) and (max-width:899px){.bilhetes{grid-template-columns:1fr}}
