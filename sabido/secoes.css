@@ -65,7 +65,7 @@ section{scroll-margin-top:10px}
 .oferta{display:grid;gap:14px}
 .caixa{position:relative;background:var(--accent);color:#fff;border-radius:var(--r);padding:28px 24px 32px;text-align:center}
 .caixa img{width:150px}
-.caixa h3{font:750 17px/1.3 DM,sans-serif;margin-top:10px}
+.caixa h3{font:750 17px/1.3 DM,"DM Reserva",sans-serif;margin-top:10px}
 .caixa strong{display:flex;justify-content:center;align-items:flex-start;gap:6px;font:800 84px/1 var(--d);letter-spacing:-.055em;margin:6px 0 10px}
 .caixa strong small{font-size:26px;letter-spacing:-.02em;margin-top:12px}
 .caixa p{color:#eee6ff;margin-bottom:22px;text-wrap:balance}
@@ -184,7 +184,7 @@ footer b{color:var(--ink)}
 .pessoa h3{font-size:25px;line-height:1.14;text-wrap:balance}.pessoa p{margin-top:12px;text-wrap:pretty}
 .vira{text-align:center;margin-top:36px}
 .vira p,.grito{font:800 28px/1.14 var(--d);letter-spacing:-.034em;text-wrap:balance}
-.vira .menor{font:600 17px/1.45 DM,sans-serif;letter-spacing:-.018em;color:var(--muted);margin-top:12px}
+.vira .menor{font:600 17px/1.45 DM,"DM Reserva",sans-serif;letter-spacing:-.018em;color:var(--muted);margin-top:12px}
 .medo h2{font-size:clamp(35px,5.1vw,62px);line-height:1.05;text-wrap:balance}.medo h2 em{display:block}
 .texto{display:grid;gap:16px;margin-top:28px;font-size:18px;line-height:1.55;color:#dcd3ea}
 .dia .forte{color:#fff;font-weight:800}.medo .grito{color:#fff;margin-top:10px}.dia .grito em{color:var(--tone)}
@@ -204,7 +204,7 @@ footer b{color:var(--ink)}
 .trio li:before{display:none}.trio strong{display:block;font:800 clamp(44px,13vw,110px)/1 var(--d);letter-spacing:-.055em;margin-bottom:4px}
 .trio li:last-child{background:var(--tone);color:var(--ink)}
 .vespera .lead p{color:#dcd3ea;font-size:18px;margin-inline:auto}.v2 .vespera .forte{color:#fff}
-.fecho .menor{font:600 19px/1.4 DM,sans-serif;letter-spacing:-.018em;color:#dcd3ea}
+.fecho .menor{font:600 19px/1.4 DM,"DM Reserva",sans-serif;letter-spacing:-.018em;color:#dcd3ea}
 .preco .forte{color:var(--ink);font-weight:800;font-size:20px}
 .solto{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:750;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:640px){.duas,.troca{padding-block:98px}.pessoa{padding:34px 36px 40px}.pessoa h3{font-size:30px}.topo-p strong{font-size:110px}.topo-p img{width:130px}

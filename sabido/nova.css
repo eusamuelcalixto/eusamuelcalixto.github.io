@@ -243,7 +243,7 @@ footer .logo{display:block;width:146px;height:40px;margin-bottom:14px}
 @media(min-width:740px){.v2 .junto .i:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}}
 @media(min-width:740px) and (max-width:899px){.folhas{grid-template-columns:1fr}.muitas h2{font-size:42px}}
 @media(min-width:900px){.bilhetes{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}.bilhetes article{padding:40px 26px 30px}}@media(min-width:740px) and (max-width:899px){.bilhetes{grid-template-columns:1fr}}
-.x-pack,.x-end{--x-d:#241838;--x-c:#38235e;--x-v:#6536cf;--x-l:#bea2ff;--x-p:#e4d9ff;--x-w:#f6f2ff;--x-g:#16b062;--x-y:#ffc81c;--x-r:#ee2039;color:var(--x-d);font-family:DM,sans-serif}
+.x-pack,.x-end{--x-d:#241838;--x-c:#38235e;--x-v:#6536cf;--x-l:#bea2ff;--x-p:#e4d9ff;--x-w:#f6f2ff;--x-g:#16b062;--x-y:#ffc81c;--x-r:#ee2039;color:var(--x-d);font-family:DM,"DM Reserva",sans-serif}
 .junto.x-pack{margin:56px auto 0;max-width:1140px}
 .x-pack>h3{font:800 clamp(26px,7.8vw,42px)/1.12 Display,sans-serif;letter-spacing:-.05em;margin:0 0 22px}
 .x-grid,.x-row,.x-art,.x-copy{min-width:0}
@@ -252,7 +252,7 @@ footer .logo{display:block;width:146px;height:40px;margin-bottom:14px}
 .x-pack .x-art{flex-shrink:0;position:relative;width:72px}
 .x-pack .x-art svg,.x-pack .x-screen{width:100%;height:auto;display:block;overflow:visible}
 .x-pack .x-copy h4{font:800 19px/1.12 Display,sans-serif;letter-spacing:-.04em;margin:0;color:inherit;text-wrap:pretty}
-.x-pack .x-copy p{margin:5px 0 0;font:500 15.5px/1.28 DM,sans-serif;letter-spacing:-.019em;color:inherit;text-wrap:pretty}
+.x-pack .x-copy p{margin:5px 0 0;font:500 15.5px/1.28 DM,"DM Reserva",sans-serif;letter-spacing:-.019em;color:inherit;text-wrap:pretty}
 .x-pack .x-major h4{font-size:23px}
 .x-time:not([hidden]){display:block;background:var(--x-d);color:white;font:800 18px/1 Display,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;width:max-content;padding:6px 9px;border-radius:9px;margin:-6px auto 0;position:relative}
 .x-hand{transform-origin:66px 62px;animation:x-tick 60s steps(60,end) infinite}
@@ -294,7 +294,7 @@ footer .logo{display:block;width:146px;height:40px;margin-bottom:14px}
 .x-close{width:min(calc(100% - 42px),1100px);margin:auto;position:relative}
 .fim.x-end h2{font:800 clamp(30px,8.9vw,60px)/1.1 Display,sans-serif;max-width:780px;letter-spacing:-.05em!important;color:inherit;word-spacing:.022em;text-wrap:balance;margin:0 auto}
 .fim.x-end h2 em{display:block;color:var(--x-v);letter-spacing:inherit!important;white-space:normal;position:relative}
-.x-end .x-words{margin:21px auto 0;font:500 clamp(17px,4.4vw,22px)/1.4 DM,sans-serif;max-width:590px;letter-spacing:-.018em;color:inherit;text-wrap:balance}
+.x-end .x-words{margin:21px auto 0;font:500 clamp(17px,4.4vw,22px)/1.4 DM,"DM Reserva",sans-serif;max-width:590px;letter-spacing:-.018em;color:inherit;text-wrap:balance}
 .x-words span{display:block}.x-words b{font-weight:500}.x-words strong{font-weight:800}
 .x-end .x-pay{margin:27px auto 0;max-width:426px;width:100%}
 .x-buy{--x-face:#6536cf;--x-text:white;--x-base:#241838;--x-edge:#241838;--x-hover:#784ce0;display:flex;justify-content:center;align-items:center;position:relative;gap:clamp(8px,3vw,18px);line-height:1.1;font:800 clamp(17px,4.9vw,21px)/1.2 Display,sans-serif;letter-spacing:-.033em;width:100%;min-height:68px;padding:17px 10px;color:var(--x-text);background:var(--x-face);border:2px solid var(--x-edge);border-radius:17px;box-shadow:0 5px 0 var(--x-base),inset 0 2px 0 #ffffff40,0 10px 23px #13082317;transition:transform .16s,background-color .16s,box-shadow .16s}
@@ -302,7 +302,7 @@ footer .logo{display:block;width:146px;height:40px;margin-bottom:14px}
 @media(hover:hover){.x-buy:hover{background:var(--x-hover);transform:translateY(-3px);box-shadow:0 8px 0 var(--x-base),inset 0 2px 0 #ffffff4d,0 15px 28px #13082329}.x-buy:hover svg{transform:translateX(4px)}}
 .x-buy:active{transform:translateY(4px);box-shadow:0 1px 0 var(--x-base),inset 0 3px 6px #24183824}
 .x-buy:focus-visible{outline:4px solid var(--x-l);outline-offset:8px}
-.x-end .x-cost{margin:22px auto 0;color:inherit;font:600 15px/1.4 DM,sans-serif;max-width:340px;text-wrap:balance;letter-spacing:-.015em}
+.x-end .x-cost{margin:22px auto 0;color:inherit;font:600 15px/1.4 DM,"DM Reserva",sans-serif;max-width:340px;text-wrap:balance;letter-spacing:-.015em}
 @media(max-width:359px){.x-buy{min-height:62px;padding-inline:7px;gap:7px;font-size:16px}.x-buy svg{width:21px;height:21px}.x-end .x-cost{font-size:14px}}
 @media(min-width:740px){.x-close{width:min(88%,1100px)}.x-end .x-cost{font-size:16px}.x-buy{min-height:76px}.x-end .x-pay{margin-top:36px}}
 .fim.x-f4{background-color:#f6f2ff;background-image:linear-gradient(#6536cf14 1px,transparent 1px),linear-gradient(90deg,#6536cf14 1px,transparent 1px);background-size:23px 23px;border-top:2px solid var(--x-d)}

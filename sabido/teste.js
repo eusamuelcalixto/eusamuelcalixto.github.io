@@ -5,7 +5,9 @@ const PIXEL=''
 if(PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView')}
 const avisar=(nome,padrao)=>{if(window.fbq)fbq(padrao?'track':'trackCustom',nome)}
 // Leva os códigos do anúncio (utm, fbclid) até o checkout, para saber qual anúncio vendeu.
-function linkDaCompra(){const u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));return u.href}
+// Só passa código de anúncio conhecido: ninguém usa a sua página para levar cupom, afiliado ou outra coisa ao checkout.
+const DO_ANUNCIO=/^(utm_[a-z_]{2,20}|fbclid|fbc|fbp|gclid|gbraid|wbraid|ttclid|kwai_click_id|src|sck|xcod)$/i
+function linkDaCompra(){const u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach((v,k)=>{if(DO_ANUNCIO.test(k)&&v.length<=500)u.searchParams.set(k,v)});return u.href}
 // [pergunta, certa, o macete acerta?, assunto, A, B, C, D]
 const TEMAS=['Placas','Infrações','Direção segura','Cuidados e socorro']
 const data=[
