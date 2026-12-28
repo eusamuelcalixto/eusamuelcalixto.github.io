@@ -318,3 +318,19 @@ footer .logo{display:block;width:146px;height:40px;margin-bottom:14px}
 .x-f4 .x-buy:hover{box-shadow:5px 8px #241838}.x-f4 .x-buy:active{box-shadow:1px 1px #241838;transform:translate(3px,4px)}
 @media(min-width:740px){.x-f4 .x-paper{padding:60px}.x-paper>svg{width:136px;top:-65px}.fim.x-f4 h2,.x-f4 .x-words{text-align:center}.x-f4 .x-words{margin-top:52px}.x-f4 h2 em svg{left:22%;width:56%;bottom:-31px;height:32px}}
 @media(max-width:369px){.x-f4 .x-paper{padding-inline:11px}.x-f4 .x-buy{font-size:16px;gap:8px;padding-inline:4px}.x-f4 .x-buy svg{width:20px}}
+
+/* ---------- Prova daqui a 2 dias ---------- */
+.v2 .intro>p.prazo-topo:not(.micro){margin-top:18px;font-size:20px;line-height:1.35;color:#241838;letter-spacing:-.02em}
+.prazo-topo b{background:linear-gradient(transparent 52%,#ffc81c 52%);padding:0 3px;font-weight:800}
+.v2 .intro>p.prazo-topo+p{margin-top:14px}
+.v2 .prazo .lead{text-align:left;margin-inline:0;margin-bottom:44px;max-width:760px}
+.v2 .prazo .lead p{color:#241838;font-size:18px}
+.v2 .prazo .bilhetes article{padding-right:118px;min-height:128px}
+.v2 .prazo .bilhetes img{position:absolute;right:14px;top:22px;width:92px}
+.v2 .prazo .bilhetes h3{font-size:27px}
+.v2 .prazo .aprovado{background:#12a35d;color:#fff;font-weight:800;padding:2px 9px 3px;border-radius:7px;white-space:nowrap}
+.v2 .prazo .grito{margin-top:46px;text-align:center;color:#241838}.v2 .prazo .grito em{display:block}
+.v2 .prazo .btn{width:100%;max-width:440px;min-height:68px;font-size:21px}
+.v2 .prazo .ctas{margin-top:24px;display:flex;justify-content:center}
+@media(min-width:900px){.v2 .prazo .bilhetes article{padding:34px 26px 30px}.v2 .prazo .bilhetes img{position:static;width:118px;display:block;margin-bottom:14px}#mas .bilhetes{grid-template-columns:1fr 1fr;gap:46px}}
+@media(max-width:359px){.v2 .prazo .bilhetes article{padding-right:96px}.v2 .prazo .bilhetes img{width:76px}.v2 .prazo .bilhetes h3{font-size:24px}}
