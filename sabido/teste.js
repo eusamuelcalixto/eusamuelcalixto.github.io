@@ -88,8 +88,8 @@ function show(){
 function see(){requestAnimationFrame(()=>{let r=card.getBoundingClientRect()
  if(r.top<0||r.bottom>innerHeight)card.scrollIntoView({block:r.height>innerHeight?'end':'center',behavior:reduce.matches?'instant':'smooth'})})}
 function fala(dele){
- const t=['Errou!','Essa não!','Caiu nessa!'][n%3]
- const s=dele?'O macete acertaria essa.':'Essa é armadilha. O macete falha aqui.'
+ const t='Errou!'
+ const s=dele?'Com o macete, você acertava essa.':'No Sabido, você treina essa até acertar.'
  $('#message').innerHTML='<strong></strong><span></span>';$('#message strong').textContent=t;$('#message span').textContent=s
 }
 function choose(i){
@@ -131,8 +131,8 @@ function proxima(){
  const poe=(a,b,c)=>{const e=document.createElement('b');e.textContent=b;f.append(a,e,c)}
  if(tudo)poe('Na prova são ','30 perguntas','. Aqui foram só 12.')
  else if(salva)poe(erros>1?'Das '+erros+' que você errou, o macete ':'A que você errou, o macete ',erros>1?'acertava '+(salva===erros?'todas':salva):'acertava','.')
- else poe(erros>1?'As '+erros+' que você errou são ':'A que você errou é ',erros>1?'armadilhas':'armadilha','. Aí o macete falha.')
- $('.virada small').textContent=tudo?'Treine com as 1.494 antes do dia.':salva?'E ele nem lê a pergunta.':'No Sabido tem um treino só delas.'
+ else poe(erros>1?'As '+erros+' que você errou estão no ':'A que você errou está no ','treino do Sabido','.')
+ $('.virada small').textContent=tudo?'Treine com as 1.500 antes do dia.':salva?'E ele nem lê a pergunta.':'Você treina até acertar.'
  $('.result h3').textContent=tudo?'Seus assuntos':'Onde você perde ponto'
  $('.temas').innerHTML=por.map((p,k)=>'<li class="'+['no','no','quase','ok'][p.c]+'"><span class="figura f'+k+'">'+FIGURAS[k]+'</span><strong>'+p.t+'</strong><span class="tres">'+[0,1,2].map(q=>'<i'+(q<p.c?' class="on"':'')+'></i>').join('')+'</span><em>'+['Perigo','Perigo','Atenção','Tá na mão'][p.c]+'</em></li>').join('')
  $('.result .btn').textContent=tudo?'Quero treinar tudo':'Quero esses macetes'
