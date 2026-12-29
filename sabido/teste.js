@@ -157,7 +157,10 @@ for(let name of ['mudo'])new Image().src='img/'+name+'.webp'
 show()
 
 // Relógio do simulado andando
-{let s=42*60+18;const q=$('[data-relogio]');if(!reduce.matches)setInterval(()=>{s=s>1?s-1:3600;q.textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}
+// Conta pelo relógio do aparelho: não atrasa, e quem sai da página e volta vê o tempo certo. Todos os relógios da página marcam a mesma hora.
+{const de=Date.now(),qs=[...document.querySelectorAll('[data-relogio]')],anda=()=>{const foi=Date.now()-de,s=((42*60+18-Math.floor(foi/1000)-1)%3600+3600)%3600+1,t=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')
+ for(const q of qs)if(q.textContent!==t)q.textContent=t
+ setTimeout(anda,1000-foi%1000+5)};anda()}
 // Barra de compra: só aparece depois de "O macete funciona? A gente testou." Some no preço e no final
 const fixo=$('.fixo'),naTela=c=>{const r=$(c).getBoundingClientRect();return r.top<innerHeight*.85&&r.bottom>innerHeight*.15}
 const barra=()=>{const on=$('#prova').getBoundingClientRect().bottom<innerHeight*.45&&!naTela('#preco')&&!naTela('.fim')

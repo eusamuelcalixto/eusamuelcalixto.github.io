@@ -161,8 +161,8 @@ footer .logo{display:block;width:146px;height:40px;margin-bottom:14px}
 .caderno{background:#f9f6ff linear-gradient(#7141c013 1px,transparent 1px);background-image:linear-gradient(#7141c013 1px,transparent 1px),linear-gradient(90deg,#7141c013 1px,transparent 1px);background-size:23px 23px;padding-block:66px;overflow:hidden}
 .folhas{display:grid;gap:24px}
 .folha{padding:26px;border-radius:6px 6px 42px 6px;box-shadow:1px 4px 0 #39126027;min-width:0}
-.folha.roxa{background:#6536cf;color:#fff;transform:rotate(-1.4deg)}.folha.branca{background:#fff;transform:rotate(1deg)}.folha.lilas{background:#ddceff;transform:rotate(-1deg)}
-.folha.roxa strong{display:block;font:800 110px/1 var(--d)}.caderno h2{font-size:clamp(36px,9.4vw,68px);line-height:1.08}
+.folha.branca{background:#fff;transform:rotate(1deg)}.folha.lilas{background:#ddceff;transform:rotate(-1deg)}
+.caderno h2{font-size:clamp(36px,9.4vw,68px);line-height:1.08}
 .folha h3{font-size:clamp(22px,4.8vw,29px);line-height:1.17}.folha p{margin-top:9px;font-size:17px;line-height:1.49;color:inherit}
 .folha .mini{margin-bottom:20px}
 /* preço */
@@ -334,3 +334,35 @@ footer .logo{display:block;width:146px;height:40px;margin-bottom:14px}
 .v2 .prazo .ctas{margin-top:24px;display:flex;justify-content:center}
 @media(min-width:900px){.v2 .prazo .bilhetes article{padding:34px 26px 30px}.v2 .prazo .bilhetes img{position:static;width:118px;display:block;margin-bottom:14px}#mas .bilhetes{grid-template-columns:1fr 1fr;gap:46px}}
 @media(max-width:359px){.v2 .prazo .bilhetes article{padding-right:96px}.v2 .prazo .bilhetes img{width:76px}.v2 .prazo .bilhetes h3{font-size:24px}}
+
+/* ---------- 4 macetes: a pasta secreta (desenho do Codex, opção 5, 29/12) ---------- */
+/* A altura da linha original mantém as folhas vizinhas intactas no computador. */
+@media(min-width:933px) and (max-width:986px){.folhas{grid-auto-rows:minmax(331.5625px,auto)}}
+@media(min-width:1000px){.folhas{grid-auto-rows:minmax(391.5625px,auto)}}
+@media(min-width:1055px){.folhas{grid-auto-rows:minmax(366.234375px,auto)}}
+@media(min-width:1271px){.folhas{grid-auto-rows:minmax(340.90625px,auto)}}
+/* Apenas a primeira folha. */
+.folha.mac{align-self:start;position:relative;isolation:isolate;transform:rotate(-1.1deg);padding:14px 17px 16px;border-bottom-right-radius:32px;color:#241838}
+.mac svg{display:block;overflow:visible;flex:none}
+.mac h3{font:800 26px/1.12 var(--d);margin:0}
+.mac p{margin:7px 0 0;font-size:16px;line-height:1.27;letter-spacing:-.02em;text-wrap:pretty}
+@media(min-width:900px){
+ .mac p{font-size:17px;line-height:1.43;margin-top:13px}
+ .mac h3{font-size:clamp(25px,2.45vw,32px)}
+}
+
+.folha.mac{padding:0;transform:rotate(-1.1deg);color:white;border-radius:10px 10px 32px 6px;box-shadow:none}
+.mac h3{background:#6536cf;width:fit-content;padding:10px 12px 5px 18px;border-radius:10px 15px 0 0;position:relative}
+.mac h3:after{position:absolute;content:"";top:0;bottom:-2px;width:48px;right:-31px;background:#6536cf;transform:skewX(31deg);border-top-right-radius:10px;z-index:-1}
+.mac div{position:absolute;top:0;right:4px;left:4px;height:74px;overflow:hidden;border-radius:9px;z-index:-2}
+.mac div:before{content:"";position:absolute;inset:16px 0 0;background:#38235e;border-radius:9px}
+.mac .desenho{width:107px;position:absolute;right:11px;top:0}
+.mac p{position:relative;border-radius:0 8px 32px 6px;margin:-1px 0 0;padding:8px 18px 15px;line-height:1.25;background:#6536cf;box-shadow:1px 4px 0 #39126027}
+@media(max-width:378px){.mac h3{font-size:24px}.mac .desenho{width:94px;right:7px;top:4px}}
+@media(min-width:900px){
+ .folha.mac{padding-top:32px}
+ .mac .desenho{width:clamp(94px,10.4vw,140px);right:6px}
+ .mac div{height:110px}
+ .mac h3{font-size:clamp(21px,2.1vw,27px)}
+ .mac p{padding:13px 20px 24px;line-height:1.45}
+}
